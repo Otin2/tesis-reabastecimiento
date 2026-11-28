@@ -61,7 +61,7 @@ def modelo() -> Gemini:
     clave = os.environ.get("GEMINI_API_KEY")
     if not clave:
         raise SinConfigurar("Falta la variable de entorno GEMINI_API_KEY")
-    return Gemini(clave, os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash")
+    return Gemini(clave, os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash")
 
 
 def solo_parametros(fn, args: dict) -> dict:

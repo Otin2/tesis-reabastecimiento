@@ -28,7 +28,7 @@
 | Frontend | **React + Vite** (JavaScript o TypeScript) | Mobile-first, igual al Figma |
 | Backend | **Python + FastAPI** | Motor de pronóstico + agente + API REST |
 | Base de datos | **Supabase (PostgreSQL)** + Supabase Auth | Triggers y vistas para los cálculos |
-| LLM | **Gemini** vía SDK `google-genai` | Modelo por variable de entorno (`GEMINI_MODEL`, por defecto `gemini-2.5-flash`) |
+| LLM | **Gemini** vía SDK `google-genai` | Modelo por variable de entorno (`GEMINI_MODEL`, por defecto `gemini-3.8-flash`) |
 | Hosting | **Vercel** (frontend + backend Python en el mismo proyecto) | Plan Hobby. Si el chat supera el límite de tiempo, el backend se mueve a Render |
 
 **Descartado (no implementar):** RAG o búsqueda vectorial, Obsidian, Copilot Studio, Grok Bot/Muse, WhatsApp, apps nativas o publicación en tiendas, entrada por voz, entrenamiento o fine-tuning de modelos.
