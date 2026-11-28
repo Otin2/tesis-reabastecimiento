@@ -6,6 +6,7 @@ const ENLACES = [
   ['/ventas', Icons.ventas, 'Ventas de hoy', 'Ver, anular y cierre de caja'],
   ['/gastos', Icons.gastos, 'Gastos', 'Servicios, sueldos y alquiler para la ganancia neta'],
   ['/menu', Icons.menu, 'Menú y recetas', 'Crear platos, editar recetas y activar los del día'],
+  ['/menu-semana', Icons.calendario, 'Menú de la semana', 'Elegir qué entradas y segundos hay cada día'],
   ['/insumos', Icons.insumos, 'Insumos y stock', 'Contar stock, mermas, uso propio e importar'],
   ['/ajustes', Icons.ajustes, 'Ajustes', 'Tema, cuenta y datos'],
 ]

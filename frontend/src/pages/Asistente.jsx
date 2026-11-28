@@ -3,11 +3,11 @@ import { api, motivoDe } from '../lib/api'
 import { Burbuja, BotonPrimario, Icons } from '../components/ui'
 
 const SUGERENCIAS = [
-  'Vendí 2 lomos y 1 ceviche',
+  'Vendí 12 polladas y 8 lomos',
   '¿Cuánto pollo queda?',
-  '¿Por qué me sugieres comprar pollo?',
+  '¿Qué compro mañana?',
   '¿Qué plato sale más?',
-  'Se malogró 1 kilo de pescado',
+  'Se malogró 1 kilo de pollo',
   'El sábado hay un cumpleaños de 40 personas',
 ]
 
@@ -15,7 +15,7 @@ const ESTADOS = { confirmada: 'Guardado ✓', cancelada: 'Cancelado', deshecha: 
 
 export default function Asistente() {
   const [msgs, setMsgs] = useState([
-    { rol: 'bot', texto: 'Hola, soy tu asistente. Pregúntame por el stock, las ventas o las ganancias. También puedes escribirme lo que pasó, como "vendí 3 lomos", y yo te pido confirmar antes de guardar.' },
+    { rol: 'bot', texto: 'Hola, soy tu asistente. Pregúntame por el stock, las ventas o las ganancias. También puedes escribirme lo que pasó, como "vendí 12 polladas", y yo te pido confirmar antes de guardar.' },
   ])
   const [texto, setTexto] = useState('')
   const [escribiendo, setEscribiendo] = useState(false)

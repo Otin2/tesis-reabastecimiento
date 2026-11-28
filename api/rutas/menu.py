@@ -56,7 +56,7 @@ class LineaReceta(BaseModel):
 
 class Plato(BaseModel):
     nombre: str = Field(min_length=1)
-    categoria: Literal["Menú", "Carta", "Bebidas"]
+    categoria: Literal["Entrada", "Segundo", "Menú", "Carta", "Bebidas"]
     precio: float = Field(ge=0)
     activo: bool = True
     receta: list[LineaReceta] | None = None  # None = no tocar la receta actual

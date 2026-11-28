@@ -231,9 +231,12 @@ export default function Ganancias() {
           <div className="pg-head">
             <div>
               <div className="row-title">{p.nombre}</div>
-              <div className="muted small">{p.vendidos} vendidos · {fmtSoles(p.ganancia_total)} de ganancia</div>
+              {/* Las entradas van incluidas en el menú (precio 0): solo tienen costo. */}
+              <div className="muted small">
+                {p.vendidos} vendidos · {p.precio > 0 ? `${fmtSoles(p.ganancia_total)} de ganancia` : `${fmtSoles(-p.ganancia_total)} de costo`}
+              </div>
             </div>
-            <span className={`pill ${clase(p.margen_pct)}`}>{p.margen_pct} %</span>
+            {p.precio > 0 ? <span className={`pill ${clase(p.margen_pct)}`}>{p.margen_pct} %</span> : <span className="pill chip">Incluida</span>}
           </div>
           <div className="pg-nums small">
             <div><span className="muted">Precio</span><b>{fmtSoles(p.precio)}</b></div>

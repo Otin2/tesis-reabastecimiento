@@ -59,3 +59,19 @@ def hoy_lima():
     from zoneinfo import ZoneInfo
 
     return datetime.now(ZoneInfo("America/Lima")).date()
+
+
+def leer_todo(consulta_fn, bloque: int = 1000) -> list:
+    """Trae todas las filas de una consulta, en bloques (Supabase devuelve como máximo 1000 por respuesta).
+
+    `consulta_fn()` arma la consulta desde cero en cada llamada, p. ej.
+    `lambda: leer(u, "vista", "a,b").order("dia")`. Conviene ordenar para que los bloques no se mezclen.
+    """
+    filas: list = []
+    desde = 0
+    while True:
+        datos = consulta_fn().range(desde, desde + bloque - 1).execute().data
+        filas += datos
+        if len(datos) < bloque:
+            return filas
+        desde += bloque

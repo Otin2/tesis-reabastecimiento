@@ -113,7 +113,7 @@ export default function Inicio() {
 
       {/* Entrada al asistente con forma de caja de mensaje */}
       <Link to="/asistente" className="pregunta">
-        <span>Dile al asistente «vendí 3 lomos»</span>
+        <span>Dile al asistente «vendí 12 polladas»</span>
         <span className="send" aria-hidden="true">{Icons.enviar}</span>
       </Link>
     </div>

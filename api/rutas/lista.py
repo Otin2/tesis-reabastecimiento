@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from api import db
 from api.auth import Usuario, usuario_actual
 from api.db import insertar, leer
+from api.motor.pedido import calcular_pedido
 
 router = APIRouter(prefix="/api")
 
@@ -16,16 +17,27 @@ COLUMNAS_LINEA = (
 )
 
 
-@router.get("/lista-compras")
-def lista_compras(u: Usuario = Depends(usuario_actual)):
-    # La cantidad y el costo los calcula la vista lista_compras_sugerida.
-    lineas = leer(u, "lista_compras_sugerida", COLUMNAS_LINEA).order("nombre").execute().data
+def armar_lista(u: Usuario) -> dict:
+    """Lista de compras del restaurante. La usan la pantalla y el agente (pedido_sugerido)."""
+    # Con datos suficientes calcula el motor; si no, la regla de la vista lista_compras_sugerida.
+    pedido = calcular_pedido(u)
+    if pedido is not None:
+        lineas, metodo = pedido["lineas"], "motor"
+    else:
+        lineas = leer(u, "lista_compras_sugerida", COLUMNAS_LINEA).order("nombre").execute().data
+        metodo = "regla"
     lineas.sort(key=lambda l: l["nivel"] != "Crítico")  # Crítico primero (sort estable: luego por nombre)
     return {
         "fecha": db.hoy_lima().isoformat(),
         "costo_total": round(sum(float(l["costo_estimado"] or 0) for l in lineas), 2),
         "lineas": lineas,
+        "metodo": metodo,
     }
+
+
+@router.get("/lista-compras")
+def lista_compras(u: Usuario = Depends(usuario_actual)):
+    return armar_lista(u)
 
 
 class Evento(BaseModel):

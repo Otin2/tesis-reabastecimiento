@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, fmtSoles, motivoDe } from '../lib/api'
 import { Tarjeta, BotonPrimario } from '../components/ui'
 
-const CATEGORIAS = ['Todos', 'Menú', 'Carta', 'Bebidas']
+// [texto del filtro, categoría del plato]. Cada menú lleva una entrada y un segundo.
+const FILTROS = [['Todos', null], ['Entradas', 'Entrada'], ['Segundos', 'Segundo']]
 
 export default function RegistrarVenta() {
   const [platos, setPlatos] = useState([])
   const [cant, setCant] = useState({})
   const [busca, setBusca] = useState('')
-  const [cat, setCat] = useState('Todos')
+  const [cat, setCat] = useState(null)
   const [guardando, setGuardando] = useState(false)
   const [aviso, setAviso] = useState('')
   const [ultima, setUltima] = useState(null) // última venta guardada, para poder deshacerla
@@ -27,7 +28,7 @@ export default function RegistrarVenta() {
     () =>
       platos.filter(
         (p) =>
-          (cat === 'Todos' || p.categoria === cat) &&
+          (cat === null || p.categoria === cat) &&
           p.nombre.toLowerCase().includes(busca.toLowerCase()),
       ),
     [platos, cat, busca],
@@ -47,7 +48,10 @@ export default function RegistrarVenta() {
       return n ? { ...resto, [id]: n } : resto
     })
 
+  // Un menú = un segundo (S/ 14); las entradas van incluidas y no suman al total.
   const unidades = Object.values(cant).reduce((s, n) => s + n, 0)
+  const menus = platos.reduce((s, p) => s + (p.precio > 0 ? cant[p.id] || 0 : 0), 0)
+  const entradas = unidades - menus
   const total = platos.reduce((s, p) => s + (cant[p.id] || 0) * p.precio, 0)
 
   async function guardar() {
@@ -89,11 +93,11 @@ export default function RegistrarVenta() {
       )}
       <div className="screen" style={{ paddingBottom: 180 }}>
         <h1>Ventas del día</h1>
-        <p className="muted small">Al cierre, escribe cuántos platos vendiste de cada uno.</p>
+        <p className="muted small">Al cierre, escribe cuántas entradas y cuántos segundos vendiste de cada uno.</p>
         <input className="input" type="search" placeholder="Buscar plato…" aria-label="Buscar plato" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <div className="filters">
-          {CATEGORIAS.map((c) => (
-            <button key={c} className={`pill chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>
+          {FILTROS.map(([texto, c]) => (
+            <button key={texto} className={`pill chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{texto}</button>
           ))}
         </div>
 
@@ -102,7 +106,7 @@ export default function RegistrarVenta() {
             <Tarjeta key={p.id} className={`plato ${cant[p.id] ? 'sel' : ''}`}>
               <div>
                 <div className="plato-name">{p.nombre}</div>
-                <div className="plato-price">{fmtSoles(p.precio)}</div>
+                <div className="plato-price">{p.precio > 0 ? fmtSoles(p.precio) : 'Incluida en el menú'}</div>
               </div>
               <div className="stepper">
                 <button aria-label={`Quitar ${p.nombre}`} onClick={() => cambiar(p.id, -1)}>−</button>
@@ -117,7 +121,9 @@ export default function RegistrarVenta() {
 
       <div className="savebar">
         <div className="total">
-          <span className="muted small">{unidades} {unidades === 1 ? 'plato' : 'platos'}</span>
+          <span className="muted small">
+            {menus} {menus === 1 ? 'menú' : 'menús'}{entradas > 0 && ` · ${entradas} ${entradas === 1 ? 'entrada' : 'entradas'}`}
+          </span>
           <strong>{fmtSoles(total)}</strong>
         </div>
         <BotonPrimario disabled={!unidades || guardando} onClick={guardar}>

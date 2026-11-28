@@ -52,7 +52,7 @@ def test_lista_del_restaurante_critico_primero(api, base):
 
 def test_lista_vacia(api, monkeypatch):
     usar(monkeypatch, {**TABLAS, "lista_compras_sugerida": []})
-    assert api.get("/api/lista-compras", headers=h("token-u1")).json() == {"fecha": HOY.isoformat(), "costo_total": 0, "lineas": []}
+    assert api.get("/api/lista-compras", headers=h("token-u1")).json() == {"fecha": HOY.isoformat(), "costo_total": 0, "lineas": [], "metodo": "regla"}
 
 
 def test_evento_guarda_restaurante_y_usuario_del_token(api, base):
