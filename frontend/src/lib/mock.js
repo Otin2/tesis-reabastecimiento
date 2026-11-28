@@ -417,7 +417,7 @@ function proponer(texto) {
     }
   }
 
-  // Merma o uso propio: "se malogró 1 kilo de pescado" / "usamos 2 kg de pollo para el personal"
+  // Merma o uso propio: "se malogró 1 kilo de pollo" / "usamos 2 kg de pollo para el personal"
   const propio = /personal|propio|comimos|almuerzo del/.test(t)
   if (propio || /malog|bote|perdi|se cayo|vencio|desech|se echo/.test(t)) {
     const c = cantidadInsumo(t)
@@ -761,7 +761,7 @@ export const mock = {
     if (insumo && /(por qu[eé]|porque|explica)/.test(t) && /(compr|sugier|recomiend|lista)/.test(t)) {
       const diario = (insumo.uso_semanal ?? 0) / 7
       return {
-        respuesta: `De ${insumo.nombre.toLowerCase()} quedan ${enKg(insumo)} y se usan unos ${(diario / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 })} ${insumo.unidad === 'g' ? 'kg' : 'L'} al día, así que alcanza ${diasRestantes(insumo)} días. Tu aviso está en ${(insumo.punto_reorden / 1000).toLocaleString('es-PE')} ${insumo.unidad === 'g' ? 'kg' : 'L'}, por eso te lo sugiero.`,
+        respuesta: `De ${insumo.nombre.toLowerCase()} quedan ${enKg(insumo)} y se usan unos ${(diario / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 })} ${insumo.unidad === 'g' ? 'kg' : 'L'} al día, así que alcanza ${diasRestantes(insumo)} ${diasRestantes(insumo) === 1 ? 'día' : 'días'}. Tu aviso está en ${(insumo.punto_reorden / 1000).toLocaleString('es-PE')} ${insumo.unidad === 'g' ? 'kg' : 'L'}, por eso te lo sugiero.`,
         funcion_usada: 'explicar_compra',
       }
     }

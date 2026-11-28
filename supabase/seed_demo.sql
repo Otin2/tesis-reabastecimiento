@@ -41,7 +41,7 @@ declare
   p1 bigint; p2 bigint; p3 bigint;                           -- proveedores
   hoy date := (now() at time zone 'America/Lima')::date;
   s int;                                                     -- días que se mueven las fechas del CSV
-  n_dias int; n_detalle int; n_esperado int; n_plan int; n_plan_futuro int;
+  n_detalle int; n_esperado int; n_plan int; n_plan_futuro int;
   n_ventas int; n_movs int; n_compras int;
   v_resumen jsonb;
 
