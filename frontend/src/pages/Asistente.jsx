@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, motivoDe } from '../lib/api'
 import { Burbuja, BotonPrimario, Icons } from '../components/ui'
-import { PAGOS } from './VentasHoy'
 
 const SUGERENCIAS = [
   'Vendí 2 lomos y 1 ceviche',
@@ -34,7 +33,7 @@ export default function Asistente() {
     setEscribiendo(true)
     try {
       const r = await api.chat(pregunta)
-      setMsgs((m) => [...m, { rol: 'bot', texto: r.respuesta, accion: r.accion, estado: r.accion ? 'pendiente' : undefined, pago: 'efectivo', tipo: 'mesa' }])
+      setMsgs((m) => [...m, { rol: 'bot', texto: r.respuesta, accion: r.accion, estado: r.accion ? 'pendiente' : undefined }])
     } catch {
       setMsgs((m) => [...m, { rol: 'bot', texto: 'Ahora no puedo responder. Intenta de nuevo en un momento.' }])
     } finally {
@@ -44,9 +43,9 @@ export default function Asistente() {
 
   // Confirmar o cancelar lo que el agente propuso. Solo al confirmar se guarda algo.
   async function resolver(indice, confirmar) {
-    const { accion, pago, tipo } = msgs[indice]
-    // Una venta se guarda con el pago y el tipo elegidos en la tarjeta, igual que en Vender.
-    const opciones = accion.tipo === 'venta' ? { metodo_pago: pago, tipo } : {}
+    const { accion } = msgs[indice]
+    // Las ventas se registran por día y por plato: no se pide forma de pago ni tipo de atención.
+    const opciones = {}
     setMsgs((m) => m.map((x, i) => (i === indice ? { ...x, estado: 'procesando' } : x)))
     try {
       const r = confirmar ? await api.confirmarAccion(accion.id, opciones) : await api.cancelarAccion(accion.id)
@@ -61,9 +60,6 @@ export default function Asistente() {
       ])
     }
   }
-
-  const elegir = (indice, campo, valor) =>
-    setMsgs((m) => m.map((x, i) => (i === indice ? { ...x, [campo]: valor } : x)))
 
   // Anula la venta que se acaba de guardar desde el chat (los insumos vuelven al stock).
   async function deshacerVenta(indice) {
@@ -93,19 +89,6 @@ export default function Asistente() {
             {m.accion && (
               <div className="accion">
                 <div className="accion-resumen">{m.accion.resumen}</div>
-                {m.accion.tipo === 'venta' && (m.estado === 'pendiente' || m.estado === 'procesando') && (
-                  <div className="accion-opciones">
-                    <div className="segmentos compacto" role="radiogroup" aria-label="Método de pago">
-                      {Object.entries(PAGOS).map(([k, t]) => (
-                        <button key={k} type="button" role="radio" aria-checked={m.pago === k} className={m.pago === k ? 'on' : ''} disabled={m.estado === 'procesando'} onClick={() => elegir(i, 'pago', k)}>{t}</button>
-                      ))}
-                    </div>
-                    <div className="segmentos dos compacto" role="radiogroup" aria-label="Tipo de venta">
-                      <button type="button" role="radio" aria-checked={m.tipo === 'mesa'} className={m.tipo === 'mesa' ? 'on' : ''} disabled={m.estado === 'procesando'} onClick={() => elegir(i, 'tipo', 'mesa')}>En mesa</button>
-                      <button type="button" role="radio" aria-checked={m.tipo === 'llevar'} className={m.tipo === 'llevar' ? 'on' : ''} disabled={m.estado === 'procesando'} onClick={() => elegir(i, 'tipo', 'llevar')}>Para llevar</button>
-                    </div>
-                  </div>
-                )}
                 {m.estado === 'pendiente' || m.estado === 'procesando' ? (
                   <div className="actions" style={{ marginTop: 10 }}>
                     <BotonPrimario variante="ghost" className="small" disabled={m.estado === 'procesando'} onClick={() => resolver(i, false)}>Cancelar</BotonPrimario>

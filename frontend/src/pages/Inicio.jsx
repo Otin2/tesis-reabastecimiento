@@ -1,32 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, fmtCantidad, fmtDias, fmtSoles } from '../lib/api'
 import { useAjustes } from '../lib/ajustes'
 import { Tarjeta, Pill, BotonPrimario, BotonEnlace, Medidor, Icons } from '../components/ui'
-import { PAGOS } from './VentasHoy'
 
 const saludo = () => {
   const h = new Date().getHours()
   return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'
 }
-const hora12 = (h) => `${h % 12 || 12} ${h < 12 ? 'a. m.' : 'p. m.'}`
-
-// Ventas activas de hoy agrupadas por hora: de la primera venta hasta ahora (mínimo 6 horas, máximo 12).
-function ventasPorHora(ventas) {
-  if (!ventas.length) return []
-  const porHora = {}
-  ventas.forEach((v) => {
-    const h = new Date(v.fecha).getHours()
-    porHora[h] = (porHora[h] || 0) + v.total
-  })
-  const horas = Object.keys(porHora).map(Number)
-  const desde = Math.min(...horas)
-  const hasta = Math.min(Math.max(...horas, new Date().getHours(), desde + 5), desde + 11, 23)
-  const lista = []
-  for (let h = desde; h <= hasta; h++) lista.push({ h, total: porHora[h] || 0 })
-  return lista
-}
-
 export default function Inicio() {
   const { ajustes } = useAjustes()
   const [data, setData] = useState(null)
@@ -46,13 +27,6 @@ export default function Inicio() {
   const alertas = data?.por_agotarse ?? []
   const porVencer = data?.por_vencer ?? []
 
-  const horas = useMemo(() => ventasPorHora(ventas), [ventas])
-  const maxHora = Math.max(...horas.map((x) => x.total), 1)
-  const pico = horas.reduce((m, x) => (x.total > (m?.total ?? 0) ? x : m), null)
-  const pagos = Object.keys(PAGOS).map((k) => ({
-    k,
-    total: ventas.filter((v) => v.metodo_pago === k).reduce((s, v) => s + v.total, 0),
-  }))
 
   return (
     <div className="screen">
@@ -81,37 +55,12 @@ export default function Inicio() {
           <div className="hero-num">{data ? fmtSoles(data.total) : '–'}</div>
           <p>
             {!data ? ' ' : data.platos === 0 ? 'Todavía no hay ventas hoy' : (
-              `${data.platos} ${data.platos === 1 ? 'plato' : 'platos'}${ventas.length ? ` en ${ventas.length} ${ventas.length === 1 ? 'venta' : 'ventas'}` : ''}`
+              `${data.platos} ${data.platos === 1 ? 'plato vendido' : 'platos vendidos'}`
             )}
           </p>
         </Link>
 
-        {horas.length > 1 && (
-          <>
-            <div className="horas" role="img" aria-label={`Ventas por hora. La hora con más ventas fue ${hora12(pico.h)}, con ${fmtSoles(pico.total)}.`}>
-              {horas.map((x, n) => (
-                <div className="hora" key={x.h}>
-                  <i className={x.total ? '' : 'vacia'} style={{ height: x.total ? Math.max(6, Math.round((x.total / maxHora) * 56)) : 3, animationDelay: `${n * 40}ms` }} />
-                  <span>{x.h % 12 || 12}</span>
-                </div>
-              ))}
-            </div>
-            <p className="small">Más movimiento a las {hora12(pico.h)}</p>
-          </>
-        )}
-
-        {ventas.length > 0 && (
-          <div className="hero-grid hoy-pagos">
-            {pagos.map((p) => (
-              <div key={p.k}>
-                <span className="small">{PAGOS[p.k]}</span>
-                <b>{fmtSoles(p.total)}</b>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <BotonEnlace to="/vender" className="big hoy-cta">Registrar venta</BotonEnlace>
+        <BotonEnlace to="/vender" className="big hoy-cta">Registrar ventas del día</BotonEnlace>
       </section>
 
       {/* Qué falta y cuánto cuesta reponerlo */}
