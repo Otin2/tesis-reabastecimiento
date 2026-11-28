@@ -42,6 +42,11 @@ export const api = {
   platosAdmin: () => (DEMO ? mock.platosAdmin() : request('/menu')),
   guardarPlato: (p) => (DEMO ? mock.guardarPlato(p) : request(p.id ? `/menu/${p.id}` : '/menu', { method: p.id ? 'PUT' : 'POST', body: p })),
 
+  // Menú de la semana: qué entradas y segundos ofrece cada día (lunes a sábado). desde = 'YYYY-MM-DD'.
+  menuPlanificado: (desde) => (DEMO ? mock.menuPlanificado(desde) : request(`/menu-planificado?desde=${desde}`)),
+  guardarMenuDia: (fecha, plato_ids) =>
+    (DEMO ? mock.guardarMenuDia(fecha, plato_ids) : request('/menu-planificado', { method: 'PUT', body: { fecha, plato_ids } })),
+
   // Insumos, stock y compras
   insumos: () => (DEMO ? mock.insumos() : request('/insumos')),
   crearInsumo: (d) => (DEMO ? mock.crearInsumo(d) : post('/insumos', d)),

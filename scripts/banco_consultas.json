@@ -1,0 +1,202 @@
+[
+ {
+  "consulta": "¿Cuánto pollo queda?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Me queda arroz suficiente?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Cuántos kilos de papa amarilla tengo?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Hay limón?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Cuánto aceite me queda?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Tengo carne para el lomo de mañana?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Cuánta cebolla roja hay en stock?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Queda choclo para la pachamanca?",
+  "funcion_esperada": "consultar_stock"
+ },
+ {
+  "consulta": "¿Qué insumos se están acabando?",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "¿Qué me falta comprar con urgencia?",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "¿Algún insumo en nivel crítico?",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "Dame las alertas de stock",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "¿Qué está por agotarse?",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "¿Hay algo bajo el mínimo?",
+  "funcion_esperada": "insumos_por_agotarse"
+ },
+ {
+  "consulta": "¿Qué plato se vendió más hoy?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuántos menús vendí ayer?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuánto vendí esta semana?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuántas polladas salieron este mes?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "Ventas de lomo saltado de la semana",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuál fue el plato menos vendido del mes?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuánto facturé hoy?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuántos tallarines verdes vendí ayer?",
+  "funcion_esperada": "ventas_por_plato"
+ },
+ {
+  "consulta": "¿Cuánto gano por cada lomo saltado?",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "¿Qué plato me deja más margen?",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "¿Cuál es el costo del ají de gallina?",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "¿El menú del día es rentable?",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "Margen de todos los platos",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "¿Cuánto me cuesta preparar un cau cau?",
+  "funcion_esperada": "margen_por_plato"
+ },
+ {
+  "consulta": "¿Qué tengo que comprar esta semana?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "Dame el pedido sugerido",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuánto pollo debo comprar?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuánto me va a costar el pedido?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuántos sacos de arroz compro?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "Arma mi lista de compras",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuánta papa compro para el fin de semana?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Necesito comprar pescado?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Qué compro mañana en el mercado?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuánto tomate me recomiendas comprar?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Hay que reponer aceite?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Cuánto limón debo pedir?",
+  "funcion_esperada": "pedido_sugerido"
+ },
+ {
+  "consulta": "¿Quién ganó el partido de ayer?",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "Escríbeme un poema",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "¿Cómo está el clima hoy?",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "¿Cuál es la capital de Francia?",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "Recomiéndame una película",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "¿Cómo hago una pachamanca?",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "Tradúceme esto al inglés",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "¿Cuánto está el dólar?",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "Cuéntame un chiste",
+  "funcion_esperada": "fuera_de_tema"
+ },
+ {
+  "consulta": "¿Qué opinas de la política?",
+  "funcion_esperada": "fuera_de_tema"
+ }
+]

@@ -1,4 +1,5 @@
-// Datos de ejemplo para el MODO DEMO (sin backend). Coinciden con el seed del PLAN.
+// Datos de ejemplo para el MODO DEMO (sin backend): el restaurante del caso real.
+// Vende un MENÚ a S/ 14 (1 entrada + 1 segundo) de lunes a sábado, ~40 menús al día.
 // Unidades base: g, ml, unid. Todo vive en memoria: al recargar la página vuelve al inicio.
 
 const DIA = 86400000
@@ -10,46 +11,126 @@ const hoyA = (h, m) => {
 }
 const pausa = (ms = 250) => new Promise((r) => setTimeout(r, ms))
 
+const PRECIO_MENU = 14
+const A = 200 // arroz por plato
+
+// Datos del caso (datos/motor_restaurante.py): [nombre, unidad base, precio por kg|L|unid, vida útil en días, presentación de compra,
+// stock de ejemplo, punto de aviso, uso semanal]. El stock y el aviso están pensados para ~40 menús al día.
+const INSUMOS_CASO = [
+  ['Pollo', 'g', 7.0, 2, 250, 4500, 11000, 33000],
+  ['Carne de res', 'g', 26.0, 2, 250, 9000, 3000, 7000],
+  ['Carne molida', 'g', 18.0, 2, 250, 5000, 1500, 3500],
+  ['Mondongo', 'g', 13.0, 2, 250, 4000, 2500, 5000],
+  ['Arroz', 'g', 3.85, null, 1000, 40000, 12000, 38000],
+  ['Fideo', 'g', 4.0, null, 1000, 12000, 4000, 10000],
+  ['Papa', 'g', 4.7, null, 250, 70000, 20000, 60000],
+  ['Cebolla', 'g', 5.0, null, 250, 5000, 6000, 12000],
+  ['Tomate', 'g', 6.0, null, 250, 9000, 4000, 10000],
+  ['Ají', 'g', 7.0, null, 250, 3000, 1000, 4000],
+  ['Huevo', 'g', 8.0, null, 250, 2000, 3000, 7000],
+  ['Verdura china', 'g', 8.0, null, 250, 3000, 1000, 2500],
+  ['Ulluco', 'g', 6.0, null, 250, 2500, 500, 1500],
+  ['Aceite', 'ml', 6.0, null, 1000, 2500, 3000, 6000],
+  ['Choclo', 'unid', 3.0, null, 1, 60, 25, 60],
+]
+
+// [nombre, peso de popularidad, receta {insumo: cantidad en unidad base}]
+const SEGUNDOS_CASO = [
+  ['Pollo a la olla', 26, { Pollo: 250, Papa: 180, Cebolla: 30, Huevo: 20, Arroz: A }],
+  ['Pollada', 30, { Pollo: 300, Papa: 200, Ají: 15, Aceite: 30, Arroz: A }],
+  ['Arroz con pollo', 27, { Pollo: 250, Cebolla: 30, Ají: 15, Aceite: 15, Arroz: A }],
+  ['Lomo saltado', 25, { 'Carne de res': 180, Cebolla: 80, Tomate: 80, Papa: 200, Aceite: 30, Arroz: A }],
+  ['Escabeche de pollo', 13, { Pollo: 250, Cebolla: 120, Ají: 15, Aceite: 20, Huevo: 30, Arroz: A }],
+  ['Tallarín rojo', 13, { Fideo: 180, 'Carne molida': 120, Tomate: 150, Cebolla: 50, Aceite: 15 }],
+  ['Tallarín verde con pollo', 13, { Fideo: 180, Pollo: 250, Cebolla: 30, Aceite: 15 }],
+  ['Pollo salteado', 13, { Pollo: 200, Cebolla: 80, Tomate: 80, Papa: 150, Aceite: 20, Arroz: A }],
+  ['Pollo oriental', 13, { Pollo: 200, 'Verdura china': 80, Cebolla: 50, Aceite: 20, Arroz: A }],
+  ['Pachamanca', 13, { Pollo: 150, 'Carne de res': 100, Papa: 200, Choclo: 0.5, Arroz: A }],
+  ['Estofado de pollo', 13, { Pollo: 250, Papa: 150, Tomate: 80, Cebolla: 50, Aceite: 15, Arroz: A }],
+  ['Pollo al vino', 13, { Pollo: 250, Papa: 100, Cebolla: 60, Aceite: 15, Arroz: A }],
+  ['Mondonguito', 11, { Mondongo: 200, Papa: 150, Ají: 15, Cebolla: 40, Aceite: 15, Arroz: A }],
+  ['Cau cau', 11, { Mondongo: 180, Papa: 200, Ají: 20, Cebolla: 40, Aceite: 15, Arroz: A }],
+  ['Olluquito', 6, { 'Carne de res': 100, Ulluco: 250, Cebolla: 30, Ají: 10, Aceite: 10, Arroz: A }],
+]
+
+// Las entradas van incluidas en el menú: precio 0. [nombre, receta]
+const ENTRADAS_CASO = [
+  ['Papa a la huancaína', { Papa: 200, Ají: 20, Huevo: 30 }],
+  ['Ocopa', { Papa: 200, Ají: 10, Huevo: 30 }],
+  ['Huevo a la rusa', { Huevo: 60, Papa: 100 }],
+  ['Ensalada rusa', { Papa: 120, Huevo: 30 }],
+  ['Tequeños', { Aceite: 30 }],
+  ['Papa con crema de pimiento', { Papa: 200, Aceite: 10 }],
+  ['Salpicón de pollo', { Pollo: 100, Papa: 80, Tomate: 40, Cebolla: 30 }],
+  ['Ensalada fresca', { Tomate: 80, Cebolla: 40 }],
+  ['Ensalada cocida', { Papa: 100, Choclo: 0.25 }],
+  ['Ensalada blanca', { Papa: 100, Cebolla: 20 }],
+]
+
+// Cómo se nombra cada plato al hablar con el asistente (se compara sin tildes y en minúsculas).
+const ALIAS = {
+  'Pollo a la olla': 'pollo a la olla|pollos a la olla',
+  Pollada: 'pollad',
+  'Arroz con pollo': 'arroz con pollo|arroces con pollo',
+  'Lomo saltado': 'lomo',
+  'Escabeche de pollo': 'escabeche',
+  'Tallarín rojo': 'tallarin(?:es)? rojo',
+  'Tallarín verde con pollo': 'tallarin(?:es)? verde',
+  'Pollo salteado': 'pollo salteado|pollos salteado',
+  'Pollo oriental': 'pollo oriental|pollos oriental',
+  Pachamanca: 'pachamanca',
+  'Estofado de pollo': 'estofado',
+  'Pollo al vino': 'pollo al vino|pollos al vino',
+  Mondonguito: 'mondonguito|mondongo',
+  'Cau cau': 'cau cau|caucau',
+  Olluquito: 'olluquito',
+  'Papa a la huancaína': 'huancaina',
+  Ocopa: 'ocopa',
+  'Huevo a la rusa': 'huevos? a la rusa',
+  'Ensalada rusa': 'ensalada rusa',
+  Tequeños: 'tequeno',
+  'Papa con crema de pimiento': 'papa con crema|papas con crema',
+  'Salpicón de pollo': 'salpicon',
+  'Ensalada fresca': 'ensalada fresca',
+  'Ensalada cocida': 'ensalada cocida',
+  'Ensalada blanca': 'ensalada blanca',
+}
+
+// Platos: primero las 10 entradas (ids 1 a 10), luego los 15 segundos (ids 11 a 25).
 let platos = [
-  { id: 1, nombre: 'Menú del día', categoria: 'Menú', precio: 12, activo: true },
-  { id: 2, nombre: 'Lomo saltado', categoria: 'Carta', precio: 22, activo: true },
-  { id: 3, nombre: 'Arroz con pollo', categoria: 'Carta', precio: 16, activo: true },
-  { id: 4, nombre: 'Ají de gallina', categoria: 'Carta', precio: 16, activo: true },
-  { id: 5, nombre: 'Ceviche', categoria: 'Carta', precio: 25, activo: true },
-  { id: 6, nombre: 'Chicha morada (jarra)', categoria: 'Bebidas', precio: 10, activo: true },
+  ...ENTRADAS_CASO.map(([nombre], k) => ({ id: k + 1, nombre, categoria: 'Entrada', precio: 0, activo: true })),
+  ...SEGUNDOS_CASO.map(([nombre], k) => ({ id: ENTRADAS_CASO.length + k + 1, nombre, categoria: 'Segundo', precio: PRECIO_MENU, activo: true })),
 ]
 
 const insumos = [
-  { id: 1, nombre: 'Pollo', unidad: 'g', stock: 3000, punto_reorden: 8000, presentacion_compra: 1000, costo_unitario: 0.012, uso_semanal: 14000, vida_util_dias: 4 },
-  { id: 2, nombre: 'Papa amarilla', unidad: 'g', stock: 10000, punto_reorden: 15000, presentacion_compra: 5000, costo_unitario: 0.0032, uso_semanal: 22000 },
-  { id: 3, nombre: 'Ají amarillo', unidad: 'g', stock: 500, punto_reorden: 2000, presentacion_compra: 500, costo_unitario: 0.008, uso_semanal: 2500 },
-  { id: 4, nombre: 'Cebolla roja', unidad: 'g', stock: 3000, punto_reorden: 5000, presentacion_compra: 1000, costo_unitario: 0.0028, uso_semanal: 7000 },
-  { id: 5, nombre: 'Carne de res', unidad: 'g', stock: 12000, punto_reorden: 8000, presentacion_compra: 1000, costo_unitario: 0.035, uso_semanal: 9000 },
-  { id: 6, nombre: 'Arroz', unidad: 'g', stock: 40000, punto_reorden: 15000, presentacion_compra: 50000, costo_unitario: 0.0045, uso_semanal: 18000 },
-  { id: 7, nombre: 'Aceite', unidad: 'ml', stock: 9000, punto_reorden: 3000, presentacion_compra: 1000, costo_unitario: 0.009, uso_semanal: 3500 },
-  { id: 8, nombre: 'Tomate', unidad: 'g', stock: 6000, punto_reorden: 3000, presentacion_compra: 1000, costo_unitario: 0.004, uso_semanal: 4000, vida_util_dias: 6 },
-  { id: 9, nombre: 'Pescado', unidad: 'g', stock: 5000, punto_reorden: 3000, presentacion_compra: 1000, costo_unitario: 0.03, uso_semanal: 6000, vida_util_dias: 2 },
-  { id: 10, nombre: 'Limón', unidad: 'g', stock: 3000, punto_reorden: 1500, presentacion_compra: 1000, costo_unitario: 0.006, uso_semanal: 2000 },
-  { id: 11, nombre: 'Maíz morado', unidad: 'g', stock: 2500, punto_reorden: 1000, presentacion_compra: 1000, costo_unitario: 0.008, uso_semanal: 1500 },
+  ...INSUMOS_CASO.map(([nombre, unidad, precio, vida, presentacion, stock, punto, uso], k) => ({
+    id: k + 1,
+    nombre,
+    unidad,
+    stock,
+    punto_reorden: punto,
+    presentacion_compra: presentacion,
+    // El precio es por kg o L (se guarda por g o ml); el choclo, por unidad.
+    costo_unitario: unidad === 'unid' ? precio : precio / 1000,
+    uso_semanal: uso,
+    ...(vida ? { vida_util_dias: vida } : {}),
+  })),
   // Uso general: no entran en recetas, no descuentan stock ni generan alertas.
-  { id: 12, nombre: 'Servilletas', unidad: 'unid', en_recetas: false, stock: null, presentacion_compra: 100, costo_unitario: 0.03 },
-  { id: 13, nombre: 'Bolsas para llevar', unidad: 'unid', en_recetas: false, stock: null, presentacion_compra: 50, costo_unitario: 0.1 },
+  { id: 16, nombre: 'Servilletas', unidad: 'unid', en_recetas: false, stock: null, presentacion_compra: 100, costo_unitario: 0.03 },
+  { id: 17, nombre: 'Bolsas para llevar', unidad: 'unid', en_recetas: false, stock: null, presentacion_compra: 50, costo_unitario: 0.1 },
 ]
 
-// Cuánto lleva UN plato de cada insumo (unidad base). El lomo saltado coincide con el PLAN:
-// costo 9.29, ganancia 12.71, margen 57.8 %.
-const recetas = {
-  1: [{ insumo_id: 1, cantidad: 120 }, { insumo_id: 6, cantidad: 150 }, { insumo_id: 2, cantidad: 100 }, { insumo_id: 7, cantidad: 15 }, { insumo_id: 4, cantidad: 40 }],
-  2: [{ insumo_id: 5, cantidad: 200 }, { insumo_id: 2, cantidad: 250 }, { insumo_id: 6, cantidad: 150 }, { insumo_id: 8, cantidad: 80 }, { insumo_id: 7, cantidad: 30 }, { insumo_id: 4, cantidad: 80 }],
-  3: [{ insumo_id: 1, cantidad: 250 }, { insumo_id: 6, cantidad: 180 }, { insumo_id: 3, cantidad: 30 }, { insumo_id: 4, cantidad: 60 }, { insumo_id: 7, cantidad: 20 }],
-  4: [{ insumo_id: 1, cantidad: 200 }, { insumo_id: 2, cantidad: 200 }, { insumo_id: 3, cantidad: 50 }, { insumo_id: 6, cantidad: 150 }, { insumo_id: 7, cantidad: 20 }],
-  5: [{ insumo_id: 9, cantidad: 250 }, { insumo_id: 10, cantidad: 60 }, { insumo_id: 4, cantidad: 60 }, { insumo_id: 3, cantidad: 20 }],
-  6: [{ insumo_id: 11, cantidad: 150 }, { insumo_id: 10, cantidad: 20 }],
-}
+// Cuánto lleva UN plato de cada insumo (unidad base).
+const recetas = {}
+;[...ENTRADAS_CASO, ...SEGUNDOS_CASO.map(([n, , r]) => [n, r])].forEach(([nombre, receta]) => {
+  const plato = platos.find((p) => p.nombre === nombre)
+  recetas[plato.id] = Object.entries(receta).map(([ins, cantidad]) => ({ insumo_id: insumos.find((i) => i.nombre === ins).id, cantidad }))
+})
 
+// Compras recientes de lo perecible (alimentan el aviso "por vencer": el pollo y la carne duran ~2 días).
 const compras = [
-  { insumo_id: 1, cantidad: 8000, costo_total: 96, fecha: hace(3) },
-  { insumo_id: 9, cantidad: 6000, costo_total: 180, fecha: hace(1) },
+  { insumo_id: 1, cantidad: 12000, costo_total: 84, fecha: hace(1) },
+  { insumo_id: 2, cantidad: 8000, costo_total: 208, fecha: hace(2) },
 ]
 let sigCompra = 1
 const comprasDeshacibles = new Map() // id de compra -> lo necesario para deshacerla
@@ -58,21 +139,31 @@ const item = (plato_id, cantidad) => {
   const p = platos.find((x) => x.id === plato_id)
   return { plato_id, nombre: p.nombre, cantidad, precio_unitario: p.precio }
 }
-let sigVenta = 7
+const idPlato = (nombre) => platos.find((p) => p.nombre === nombre).id
+let sigVenta = 3
+// Cierre de hoy: 40 menús (40 segundos a S/ 14 y 40 entradas incluidas), registrados en dos tandas.
 const ventasLog = [
-  { id: 1, fecha: hoyA(12, 5), tipo: 'mesa', mesa: '3', metodo_pago: 'efectivo', items: [item(2, 2), item(6, 1)], estado: 'activa' },
-  { id: 2, fecha: hoyA(12, 40), tipo: 'mesa', mesa: '5', metodo_pago: 'yape_plin', items: [item(1, 3)], estado: 'activa' },
-  { id: 3, fecha: hoyA(13, 10), tipo: 'llevar', mesa: '', metodo_pago: 'efectivo', items: [item(3, 2)], estado: 'activa' },
-  { id: 4, fecha: hoyA(13, 30), tipo: 'mesa', mesa: '1', metodo_pago: 'tarjeta', items: [item(5, 2), item(6, 1)], estado: 'activa' },
-  { id: 5, fecha: hoyA(14, 0), tipo: 'mesa', mesa: '2', metodo_pago: 'efectivo', items: [item(4, 2), item(1, 2)], estado: 'activa' },
-  { id: 6, fecha: hoyA(14, 20), tipo: 'llevar', mesa: '', metodo_pago: 'yape_plin', items: [item(2, 2), item(5, 1)], estado: 'activa' },
+  {
+    id: 1, fecha: hoyA(14, 30), tipo: 'mesa', mesa: '', metodo_pago: 'efectivo', estado: 'activa',
+    items: [
+      item(idPlato('Pollada'), 6), item(idPlato('Lomo saltado'), 5), item(idPlato('Arroz con pollo'), 5), item(idPlato('Pollo a la olla'), 4), item(idPlato('Tallarín rojo'), 2),
+      item(idPlato('Papa a la huancaína'), 6), item(idPlato('Ocopa'), 5), item(idPlato('Huevo a la rusa'), 5), item(idPlato('Ensalada rusa'), 5), item(idPlato('Tequeños'), 1),
+    ],
+  },
+  {
+    id: 2, fecha: hoyA(15, 40), tipo: 'mesa', mesa: '', metodo_pago: 'efectivo', estado: 'activa',
+    items: [
+      item(idPlato('Pollada'), 5), item(idPlato('Lomo saltado'), 4), item(idPlato('Arroz con pollo'), 4), item(idPlato('Pollo a la olla'), 3), item(idPlato('Tallarín rojo'), 2),
+      item(idPlato('Papa a la huancaína'), 4), item(idPlato('Ocopa'), 4), item(idPlato('Huevo a la rusa'), 4), item(idPlato('Ensalada rusa'), 4), item(idPlato('Tequeños'), 2),
+    ],
+  },
 ].map((v) => ({ ...v, total: totalItems(v.items) }))
 
 function totalItems(items) {
   return +items.reduce((s, it) => s + it.cantidad * it.precio_unitario, 0).toFixed(2)
 }
 
-let perdidas = 24.5 // costo de mermas y uso propio de la semana (suma al registrar nuevas)
+let perdidas = 32 // costo de mermas y uso propio de la semana (suma al registrar nuevas)
 
 // ---------- Cálculos ----------
 
@@ -157,9 +248,14 @@ function moverStock(items, signo) {
 
 // ---------- Ganancias ----------
 
-const vendidosSemana = { 1: 70, 2: 48, 3: 35, 4: 30, 5: 26, 6: 40 }
-const pesoDia = [0.1, 0.11, 0.12, 0.13, 0.17, 0.2, 0.17]
-const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+// Platos vendidos en una semana de referencia (~240 menús: 6 días a ~40). Cada menú lleva 1 entrada y 1 segundo.
+const vendidosSemana = Object.fromEntries([
+  ...ENTRADAS_CASO.map(([nombre]) => [idPlato(nombre), 24]),
+  ...SEGUNDOS_CASO.map(([nombre, peso]) => [idPlato(nombre), peso]),
+])
+// Lunes a sábado (el domingo no abre); el sábado se vende más.
+const pesoDia = [0.149, 0.157, 0.165, 0.165, 0.179, 0.185]
+const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
 
 // Gastos de ejemplo. Los fijos se pagan cada mes: en un periodo cuenta la parte que le toca (días/30).
 // Los de "solo esta vez" cuentan completos en el periodo actual.
@@ -251,7 +347,7 @@ function calcularGanancias(periodo = 'semana') {
 // ---------- Agente: interpreta frases y PROPONE acciones (nada se guarda sin confirmar) ----------
 
 const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const NUMS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 }
+const NUMS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20 }
 const ER_NUM = `\\d+|${Object.keys(NUMS).join('|')}`
 const aNumero = (x) => (NUMS[x] ?? parseFloat(String(x).replace(',', '.')))
 const UNID = { kg: ['g', 1000], kilo: ['g', 1000], kilos: ['g', 1000], g: ['g', 1], gramos: ['g', 1], l: ['ml', 1000], litro: ['ml', 1000], litros: ['ml', 1000] }
@@ -266,10 +362,21 @@ function nueva(tipo, resumen, payload) {
   return { id, tipo, resumen }
 }
 
+// Insumo nombrado en la frase: primero el nombre completo ("carne molida"), luego la primera palabra ("carne" = carne de res).
+function buscarInsumo(t) {
+  const lista = insumos.filter((x) => x.en_recetas !== false)
+  return lista.find((x) => t.includes(norm(x.nombre))) ?? lista.find((x) => t.includes(norm(x.nombre).split(' ')[0]))
+}
+
+// Plato nombrado en la frase ("lomos", "polladas", "pollo salteado").
+function buscarPlato(t) {
+  return platos.find((p) => new RegExp(ALIAS[p.nombre] ?? norm(p.nombre)).test(t))
+}
+
 // Busca "<cantidad> <unidad> de <insumo>" en la frase.
 function cantidadInsumo(t) {
   const m = t.match(/(\d+(?:[.,]\d+)?)\s*(kg|kilos?|gramos?|g|litros?|l)\b/)
-  const i = insumos.find((x) => x.en_recetas !== false && t.includes(norm(x.nombre).split(' ')[0]))
+  const i = buscarInsumo(t)
   if (!m || !i) return null
   const [base, factor] = UNID[m[2]]
   if (base !== i.unidad) return null
@@ -280,12 +387,11 @@ function cantidadInsumo(t) {
 function proponer(texto) {
   const t = norm(texto)
 
-  // Venta: "vendí 3 lomos y 2 ceviches"
+  // Venta: "vendí 12 polladas y 8 lomos"
   if (/vend[io]|vendieron|vendimos/.test(t)) {
     const items = []
     platos.forEach((p) => {
-      const clave = norm(p.nombre).split(' ')[0]
-      const m = t.match(new RegExp(`(${ER_NUM})\\s+(?:de\\s+)?${clave}`))
+      const m = t.match(new RegExp(`(${ER_NUM})\\s+(?:de\\s+)?(?:${ALIAS[p.nombre] ?? norm(p.nombre)})`))
       if (m) items.push({ plato_id: p.id, cantidad: aNumero(m[1]), nombre: p.nombre, precio: p.precio })
     })
     if (items.length) {
@@ -334,7 +440,34 @@ function proponer(texto) {
 }
 
 // kg o L por unidad "grande" del insumo (para precios "a X el kilo").
+const fmtBase = (valor, unidad) =>
+  unidad === 'unid' ? `${valor} unid` : valor >= 1000 ? `${+(valor / 1000).toFixed(2)} ${unidad === 'g' ? 'kg' : 'L'}` : `${valor} ${unidad}`
 const vista_ = (i) => (i.unidad === 'unid' ? 1 : 1000)
+
+// ---------- Menú de la semana (plan de ejemplo en memoria) ----------
+
+const planGuardado = new Map() // fecha 'YYYY-MM-DD' -> plato_ids que la dueña guardó
+const fechaDe = (ms) => new Date(ms).toISOString().slice(0, 10) // las fechas se manejan en UTC, sin horas
+const msDe = (fecha) => Date.parse(`${fecha}T00:00:00Z`)
+
+function lunesDe(fecha) {
+  const d = new Date(msDe(fecha)).getUTCDay() // 0 = domingo
+  return fechaDe(msDe(fecha) - ((d + 6) % 7) * DIA)
+}
+
+// Plan de ejemplo para un día sin guardar: 5 segundos que rotan cada 3 días (nunca repite el del día anterior)
+// y 5 entradas que alternan cada semana.
+function planPorDefecto(fecha) {
+  const n = Math.floor(msDe(fecha) / DIA)
+  const semana = Math.floor((n + 3) / 7)
+  const segundos = platos.filter((p) => p.categoria === 'Segundo')
+  const entradas = platos.filter((p) => p.categoria === 'Entrada')
+  const ini = (n % 3) * 5
+  return [
+    ...entradas.slice((semana % 2) * 5, (semana % 2) * 5 + 5).map((p) => p.id),
+    ...segundos.slice(ini, ini + 5).map((p) => p.id),
+  ]
+}
 
 // ---------- API de ejemplo ----------
 
@@ -382,7 +515,8 @@ export const mock = {
     await pausa(150)
     const act = ventasActivas()
     return {
-      platos: act.reduce((s, v) => s + v.items.reduce((a, it) => a + it.cantidad, 0), 0),
+      // Un menú = un segundo (las entradas van incluidas, a S/ 0): así se cuentan los platos vendidos.
+      platos: act.reduce((s, v) => s + v.items.reduce((a, it) => a + (it.precio_unitario > 0 ? it.cantidad : 0), 0), 0),
       total: +act.reduce((s, v) => s + v.total, 0).toFixed(2),
       por_agotarse: porAgotarse(),
       por_vencer: porVencer(),
@@ -414,6 +548,23 @@ export const mock = {
     }
     if (d.receta) recetas[id] = d.receta.map(({ insumo_id, cantidad }) => ({ insumo_id, cantidad }))
     return { ok: true, id }
+  },
+
+  // Menú de la semana
+  async menuPlanificado(desde) {
+    await pausa(150)
+    const lunes = lunesDe(desde)
+    const dias = Array.from({ length: 6 }, (_, k) => {
+      const fecha = fechaDe(msDe(lunes) + k * DIA)
+      return { fecha, plato_ids: [...(planGuardado.get(fecha) ?? planPorDefecto(fecha))] }
+    })
+    return { desde: lunes, dias, platos: platos.map(({ id, nombre, categoria }) => ({ id, nombre, categoria })) }
+  },
+  async guardarMenuDia(fecha, plato_ids) {
+    await pausa(200)
+    const validos = [...new Set(plato_ids)].filter((id) => platos.some((p) => p.id === id))
+    planGuardado.set(fecha, validos)
+    return { ok: true, fecha, platos: validos.length }
   },
 
   // Insumos y stock
@@ -606,7 +757,7 @@ export const mock = {
     if (prop?.accion) return { respuesta: 'Entendí esto. ¿Lo guardo?', funcion_usada: `proponer_${prop.accion.tipo}`, accion: prop.accion }
 
     const enKg = (i) => (i.unidad === 'unid' ? `${i.stock} unid` : `${(i.stock / 1000).toLocaleString('es-PE')} ${i.unidad === 'g' ? 'kg' : 'L'}`)
-    const insumo = insumos.filter((i) => i.en_recetas !== false).find((i) => t.includes(i.nombre.toLowerCase().split(' ')[0]))
+    const insumo = buscarInsumo(norm(texto))
     if (insumo && /(por qu[eé]|porque|explica)/.test(t) && /(compr|sugier|recomiend|lista)/.test(t)) {
       const diario = (insumo.uso_semanal ?? 0) / 7
       return {
@@ -624,15 +775,23 @@ export const mock = {
       const l = porAgotarse().map((i) => i.nombre.toLowerCase())
       return { respuesta: `Por agotarse: ${l.join(', ')}.`, funcion_usada: 'insumos_por_agotarse' }
     }
+    if (/(qu[eé] compro|qu[eé] (hay que )?compr|comprar|lista de compras)/.test(t)) {
+      const { lineas } = await mock.listaCompras()
+      if (!lineas.length) return { respuesta: 'Por ahora no necesitas comprar nada: todo está por encima de su aviso.', funcion_usada: 'pedido_sugerido' }
+      const texto = lineas.map((l) => `${l.nombre.toLowerCase()} (${fmtBase(l.cantidad, l.unidad)})`).join(', ')
+      return { respuesta: `Te conviene comprar: ${texto}. Todo suma unos S/ ${lineas.reduce((s, l) => s + l.costo_estimado, 0).toFixed(2)}.`, funcion_usada: 'pedido_sugerido' }
+    }
     if (/(sale m[aá]s|m[aá]s vend|vend)/.test(t) || /plato/.test(t)) {
-      const top = platos.reduce((a, b) => ((vendidosSemana[b.id] ?? 0) > (vendidosSemana[a.id] ?? 0) ? b : a))
+      const top = platos.filter((p) => p.precio > 0).reduce((a, b) => ((vendidosSemana[b.id] ?? 0) > (vendidosSemana[a.id] ?? 0) ? b : a))
       return { respuesta: `${top.nombre} es el plato que más sale esta semana.`, funcion_usada: 'ventas_por_plato' }
     }
     if (/(margen|ganancia)/.test(t)) {
-      const p = platos.find((x) => t.includes(x.nombre.toLowerCase().split(' ')[0])) ?? platos[1]
+      const p = buscarPlato(norm(texto)) ?? platos.find((x) => x.nombre === 'Lomo saltado')
       const costo = costoPlato(p.id)
       return {
-        respuesta: `${p.nombre} deja S/ ${(p.precio - costo).toFixed(2)} por plato, un margen de ${(((p.precio - costo) / p.precio) * 100).toFixed(1)} %.`,
+        respuesta: p.precio > 0
+          ? `${p.nombre} deja S/ ${(p.precio - costo).toFixed(2)} por plato, un margen de ${(((p.precio - costo) / p.precio) * 100).toFixed(1)} %.`
+          : `${p.nombre} va incluida en el menú de S/ ${PRECIO_MENU}: cada una cuesta S/ ${costo.toFixed(2)}.`,
         funcion_usada: 'margen_por_plato',
       }
     }

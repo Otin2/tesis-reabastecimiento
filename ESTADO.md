@@ -2,7 +2,7 @@
 
 > Documento para quien continúe el trabajo (otra persona o otra cuenta de Claude Code).
 > Léelo junto con [PLAN.md](PLAN.md): el plan dice **qué se quería construir**; este archivo dice **qué se hizo, qué cambió y qué falta**.
-> Última actualización: 16 de noviembre de 2026 (migraciones `0006` y `0007` aplicadas y probadas en Supabase; API con todas las rutas salvo el chat; demo refrescada).
+> Última actualización: 27 de noviembre de 2026 (cierre diario, agente Gemini y motor de pronóstico implementados localmente; migraciones `0008` y `0009` pendientes de aplicar y prueba integral pendiente).
 
 ---
 

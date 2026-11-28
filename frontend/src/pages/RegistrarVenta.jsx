@@ -1,21 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, fmtSoles, motivoDe } from '../lib/api'
 import { Tarjeta, BotonPrimario } from '../components/ui'
-import { PAGOS } from './VentasHoy'
 
-const CATEGORIAS = ['Todos', 'Menú', 'Carta', 'Bebidas']
+// [texto del filtro, categoría del plato]. Cada menú lleva una entrada y un segundo.
+const FILTROS = [['Todos', null], ['Entradas', 'Entrada'], ['Segundos', 'Segundo']]
 
 export default function RegistrarVenta() {
   const [platos, setPlatos] = useState([])
   const [cant, setCant] = useState({})
   const [busca, setBusca] = useState('')
-  const [cat, setCat] = useState('Todos')
+  const [cat, setCat] = useState(null)
   const [guardando, setGuardando] = useState(false)
   const [aviso, setAviso] = useState('')
   const [ultima, setUltima] = useState(null) // última venta guardada, para poder deshacerla
-  const [pago, setPago] = useState('efectivo')
-  const [tipo, setTipo] = useState('mesa')
-  const [mesa, setMesa] = useState('')
 
   useEffect(() => {
     api.platos().then(setPlatos).catch(() => setAviso('No se pudieron cargar los platos'))
@@ -31,11 +28,18 @@ export default function RegistrarVenta() {
     () =>
       platos.filter(
         (p) =>
-          (cat === 'Todos' || p.categoria === cat) &&
+          (cat === null || p.categoria === cat) &&
           p.nombre.toLowerCase().includes(busca.toLowerCase()),
       ),
     [platos, cat, busca],
   )
+
+  const fijar = (id, valor) =>
+    setCant((c) => {
+      const n = Math.max(0, parseInt(valor, 10) || 0)
+      const { [id]: _, ...resto } = c
+      return n ? { ...resto, [id]: n } : resto
+    })
 
   const cambiar = (id, d) =>
     setCant((c) => {
@@ -44,20 +48,21 @@ export default function RegistrarVenta() {
       return n ? { ...resto, [id]: n } : resto
     })
 
+  // Un menú = un segundo (S/ 14); las entradas van incluidas y no suman al total.
   const unidades = Object.values(cant).reduce((s, n) => s + n, 0)
+  const menus = platos.reduce((s, p) => s + (p.precio > 0 ? cant[p.id] || 0 : 0), 0)
+  const entradas = unidades - menus
   const total = platos.reduce((s, p) => s + (cant[p.id] || 0) * p.precio, 0)
 
   async function guardar() {
     setGuardando(true)
     try {
       const items = Object.entries(cant).map(([id, cantidad]) => ({ plato_id: Number(id), cantidad }))
-      const r = await api.guardarVenta({ items, metodo_pago: pago, tipo, mesa: tipo === 'mesa' ? mesa.trim() : '' })
-      setUltima({ id: r.id, cant, pago, tipo, mesa })
+      // Registro del día por plato: la forma de pago no se usa (la API conserva sus valores por defecto).
+      const r = await api.guardarVenta({ items, metodo_pago: 'efectivo', tipo: 'mesa', mesa: '' })
+      setUltima({ id: r.id, cant })
       setCant({})
-      setPago('efectivo')
-      setTipo('mesa')
-      setMesa('')
-      setAviso('Venta guardada ✓')
+      setAviso('Ventas del día guardadas ✓')
     } catch (err) {
       setUltima(null)
       setAviso(motivoDe(err, 'No se pudo guardar. Intenta de nuevo.'))
@@ -72,11 +77,7 @@ export default function RegistrarVenta() {
     try {
       await api.anularVenta(u.id, 'Deshecha al momento')
       setCant(u.cant)
-      // Vuelve todo lo de la venta, no solo los platos: si no, una venta por Yape se volvería a guardar como efectivo.
-      setPago(u.pago)
-      setTipo(u.tipo)
-      setMesa(u.mesa)
-      setAviso('Venta deshecha: corrígela y vuelve a guardar')
+      setAviso('Registro deshecho: corrígelo y vuelve a guardar')
     } catch (err) {
       setAviso(motivoDe(err, 'No se pudo deshacer'))
     }
@@ -91,11 +92,12 @@ export default function RegistrarVenta() {
         </div>
       )}
       <div className="screen" style={{ paddingBottom: 180 }}>
-        <h1>Registrar venta</h1>
+        <h1>Ventas del día</h1>
+        <p className="muted small">Al cierre, escribe cuántas entradas y cuántos segundos vendiste de cada uno.</p>
         <input className="input" type="search" placeholder="Buscar plato…" aria-label="Buscar plato" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <div className="filters">
-          {CATEGORIAS.map((c) => (
-            <button key={c} className={`pill chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>
+          {FILTROS.map(([texto, c]) => (
+            <button key={texto} className={`pill chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{texto}</button>
           ))}
         </div>
 
@@ -104,41 +106,28 @@ export default function RegistrarVenta() {
             <Tarjeta key={p.id} className={`plato ${cant[p.id] ? 'sel' : ''}`}>
               <div>
                 <div className="plato-name">{p.nombre}</div>
-                <div className="plato-price">{fmtSoles(p.precio)}</div>
+                <div className="plato-price">{p.precio > 0 ? fmtSoles(p.precio) : 'Incluida en el menú'}</div>
               </div>
               <div className="stepper">
                 <button aria-label={`Quitar ${p.nombre}`} onClick={() => cambiar(p.id, -1)}>−</button>
-                <span>{cant[p.id] || 0}</span>
+                <input className="cantidad" inputMode="numeric" aria-label={`Cantidad de ${p.nombre}`} value={cant[p.id] || ''} placeholder="0" onChange={(e) => fijar(p.id, e.target.value)} />
                 <button className="plus" aria-label={`Agregar ${p.nombre}`} onClick={() => cambiar(p.id, 1)}>+</button>
               </div>
             </Tarjeta>
           ))}
         </div>
-        <Tarjeta className="cobro">
-          <h2>Cobro</h2>
-          <div className="segmentos" role="radiogroup" aria-label="Método de pago">
-            {Object.entries(PAGOS).map(([k, t]) => (
-              <button key={k} type="button" role="radio" aria-checked={pago === k} className={pago === k ? 'on' : ''} onClick={() => setPago(k)}>{t}</button>
-            ))}
-          </div>
-          <div className="segmentos dos" role="radiogroup" aria-label="Tipo de venta">
-            <button type="button" role="radio" aria-checked={tipo === 'mesa'} className={tipo === 'mesa' ? 'on' : ''} onClick={() => setTipo('mesa')}>En mesa</button>
-            <button type="button" role="radio" aria-checked={tipo === 'llevar'} className={tipo === 'llevar' ? 'on' : ''} onClick={() => setTipo('llevar')}>Para llevar</button>
-          </div>
-          {tipo === 'mesa' && (
-            <input className="input" inputMode="numeric" placeholder="N.º de mesa (opcional)" aria-label="Número de mesa" value={mesa} onChange={(e) => setMesa(e.target.value)} />
-          )}
-        </Tarjeta>
         {visibles.length === 0 && platos.length > 0 && <p className="empty">No hay platos con ese nombre.</p>}
       </div>
 
       <div className="savebar">
         <div className="total">
-          <span className="muted small">{unidades} {unidades === 1 ? 'plato' : 'platos'}</span>
+          <span className="muted small">
+            {menus} {menus === 1 ? 'menú' : 'menús'}{entradas > 0 && ` · ${entradas} ${entradas === 1 ? 'entrada' : 'entradas'}`}
+          </span>
           <strong>{fmtSoles(total)}</strong>
         </div>
         <BotonPrimario disabled={!unidades || guardando} onClick={guardar}>
-          {guardando ? 'Guardando…' : 'Guardar venta'}
+          {guardando ? 'Guardando…' : 'Guardar ventas del día'}
         </BotonPrimario>
       </div>
     </>

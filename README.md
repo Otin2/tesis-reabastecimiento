@@ -10,8 +10,8 @@ Diseño e implementación de un agente conversacional para la recomendación de 
 ## Estructura
 
 - `frontend/`: React + Vite, app móvil. **Terminado** y funcionando en modo demo.
-- `api/`: FastAPI. Hechas todas las rutas del contrato salvo el chat (101 pruebas con base falsa); **falta probarla contra Supabase con un token real**. El motor de pronóstico y el agente con Gemini están por hacer.
-- `supabase/`: migraciones, seed de la cuenta demo y pruebas SQL de PostgreSQL. Esquema **aplicado y probado** en Supabase (migraciones `0001`–`0007`).
+- `api/`: FastAPI con las rutas del producto, agente Gemini y motor de pronóstico. Las pruebas automatizadas usan dobles de la base y de Gemini; **falta la verificación integral con las credenciales del entorno real**.
+- `supabase/`: migraciones, seed de la cuenta demo y pruebas SQL de PostgreSQL. Las migraciones `0008` y `0009` deben aplicarse en el proyecto antes de probar el cierre diario y el menú planificado.
 
 ## Probar el frontend
 

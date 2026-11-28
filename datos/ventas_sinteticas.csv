@@ -1,0 +1,1561 @@
+fecha,tipo,plato,cantidad
+2026-05-04,segundo,Pollada,14
+2026-05-04,segundo,Pollo salteado,5
+2026-05-04,segundo,Escabeche de pollo,11
+2026-05-04,segundo,Lomo saltado,8
+2026-05-04,segundo,Pollo al vino,8
+2026-05-04,entrada,Papa con crema de pimiento,10
+2026-05-04,entrada,Salpicón de pollo,11
+2026-05-04,entrada,Ensalada fresca,8
+2026-05-04,entrada,Ensalada cocida,10
+2026-05-04,entrada,Ensalada blanca,7
+2026-05-05,segundo,Escabeche de pollo,6
+2026-05-05,segundo,Lomo saltado,11
+2026-05-05,segundo,Arroz con pollo,10
+2026-05-05,segundo,Tallarín rojo,8
+2026-05-05,segundo,Pollo salteado,7
+2026-05-05,entrada,Papa con crema de pimiento,8
+2026-05-05,entrada,Salpicón de pollo,7
+2026-05-05,entrada,Ensalada fresca,7
+2026-05-05,entrada,Ensalada cocida,13
+2026-05-05,entrada,Ensalada blanca,7
+2026-05-06,segundo,Estofado de pollo,9
+2026-05-06,segundo,Tallarín verde con pollo,6
+2026-05-06,segundo,Lomo saltado,13
+2026-05-06,segundo,Cau cau,8
+2026-05-06,segundo,Arroz con pollo,15
+2026-05-06,entrada,Papa con crema de pimiento,8
+2026-05-06,entrada,Salpicón de pollo,11
+2026-05-06,entrada,Ensalada fresca,11
+2026-05-06,entrada,Ensalada cocida,8
+2026-05-06,entrada,Ensalada blanca,13
+2026-05-07,segundo,Pachamanca,7
+2026-05-07,segundo,Tallarín rojo,6
+2026-05-07,segundo,Pollo salteado,1
+2026-05-07,segundo,Lomo saltado,15
+2026-05-07,segundo,Escabeche de pollo,11
+2026-05-07,entrada,Papa con crema de pimiento,8
+2026-05-07,entrada,Salpicón de pollo,7
+2026-05-07,entrada,Ensalada fresca,8
+2026-05-07,entrada,Ensalada cocida,6
+2026-05-07,entrada,Ensalada blanca,11
+2026-05-08,segundo,Mondonguito,5
+2026-05-08,segundo,Olluquito,4
+2026-05-08,segundo,Pollo a la olla,18
+2026-05-08,segundo,Lomo saltado,7
+2026-05-08,segundo,Pachamanca,7
+2026-05-08,entrada,Papa con crema de pimiento,9
+2026-05-08,entrada,Salpicón de pollo,6
+2026-05-08,entrada,Ensalada fresca,13
+2026-05-08,entrada,Ensalada cocida,3
+2026-05-08,entrada,Ensalada blanca,10
+2026-05-09,segundo,Arroz con pollo,13
+2026-05-09,segundo,Pollo oriental,6
+2026-05-09,segundo,Escabeche de pollo,8
+2026-05-09,segundo,Pollo a la olla,14
+2026-05-09,segundo,Pollada,7
+2026-05-09,entrada,Papa con crema de pimiento,7
+2026-05-09,entrada,Salpicón de pollo,15
+2026-05-09,entrada,Ensalada fresca,11
+2026-05-09,entrada,Ensalada cocida,8
+2026-05-09,entrada,Ensalada blanca,7
+2026-05-11,segundo,Pollo salteado,8
+2026-05-11,segundo,Tallarín rojo,7
+2026-05-11,segundo,Mondonguito,7
+2026-05-11,segundo,Arroz con pollo,17
+2026-05-11,segundo,Tallarín verde con pollo,4
+2026-05-11,entrada,Papa a la huancaína,9
+2026-05-11,entrada,Ocopa,11
+2026-05-11,entrada,Huevo a la rusa,8
+2026-05-11,entrada,Ensalada rusa,7
+2026-05-11,entrada,Tequeños,8
+2026-05-12,segundo,Pollo salteado,4
+2026-05-12,segundo,Lomo saltado,6
+2026-05-12,segundo,Pollo oriental,4
+2026-05-12,segundo,Pollada,9
+2026-05-12,segundo,Arroz con pollo,7
+2026-05-12,entrada,Papa a la huancaína,9
+2026-05-12,entrada,Ocopa,4
+2026-05-12,entrada,Huevo a la rusa,5
+2026-05-12,entrada,Ensalada rusa,5
+2026-05-12,entrada,Tequeños,7
+2026-05-13,segundo,Pollada,13
+2026-05-13,segundo,Pollo salteado,8
+2026-05-13,segundo,Estofado de pollo,4
+2026-05-13,segundo,Escabeche de pollo,6
+2026-05-13,segundo,Tallarín verde con pollo,4
+2026-05-13,entrada,Papa a la huancaína,8
+2026-05-13,entrada,Ocopa,6
+2026-05-13,entrada,Huevo a la rusa,4
+2026-05-13,entrada,Ensalada rusa,8
+2026-05-13,entrada,Tequeños,9
+2026-05-14,segundo,Cau cau,6
+2026-05-14,segundo,Pollada,11
+2026-05-14,segundo,Lomo saltado,15
+2026-05-14,segundo,Pollo a la olla,16
+2026-05-14,segundo,Tallarín rojo,4
+2026-05-14,entrada,Papa a la huancaína,13
+2026-05-14,entrada,Ocopa,9
+2026-05-14,entrada,Huevo a la rusa,8
+2026-05-14,entrada,Ensalada rusa,13
+2026-05-14,entrada,Tequeños,9
+2026-05-15,segundo,Tallarín verde con pollo,4
+2026-05-15,segundo,Lomo saltado,14
+2026-05-15,segundo,Arroz con pollo,12
+2026-05-15,segundo,Estofado de pollo,7
+2026-05-15,segundo,Pollo a la olla,18
+2026-05-15,entrada,Papa a la huancaína,11
+2026-05-15,entrada,Ocopa,16
+2026-05-15,entrada,Huevo a la rusa,13
+2026-05-15,entrada,Ensalada rusa,5
+2026-05-15,entrada,Tequeños,10
+2026-05-16,segundo,Pollo al vino,4
+2026-05-16,segundo,Pollada,16
+2026-05-16,segundo,Estofado de pollo,6
+2026-05-16,segundo,Arroz con pollo,18
+2026-05-16,segundo,Pollo oriental,5
+2026-05-16,entrada,Papa a la huancaína,10
+2026-05-16,entrada,Ocopa,9
+2026-05-16,entrada,Huevo a la rusa,10
+2026-05-16,entrada,Ensalada rusa,11
+2026-05-16,entrada,Tequeños,9
+2026-05-18,segundo,Tallarín rojo,4
+2026-05-18,segundo,Mondonguito,6
+2026-05-18,segundo,Pollada,13
+2026-05-18,segundo,Arroz con pollo,8
+2026-05-18,segundo,Lomo saltado,11
+2026-05-18,entrada,Papa con crema de pimiento,5
+2026-05-18,entrada,Salpicón de pollo,7
+2026-05-18,entrada,Ensalada fresca,13
+2026-05-18,entrada,Ensalada cocida,11
+2026-05-18,entrada,Ensalada blanca,6
+2026-05-19,segundo,Pollada,11
+2026-05-19,segundo,Tallarín rojo,4
+2026-05-19,segundo,Arroz con pollo,5
+2026-05-19,segundo,Lomo saltado,7
+2026-05-19,segundo,Pollo a la olla,8
+2026-05-19,entrada,Papa con crema de pimiento,7
+2026-05-19,entrada,Salpicón de pollo,8
+2026-05-19,entrada,Ensalada fresca,7
+2026-05-19,entrada,Ensalada cocida,6
+2026-05-19,entrada,Ensalada blanca,7
+2026-05-20,segundo,Arroz con pollo,19
+2026-05-20,segundo,Tallarín verde con pollo,9
+2026-05-20,segundo,Olluquito,3
+2026-05-20,segundo,Tallarín rojo,10
+2026-05-20,segundo,Mondonguito,9
+2026-05-20,entrada,Papa con crema de pimiento,9
+2026-05-20,entrada,Salpicón de pollo,10
+2026-05-20,entrada,Ensalada fresca,12
+2026-05-20,entrada,Ensalada cocida,13
+2026-05-20,entrada,Ensalada blanca,6
+2026-05-21,segundo,Olluquito,6
+2026-05-21,segundo,Escabeche de pollo,2
+2026-05-21,segundo,Pollada,5
+2026-05-21,segundo,Pollo a la olla,12
+2026-05-21,segundo,Arroz con pollo,7
+2026-05-21,entrada,Papa con crema de pimiento,7
+2026-05-21,entrada,Salpicón de pollo,8
+2026-05-21,entrada,Ensalada fresca,5
+2026-05-21,entrada,Ensalada cocida,9
+2026-05-21,entrada,Ensalada blanca,3
+2026-05-22,segundo,Olluquito,4
+2026-05-22,segundo,Tallarín verde con pollo,4
+2026-05-22,segundo,Tallarín rojo,13
+2026-05-22,segundo,Lomo saltado,18
+2026-05-22,segundo,Estofado de pollo,9
+2026-05-22,entrada,Papa con crema de pimiento,5
+2026-05-22,entrada,Salpicón de pollo,15
+2026-05-22,entrada,Ensalada fresca,18
+2026-05-22,entrada,Ensalada cocida,6
+2026-05-22,entrada,Ensalada blanca,4
+2026-05-23,segundo,Lomo saltado,9
+2026-05-23,segundo,Tallarín verde con pollo,8
+2026-05-23,segundo,Pollo a la olla,18
+2026-05-23,segundo,Arroz con pollo,9
+2026-05-23,segundo,Pollo salteado,8
+2026-05-23,entrada,Papa con crema de pimiento,12
+2026-05-23,entrada,Salpicón de pollo,16
+2026-05-23,entrada,Ensalada fresca,8
+2026-05-23,entrada,Ensalada cocida,10
+2026-05-23,entrada,Ensalada blanca,6
+2026-05-25,segundo,Lomo saltado,10
+2026-05-25,segundo,Mondonguito,4
+2026-05-25,segundo,Pachamanca,3
+2026-05-25,segundo,Tallarín rojo,1
+2026-05-25,segundo,Pollo a la olla,12
+2026-05-25,entrada,Papa a la huancaína,6
+2026-05-25,entrada,Ocopa,4
+2026-05-25,entrada,Huevo a la rusa,6
+2026-05-25,entrada,Ensalada rusa,7
+2026-05-25,entrada,Tequeños,7
+2026-05-26,segundo,Lomo saltado,13
+2026-05-26,segundo,Escabeche de pollo,3
+2026-05-26,segundo,Pollo a la olla,9
+2026-05-26,segundo,Pollada,10
+2026-05-26,segundo,Pollo al vino,5
+2026-05-26,entrada,Papa a la huancaína,5
+2026-05-26,entrada,Ocopa,5
+2026-05-26,entrada,Huevo a la rusa,13
+2026-05-26,entrada,Ensalada rusa,10
+2026-05-26,entrada,Tequeños,7
+2026-05-27,segundo,Lomo saltado,14
+2026-05-27,segundo,Pollo oriental,4
+2026-05-27,segundo,Tallarín rojo,8
+2026-05-27,segundo,Pachamanca,4
+2026-05-27,segundo,Arroz con pollo,11
+2026-05-27,entrada,Papa a la huancaína,9
+2026-05-27,entrada,Ocopa,9
+2026-05-27,entrada,Huevo a la rusa,7
+2026-05-27,entrada,Ensalada rusa,10
+2026-05-27,entrada,Tequeños,6
+2026-05-28,segundo,Escabeche de pollo,8
+2026-05-28,segundo,Cau cau,5
+2026-05-28,segundo,Mondonguito,5
+2026-05-28,segundo,Pollada,17
+2026-05-28,segundo,Pollo salteado,11
+2026-05-28,entrada,Papa a la huancaína,6
+2026-05-28,entrada,Ocopa,12
+2026-05-28,entrada,Huevo a la rusa,6
+2026-05-28,entrada,Ensalada rusa,10
+2026-05-28,entrada,Tequeños,12
+2026-05-29,segundo,Pollo a la olla,16
+2026-05-29,segundo,Pollo salteado,8
+2026-05-29,segundo,Arroz con pollo,16
+2026-05-29,segundo,Escabeche de pollo,4
+2026-05-29,segundo,Pollo oriental,4
+2026-05-29,entrada,Papa a la huancaína,13
+2026-05-29,entrada,Ocopa,5
+2026-05-29,entrada,Huevo a la rusa,17
+2026-05-29,entrada,Ensalada rusa,5
+2026-05-29,entrada,Tequeños,8
+2026-05-30,segundo,Lomo saltado,14
+2026-05-30,segundo,Pollo a la olla,8
+2026-05-30,segundo,Pollo al vino,8
+2026-05-30,segundo,Escabeche de pollo,8
+2026-05-30,segundo,Cau cau,6
+2026-05-30,entrada,Papa a la huancaína,5
+2026-05-30,entrada,Ocopa,9
+2026-05-30,entrada,Huevo a la rusa,9
+2026-05-30,entrada,Ensalada rusa,9
+2026-05-30,entrada,Tequeños,12
+2026-06-01,segundo,Cau cau,5
+2026-06-01,segundo,Tallarín verde con pollo,7
+2026-06-01,segundo,Pollada,9
+2026-06-01,segundo,Pachamanca,8
+2026-06-01,segundo,Lomo saltado,10
+2026-06-01,entrada,Papa con crema de pimiento,8
+2026-06-01,entrada,Salpicón de pollo,8
+2026-06-01,entrada,Ensalada fresca,6
+2026-06-01,entrada,Ensalada cocida,7
+2026-06-01,entrada,Ensalada blanca,10
+2026-06-02,segundo,Lomo saltado,6
+2026-06-02,segundo,Pollo a la olla,11
+2026-06-02,segundo,Pollo salteado,5
+2026-06-02,segundo,Arroz con pollo,5
+2026-06-02,segundo,Estofado de pollo,3
+2026-06-02,entrada,Papa con crema de pimiento,5
+2026-06-02,entrada,Salpicón de pollo,2
+2026-06-02,entrada,Ensalada fresca,9
+2026-06-02,entrada,Ensalada cocida,7
+2026-06-02,entrada,Ensalada blanca,7
+2026-06-03,segundo,Pollo a la olla,11
+2026-06-03,segundo,Tallarín verde con pollo,3
+2026-06-03,segundo,Escabeche de pollo,11
+2026-06-03,segundo,Pollo salteado,8
+2026-06-03,segundo,Pollo al vino,4
+2026-06-03,entrada,Papa con crema de pimiento,8
+2026-06-03,entrada,Salpicón de pollo,4
+2026-06-03,entrada,Ensalada fresca,5
+2026-06-03,entrada,Ensalada cocida,13
+2026-06-03,entrada,Ensalada blanca,7
+2026-06-04,segundo,Pollada,14
+2026-06-04,segundo,Estofado de pollo,5
+2026-06-04,segundo,Arroz con pollo,9
+2026-06-04,segundo,Lomo saltado,14
+2026-06-04,segundo,Tallarín verde con pollo,4
+2026-06-04,entrada,Papa con crema de pimiento,11
+2026-06-04,entrada,Salpicón de pollo,7
+2026-06-04,entrada,Ensalada fresca,10
+2026-06-04,entrada,Ensalada cocida,10
+2026-06-04,entrada,Ensalada blanca,8
+2026-06-05,segundo,Cau cau,2
+2026-06-05,segundo,Pollo a la olla,17
+2026-06-05,segundo,Pollada,13
+2026-06-05,segundo,Pollo salteado,9
+2026-06-05,segundo,Arroz con pollo,9
+2026-06-05,entrada,Papa con crema de pimiento,10
+2026-06-05,entrada,Salpicón de pollo,8
+2026-06-05,entrada,Ensalada fresca,8
+2026-06-05,entrada,Ensalada cocida,11
+2026-06-05,entrada,Ensalada blanca,13
+2026-06-06,segundo,Pollo oriental,8
+2026-06-06,segundo,Pollo a la olla,14
+2026-06-06,segundo,Lomo saltado,7
+2026-06-06,segundo,Arroz con pollo,8
+2026-06-06,segundo,Mondonguito,6
+2026-06-06,entrada,Papa con crema de pimiento,7
+2026-06-06,entrada,Salpicón de pollo,8
+2026-06-06,entrada,Ensalada fresca,7
+2026-06-06,entrada,Ensalada cocida,10
+2026-06-06,entrada,Ensalada blanca,11
+2026-06-08,segundo,Pollo a la olla,13
+2026-06-08,segundo,Cau cau,5
+2026-06-08,segundo,Escabeche de pollo,7
+2026-06-08,segundo,Pollo al vino,6
+2026-06-08,segundo,Pollada,8
+2026-06-08,entrada,Papa a la huancaína,8
+2026-06-08,entrada,Ocopa,7
+2026-06-08,entrada,Huevo a la rusa,5
+2026-06-08,entrada,Ensalada rusa,7
+2026-06-08,entrada,Tequeños,12
+2026-06-09,segundo,Pollo al vino,4
+2026-06-09,segundo,Arroz con pollo,12
+2026-06-09,segundo,Mondonguito,3
+2026-06-09,segundo,Pollo a la olla,9
+2026-06-09,segundo,Lomo saltado,9
+2026-06-09,entrada,Papa a la huancaína,15
+2026-06-09,entrada,Ocopa,4
+2026-06-09,entrada,Huevo a la rusa,6
+2026-06-09,entrada,Ensalada rusa,10
+2026-06-09,entrada,Tequeños,2
+2026-06-10,segundo,Escabeche de pollo,9
+2026-06-10,segundo,Tallarín verde con pollo,8
+2026-06-10,segundo,Tallarín rojo,10
+2026-06-10,segundo,Pollada,13
+2026-06-10,segundo,Pollo oriental,12
+2026-06-10,entrada,Papa a la huancaína,16
+2026-06-10,entrada,Ocopa,7
+2026-06-10,entrada,Huevo a la rusa,14
+2026-06-10,entrada,Ensalada rusa,9
+2026-06-10,entrada,Tequeños,6
+2026-06-11,segundo,Pollo al vino,6
+2026-06-11,segundo,Pollada,12
+2026-06-11,segundo,Olluquito,4
+2026-06-11,segundo,Pachamanca,4
+2026-06-11,segundo,Tallarín rojo,6
+2026-06-11,entrada,Papa a la huancaína,3
+2026-06-11,entrada,Ocopa,9
+2026-06-11,entrada,Huevo a la rusa,7
+2026-06-11,entrada,Ensalada rusa,5
+2026-06-11,entrada,Tequeños,8
+2026-06-12,segundo,Lomo saltado,19
+2026-06-12,segundo,Tallarín rojo,7
+2026-06-12,segundo,Pollo al vino,5
+2026-06-12,segundo,Pollo a la olla,15
+2026-06-12,segundo,Tallarín verde con pollo,7
+2026-06-12,entrada,Papa a la huancaína,11
+2026-06-12,entrada,Ocopa,14
+2026-06-12,entrada,Huevo a la rusa,8
+2026-06-12,entrada,Ensalada rusa,8
+2026-06-12,entrada,Tequeños,12
+2026-06-13,segundo,Pachamanca,8
+2026-06-13,segundo,Lomo saltado,16
+2026-06-13,segundo,Escabeche de pollo,11
+2026-06-13,segundo,Olluquito,2
+2026-06-13,segundo,Pollo oriental,13
+2026-06-13,entrada,Papa a la huancaína,7
+2026-06-13,entrada,Ocopa,12
+2026-06-13,entrada,Huevo a la rusa,12
+2026-06-13,entrada,Ensalada rusa,5
+2026-06-13,entrada,Tequeños,14
+2026-06-15,segundo,Pollada,9
+2026-06-15,segundo,Pollo salteado,5
+2026-06-15,segundo,Lomo saltado,6
+2026-06-15,segundo,Tallarín verde con pollo,9
+2026-06-15,segundo,Mondonguito,4
+2026-06-15,entrada,Papa con crema de pimiento,4
+2026-06-15,entrada,Salpicón de pollo,5
+2026-06-15,entrada,Ensalada fresca,10
+2026-06-15,entrada,Ensalada cocida,6
+2026-06-15,entrada,Ensalada blanca,8
+2026-06-16,segundo,Mondonguito,8
+2026-06-16,segundo,Pollo a la olla,11
+2026-06-16,segundo,Tallarín rojo,7
+2026-06-16,segundo,Pachamanca,7
+2026-06-16,segundo,Lomo saltado,13
+2026-06-16,entrada,Papa con crema de pimiento,13
+2026-06-16,entrada,Salpicón de pollo,5
+2026-06-16,entrada,Ensalada fresca,11
+2026-06-16,entrada,Ensalada cocida,9
+2026-06-16,entrada,Ensalada blanca,8
+2026-06-17,segundo,Pollo al vino,8
+2026-06-17,segundo,Pollo salteado,5
+2026-06-17,segundo,Escabeche de pollo,9
+2026-06-17,segundo,Estofado de pollo,10
+2026-06-17,segundo,Arroz con pollo,9
+2026-06-17,entrada,Papa con crema de pimiento,7
+2026-06-17,entrada,Salpicón de pollo,7
+2026-06-17,entrada,Ensalada fresca,9
+2026-06-17,entrada,Ensalada cocida,11
+2026-06-17,entrada,Ensalada blanca,7
+2026-06-18,segundo,Tallarín verde con pollo,6
+2026-06-18,segundo,Cau cau,4
+2026-06-18,segundo,Mondonguito,3
+2026-06-18,segundo,Pollo oriental,7
+2026-06-18,segundo,Pollada,19
+2026-06-18,entrada,Papa con crema de pimiento,8
+2026-06-18,entrada,Salpicón de pollo,11
+2026-06-18,entrada,Ensalada fresca,6
+2026-06-18,entrada,Ensalada cocida,9
+2026-06-18,entrada,Ensalada blanca,5
+2026-06-19,segundo,Pollada,24
+2026-06-19,segundo,Estofado de pollo,12
+2026-06-19,segundo,Mondonguito,9
+2026-06-19,segundo,Tallarín rojo,3
+2026-06-19,segundo,Escabeche de pollo,7
+2026-06-19,entrada,Papa con crema de pimiento,11
+2026-06-19,entrada,Salpicón de pollo,12
+2026-06-19,entrada,Ensalada fresca,11
+2026-06-19,entrada,Ensalada cocida,9
+2026-06-19,entrada,Ensalada blanca,12
+2026-06-20,segundo,Olluquito,4
+2026-06-20,segundo,Pollo a la olla,17
+2026-06-20,segundo,Arroz con pollo,25
+2026-06-20,segundo,Mondonguito,4
+2026-06-20,segundo,Cau cau,4
+2026-06-20,entrada,Papa con crema de pimiento,10
+2026-06-20,entrada,Salpicón de pollo,7
+2026-06-20,entrada,Ensalada fresca,8
+2026-06-20,entrada,Ensalada cocida,13
+2026-06-20,entrada,Ensalada blanca,16
+2026-06-22,segundo,Escabeche de pollo,10
+2026-06-22,segundo,Pachamanca,12
+2026-06-22,segundo,Tallarín verde con pollo,5
+2026-06-22,segundo,Tallarín rojo,10
+2026-06-22,segundo,Estofado de pollo,8
+2026-06-22,entrada,Papa a la huancaína,11
+2026-06-22,entrada,Ocopa,8
+2026-06-22,entrada,Huevo a la rusa,10
+2026-06-22,entrada,Ensalada rusa,10
+2026-06-22,entrada,Tequeños,6
+2026-06-23,segundo,Pachamanca,6
+2026-06-23,segundo,Tallarín rojo,6
+2026-06-23,segundo,Pollo oriental,8
+2026-06-23,segundo,Lomo saltado,18
+2026-06-23,segundo,Pollo a la olla,16
+2026-06-23,entrada,Papa a la huancaína,11
+2026-06-23,entrada,Ocopa,10
+2026-06-23,entrada,Huevo a la rusa,7
+2026-06-23,entrada,Ensalada rusa,18
+2026-06-23,entrada,Tequeños,8
+2026-06-24,segundo,Pollo a la olla,19
+2026-06-24,segundo,Mondonguito,6
+2026-06-24,segundo,Tallarín rojo,10
+2026-06-24,segundo,Estofado de pollo,1
+2026-06-24,segundo,Pollo salteado,10
+2026-06-24,entrada,Papa a la huancaína,11
+2026-06-24,entrada,Ocopa,11
+2026-06-24,entrada,Huevo a la rusa,12
+2026-06-24,entrada,Ensalada rusa,7
+2026-06-24,entrada,Tequeños,5
+2026-06-25,segundo,Pollo salteado,10
+2026-06-25,segundo,Tallarín rojo,3
+2026-06-25,segundo,Pollo a la olla,10
+2026-06-25,segundo,Pollada,7
+2026-06-25,segundo,Lomo saltado,8
+2026-06-25,entrada,Papa a la huancaína,9
+2026-06-25,entrada,Ocopa,4
+2026-06-25,entrada,Huevo a la rusa,9
+2026-06-25,entrada,Ensalada rusa,8
+2026-06-25,entrada,Tequeños,8
+2026-06-26,segundo,Estofado de pollo,5
+2026-06-26,segundo,Pollada,9
+2026-06-26,segundo,Tallarín rojo,5
+2026-06-26,segundo,Pollo al vino,11
+2026-06-26,segundo,Pollo oriental,8
+2026-06-26,entrada,Papa a la huancaína,10
+2026-06-26,entrada,Ocopa,10
+2026-06-26,entrada,Huevo a la rusa,7
+2026-06-26,entrada,Ensalada rusa,8
+2026-06-26,entrada,Tequeños,3
+2026-06-27,segundo,Mondonguito,8
+2026-06-27,segundo,Tallarín rojo,14
+2026-06-27,segundo,Pollo salteado,10
+2026-06-27,segundo,Cau cau,7
+2026-06-27,segundo,Pollada,16
+2026-06-27,entrada,Papa a la huancaína,11
+2026-06-27,entrada,Ocopa,9
+2026-06-27,entrada,Huevo a la rusa,12
+2026-06-27,entrada,Ensalada rusa,13
+2026-06-27,entrada,Tequeños,10
+2026-06-29,segundo,Tallarín verde con pollo,8
+2026-06-29,segundo,Pachamanca,12
+2026-06-29,segundo,Cau cau,9
+2026-06-29,segundo,Pollo salteado,12
+2026-06-29,segundo,Pollo oriental,4
+2026-06-29,entrada,Papa con crema de pimiento,4
+2026-06-29,entrada,Salpicón de pollo,10
+2026-06-29,entrada,Ensalada fresca,6
+2026-06-29,entrada,Ensalada cocida,12
+2026-06-29,entrada,Ensalada blanca,13
+2026-06-30,segundo,Escabeche de pollo,6
+2026-06-30,segundo,Pollada,17
+2026-06-30,segundo,Olluquito,4
+2026-06-30,segundo,Pachamanca,8
+2026-06-30,segundo,Lomo saltado,11
+2026-06-30,entrada,Papa con crema de pimiento,8
+2026-06-30,entrada,Salpicón de pollo,7
+2026-06-30,entrada,Ensalada fresca,10
+2026-06-30,entrada,Ensalada cocida,12
+2026-06-30,entrada,Ensalada blanca,9
+2026-07-01,segundo,Pollo al vino,5
+2026-07-01,segundo,Mondonguito,8
+2026-07-01,segundo,Olluquito,5
+2026-07-01,segundo,Arroz con pollo,16
+2026-07-01,segundo,Cau cau,4
+2026-07-01,entrada,Papa con crema de pimiento,12
+2026-07-01,entrada,Salpicón de pollo,5
+2026-07-01,entrada,Ensalada fresca,8
+2026-07-01,entrada,Ensalada cocida,5
+2026-07-01,entrada,Ensalada blanca,8
+2026-07-02,segundo,Pachamanca,12
+2026-07-02,segundo,Pollo a la olla,13
+2026-07-02,segundo,Tallarín verde con pollo,6
+2026-07-02,segundo,Lomo saltado,15
+2026-07-02,segundo,Pollo salteado,5
+2026-07-02,entrada,Papa con crema de pimiento,6
+2026-07-02,entrada,Salpicón de pollo,7
+2026-07-02,entrada,Ensalada fresca,16
+2026-07-02,entrada,Ensalada cocida,5
+2026-07-02,entrada,Ensalada blanca,17
+2026-07-03,segundo,Pollo salteado,9
+2026-07-03,segundo,Tallarín verde con pollo,2
+2026-07-03,segundo,Escabeche de pollo,7
+2026-07-03,segundo,Pollo a la olla,18
+2026-07-03,segundo,Arroz con pollo,9
+2026-07-03,entrada,Papa con crema de pimiento,8
+2026-07-03,entrada,Salpicón de pollo,8
+2026-07-03,entrada,Ensalada fresca,9
+2026-07-03,entrada,Ensalada cocida,10
+2026-07-03,entrada,Ensalada blanca,10
+2026-07-04,segundo,Pollo al vino,8
+2026-07-04,segundo,Pachamanca,4
+2026-07-04,segundo,Lomo saltado,15
+2026-07-04,segundo,Pollo salteado,4
+2026-07-04,segundo,Tallarín verde con pollo,7
+2026-07-04,entrada,Papa con crema de pimiento,4
+2026-07-04,entrada,Salpicón de pollo,9
+2026-07-04,entrada,Ensalada fresca,10
+2026-07-04,entrada,Ensalada cocida,8
+2026-07-04,entrada,Ensalada blanca,7
+2026-07-06,segundo,Tallarín verde con pollo,6
+2026-07-06,segundo,Pollo a la olla,13
+2026-07-06,segundo,Tallarín rojo,6
+2026-07-06,segundo,Estofado de pollo,3
+2026-07-06,segundo,Arroz con pollo,9
+2026-07-06,entrada,Papa a la huancaína,6
+2026-07-06,entrada,Ocopa,7
+2026-07-06,entrada,Huevo a la rusa,7
+2026-07-06,entrada,Ensalada rusa,10
+2026-07-06,entrada,Tequeños,7
+2026-07-07,segundo,Tallarín rojo,14
+2026-07-07,segundo,Escabeche de pollo,7
+2026-07-07,segundo,Tallarín verde con pollo,7
+2026-07-07,segundo,Lomo saltado,10
+2026-07-07,segundo,Pollo al vino,7
+2026-07-07,entrada,Papa a la huancaína,10
+2026-07-07,entrada,Ocopa,13
+2026-07-07,entrada,Huevo a la rusa,7
+2026-07-07,entrada,Ensalada rusa,7
+2026-07-07,entrada,Tequeños,8
+2026-07-08,segundo,Pollo a la olla,13
+2026-07-08,segundo,Cau cau,4
+2026-07-08,segundo,Mondonguito,4
+2026-07-08,segundo,Lomo saltado,12
+2026-07-08,segundo,Olluquito,1
+2026-07-08,entrada,Papa a la huancaína,4
+2026-07-08,entrada,Ocopa,10
+2026-07-08,entrada,Huevo a la rusa,7
+2026-07-08,entrada,Ensalada rusa,8
+2026-07-08,entrada,Tequeños,5
+2026-07-09,segundo,Lomo saltado,11
+2026-07-09,segundo,Escabeche de pollo,5
+2026-07-09,segundo,Mondonguito,3
+2026-07-09,segundo,Tallarín verde con pollo,5
+2026-07-09,segundo,Pachamanca,7
+2026-07-09,entrada,Papa a la huancaína,5
+2026-07-09,entrada,Ocopa,10
+2026-07-09,entrada,Huevo a la rusa,4
+2026-07-09,entrada,Ensalada rusa,7
+2026-07-09,entrada,Tequeños,5
+2026-07-10,segundo,Escabeche de pollo,4
+2026-07-10,segundo,Pachamanca,7
+2026-07-10,segundo,Lomo saltado,22
+2026-07-10,segundo,Pollo salteado,11
+2026-07-10,segundo,Cau cau,6
+2026-07-10,entrada,Papa a la huancaína,15
+2026-07-10,entrada,Ocopa,7
+2026-07-10,entrada,Huevo a la rusa,9
+2026-07-10,entrada,Ensalada rusa,7
+2026-07-10,entrada,Tequeños,12
+2026-07-11,segundo,Arroz con pollo,11
+2026-07-11,segundo,Tallarín rojo,9
+2026-07-11,segundo,Lomo saltado,14
+2026-07-11,segundo,Pollo a la olla,18
+2026-07-11,segundo,Pachamanca,3
+2026-07-11,entrada,Papa a la huancaína,6
+2026-07-11,entrada,Ocopa,19
+2026-07-11,entrada,Huevo a la rusa,11
+2026-07-11,entrada,Ensalada rusa,10
+2026-07-11,entrada,Tequeños,9
+2026-07-13,segundo,Pollada,12
+2026-07-13,segundo,Mondonguito,4
+2026-07-13,segundo,Lomo saltado,17
+2026-07-13,segundo,Arroz con pollo,9
+2026-07-13,segundo,Estofado de pollo,3
+2026-07-13,entrada,Papa con crema de pimiento,8
+2026-07-13,entrada,Salpicón de pollo,10
+2026-07-13,entrada,Ensalada fresca,12
+2026-07-13,entrada,Ensalada cocida,8
+2026-07-13,entrada,Ensalada blanca,7
+2026-07-14,segundo,Tallarín verde con pollo,7
+2026-07-14,segundo,Pollada,21
+2026-07-14,segundo,Arroz con pollo,12
+2026-07-14,segundo,Estofado de pollo,7
+2026-07-14,segundo,Cau cau,7
+2026-07-14,entrada,Papa con crema de pimiento,8
+2026-07-14,entrada,Salpicón de pollo,12
+2026-07-14,entrada,Ensalada fresca,14
+2026-07-14,entrada,Ensalada cocida,8
+2026-07-14,entrada,Ensalada blanca,12
+2026-07-15,segundo,Arroz con pollo,10
+2026-07-15,segundo,Escabeche de pollo,11
+2026-07-15,segundo,Estofado de pollo,4
+2026-07-15,segundo,Pollo a la olla,11
+2026-07-15,segundo,Pollo oriental,8
+2026-07-15,entrada,Papa con crema de pimiento,3
+2026-07-15,entrada,Salpicón de pollo,12
+2026-07-15,entrada,Ensalada fresca,8
+2026-07-15,entrada,Ensalada cocida,10
+2026-07-15,entrada,Ensalada blanca,11
+2026-07-16,segundo,Pollo al vino,4
+2026-07-16,segundo,Lomo saltado,13
+2026-07-16,segundo,Tallarín rojo,4
+2026-07-16,segundo,Pollo salteado,5
+2026-07-16,segundo,Pollo a la olla,15
+2026-07-16,entrada,Papa con crema de pimiento,9
+2026-07-16,entrada,Salpicón de pollo,4
+2026-07-16,entrada,Ensalada fresca,15
+2026-07-16,entrada,Ensalada cocida,7
+2026-07-16,entrada,Ensalada blanca,6
+2026-07-17,segundo,Arroz con pollo,12
+2026-07-17,segundo,Tallarín verde con pollo,9
+2026-07-17,segundo,Pollo a la olla,14
+2026-07-17,segundo,Pollo oriental,12
+2026-07-17,segundo,Pollo al vino,6
+2026-07-17,entrada,Papa con crema de pimiento,11
+2026-07-17,entrada,Salpicón de pollo,11
+2026-07-17,entrada,Ensalada fresca,12
+2026-07-17,entrada,Ensalada cocida,12
+2026-07-17,entrada,Ensalada blanca,7
+2026-07-18,segundo,Escabeche de pollo,7
+2026-07-18,segundo,Tallarín verde con pollo,5
+2026-07-18,segundo,Pollo a la olla,13
+2026-07-18,segundo,Mondonguito,7
+2026-07-18,segundo,Pollada,13
+2026-07-18,entrada,Papa con crema de pimiento,10
+2026-07-18,entrada,Salpicón de pollo,6
+2026-07-18,entrada,Ensalada fresca,9
+2026-07-18,entrada,Ensalada cocida,12
+2026-07-18,entrada,Ensalada blanca,8
+2026-07-20,segundo,Pollo al vino,1
+2026-07-20,segundo,Pollo oriental,7
+2026-07-20,segundo,Estofado de pollo,3
+2026-07-20,segundo,Arroz con pollo,11
+2026-07-20,segundo,Pollo a la olla,8
+2026-07-20,entrada,Papa a la huancaína,5
+2026-07-20,entrada,Ocopa,4
+2026-07-20,entrada,Huevo a la rusa,6
+2026-07-20,entrada,Ensalada rusa,3
+2026-07-20,entrada,Tequeños,12
+2026-07-21,segundo,Pollada,7
+2026-07-21,segundo,Olluquito,1
+2026-07-21,segundo,Lomo saltado,7
+2026-07-21,segundo,Tallarín rojo,6
+2026-07-21,segundo,Pollo a la olla,9
+2026-07-21,entrada,Papa a la huancaína,10
+2026-07-21,entrada,Ocopa,4
+2026-07-21,entrada,Huevo a la rusa,5
+2026-07-21,entrada,Ensalada rusa,5
+2026-07-21,entrada,Tequeños,6
+2026-07-22,segundo,Pollada,8
+2026-07-22,segundo,Arroz con pollo,13
+2026-07-22,segundo,Estofado de pollo,6
+2026-07-22,segundo,Pollo a la olla,9
+2026-07-22,segundo,Lomo saltado,7
+2026-07-22,entrada,Papa a la huancaína,8
+2026-07-22,entrada,Ocopa,6
+2026-07-22,entrada,Huevo a la rusa,10
+2026-07-22,entrada,Ensalada rusa,8
+2026-07-22,entrada,Tequeños,11
+2026-07-23,segundo,Pollo al vino,6
+2026-07-23,segundo,Escabeche de pollo,7
+2026-07-23,segundo,Pollo oriental,6
+2026-07-23,segundo,Pachamanca,2
+2026-07-23,segundo,Arroz con pollo,14
+2026-07-23,entrada,Papa a la huancaína,10
+2026-07-23,entrada,Ocopa,4
+2026-07-23,entrada,Huevo a la rusa,5
+2026-07-23,entrada,Ensalada rusa,5
+2026-07-23,entrada,Tequeños,11
+2026-07-24,segundo,Escabeche de pollo,16
+2026-07-24,segundo,Mondonguito,3
+2026-07-24,segundo,Pollo salteado,11
+2026-07-24,segundo,Pollo al vino,8
+2026-07-24,segundo,Cau cau,9
+2026-07-24,entrada,Papa a la huancaína,10
+2026-07-24,entrada,Ocopa,8
+2026-07-24,entrada,Huevo a la rusa,8
+2026-07-24,entrada,Ensalada rusa,13
+2026-07-24,entrada,Tequeños,8
+2026-07-25,segundo,Pollo al vino,9
+2026-07-25,segundo,Pollada,14
+2026-07-25,segundo,Pachamanca,9
+2026-07-25,segundo,Pollo oriental,8
+2026-07-25,segundo,Escabeche de pollo,6
+2026-07-25,entrada,Papa a la huancaína,15
+2026-07-25,entrada,Ocopa,9
+2026-07-25,entrada,Huevo a la rusa,4
+2026-07-25,entrada,Ensalada rusa,7
+2026-07-25,entrada,Tequeños,11
+2026-07-27,segundo,Tallarín verde con pollo,2
+2026-07-27,segundo,Pollo a la olla,12
+2026-07-27,segundo,Escabeche de pollo,2
+2026-07-27,segundo,Arroz con pollo,10
+2026-07-27,segundo,Pollada,4
+2026-07-27,entrada,Papa con crema de pimiento,3
+2026-07-27,entrada,Salpicón de pollo,7
+2026-07-27,entrada,Ensalada fresca,7
+2026-07-27,entrada,Ensalada cocida,7
+2026-07-27,entrada,Ensalada blanca,6
+2026-07-28,segundo,Pollo al vino,5
+2026-07-28,segundo,Lomo saltado,9
+2026-07-28,segundo,Pollo oriental,8
+2026-07-28,segundo,Pollada,13
+2026-07-28,segundo,Estofado de pollo,6
+2026-07-28,entrada,Papa con crema de pimiento,8
+2026-07-28,entrada,Salpicón de pollo,9
+2026-07-28,entrada,Ensalada fresca,7
+2026-07-28,entrada,Ensalada cocida,13
+2026-07-28,entrada,Ensalada blanca,4
+2026-07-29,segundo,Pachamanca,6
+2026-07-29,segundo,Pollo salteado,4
+2026-07-29,segundo,Pollada,8
+2026-07-29,segundo,Lomo saltado,12
+2026-07-29,segundo,Estofado de pollo,2
+2026-07-29,entrada,Papa con crema de pimiento,3
+2026-07-29,entrada,Salpicón de pollo,7
+2026-07-29,entrada,Ensalada fresca,7
+2026-07-29,entrada,Ensalada cocida,11
+2026-07-29,entrada,Ensalada blanca,4
+2026-07-30,segundo,Pollo oriental,3
+2026-07-30,segundo,Arroz con pollo,5
+2026-07-30,segundo,Pollo a la olla,8
+2026-07-30,segundo,Pachamanca,7
+2026-07-30,segundo,Lomo saltado,8
+2026-07-30,entrada,Papa con crema de pimiento,5
+2026-07-30,entrada,Salpicón de pollo,5
+2026-07-30,entrada,Ensalada fresca,9
+2026-07-30,entrada,Ensalada cocida,7
+2026-07-30,entrada,Ensalada blanca,5
+2026-07-31,segundo,Arroz con pollo,16
+2026-07-31,segundo,Tallarín rojo,11
+2026-07-31,segundo,Tallarín verde con pollo,4
+2026-07-31,segundo,Pachamanca,9
+2026-07-31,segundo,Pollada,12
+2026-07-31,entrada,Papa con crema de pimiento,10
+2026-07-31,entrada,Salpicón de pollo,8
+2026-07-31,entrada,Ensalada fresca,11
+2026-07-31,entrada,Ensalada cocida,9
+2026-07-31,entrada,Ensalada blanca,14
+2026-08-01,segundo,Escabeche de pollo,14
+2026-08-01,segundo,Tallarín verde con pollo,9
+2026-08-01,segundo,Pachamanca,6
+2026-08-01,segundo,Estofado de pollo,11
+2026-08-01,segundo,Mondonguito,8
+2026-08-01,entrada,Papa con crema de pimiento,11
+2026-08-01,entrada,Salpicón de pollo,10
+2026-08-01,entrada,Ensalada fresca,7
+2026-08-01,entrada,Ensalada cocida,12
+2026-08-01,entrada,Ensalada blanca,8
+2026-08-03,segundo,Pollo salteado,10
+2026-08-03,segundo,Pollada,11
+2026-08-03,segundo,Estofado de pollo,3
+2026-08-03,segundo,Tallarín rojo,5
+2026-08-03,segundo,Lomo saltado,10
+2026-08-03,entrada,Papa a la huancaína,5
+2026-08-03,entrada,Ocopa,7
+2026-08-03,entrada,Huevo a la rusa,11
+2026-08-03,entrada,Ensalada rusa,8
+2026-08-03,entrada,Tequeños,8
+2026-08-04,segundo,Estofado de pollo,6
+2026-08-04,segundo,Arroz con pollo,7
+2026-08-04,segundo,Pollo salteado,4
+2026-08-04,segundo,Pollo a la olla,7
+2026-08-04,segundo,Pollada,15
+2026-08-04,entrada,Papa a la huancaína,9
+2026-08-04,entrada,Ocopa,11
+2026-08-04,entrada,Huevo a la rusa,7
+2026-08-04,entrada,Ensalada rusa,7
+2026-08-04,entrada,Tequeños,5
+2026-08-05,segundo,Lomo saltado,12
+2026-08-05,segundo,Estofado de pollo,6
+2026-08-05,segundo,Escabeche de pollo,7
+2026-08-05,segundo,Pollo oriental,6
+2026-08-05,segundo,Arroz con pollo,16
+2026-08-05,entrada,Papa a la huancaína,10
+2026-08-05,entrada,Ocopa,10
+2026-08-05,entrada,Huevo a la rusa,7
+2026-08-05,entrada,Ensalada rusa,12
+2026-08-05,entrada,Tequeños,8
+2026-08-06,segundo,Pollo salteado,13
+2026-08-06,segundo,Cau cau,5
+2026-08-06,segundo,Pollo al vino,10
+2026-08-06,segundo,Mondonguito,10
+2026-08-06,segundo,Estofado de pollo,2
+2026-08-06,entrada,Papa a la huancaína,9
+2026-08-06,entrada,Ocopa,6
+2026-08-06,entrada,Huevo a la rusa,9
+2026-08-06,entrada,Ensalada rusa,10
+2026-08-06,entrada,Tequeños,6
+2026-08-07,segundo,Pollada,18
+2026-08-07,segundo,Pollo al vino,11
+2026-08-07,segundo,Pollo oriental,7
+2026-08-07,segundo,Mondonguito,3
+2026-08-07,segundo,Lomo saltado,16
+2026-08-07,entrada,Papa a la huancaína,16
+2026-08-07,entrada,Ocopa,10
+2026-08-07,entrada,Huevo a la rusa,8
+2026-08-07,entrada,Ensalada rusa,14
+2026-08-07,entrada,Tequeños,7
+2026-08-08,segundo,Estofado de pollo,3
+2026-08-08,segundo,Cau cau,6
+2026-08-08,segundo,Pollo salteado,8
+2026-08-08,segundo,Pollada,24
+2026-08-08,segundo,Tallarín verde con pollo,7
+2026-08-08,entrada,Papa a la huancaína,9
+2026-08-08,entrada,Ocopa,9
+2026-08-08,entrada,Huevo a la rusa,11
+2026-08-08,entrada,Ensalada rusa,10
+2026-08-08,entrada,Tequeños,9
+2026-08-10,segundo,Escabeche de pollo,6
+2026-08-10,segundo,Pollada,7
+2026-08-10,segundo,Arroz con pollo,7
+2026-08-10,segundo,Lomo saltado,7
+2026-08-10,segundo,Tallarín verde con pollo,6
+2026-08-10,entrada,Papa con crema de pimiento,8
+2026-08-10,entrada,Salpicón de pollo,7
+2026-08-10,entrada,Ensalada fresca,6
+2026-08-10,entrada,Ensalada cocida,3
+2026-08-10,entrada,Ensalada blanca,9
+2026-08-11,segundo,Pollo al vino,9
+2026-08-11,segundo,Pollo salteado,7
+2026-08-11,segundo,Cau cau,8
+2026-08-11,segundo,Pollada,14
+2026-08-11,segundo,Estofado de pollo,8
+2026-08-11,entrada,Papa con crema de pimiento,11
+2026-08-11,entrada,Salpicón de pollo,7
+2026-08-11,entrada,Ensalada fresca,5
+2026-08-11,entrada,Ensalada cocida,11
+2026-08-11,entrada,Ensalada blanca,12
+2026-08-12,segundo,Pollo oriental,9
+2026-08-12,segundo,Mondonguito,5
+2026-08-12,segundo,Arroz con pollo,9
+2026-08-12,segundo,Escabeche de pollo,8
+2026-08-12,segundo,Pollo al vino,7
+2026-08-12,entrada,Papa con crema de pimiento,4
+2026-08-12,entrada,Salpicón de pollo,7
+2026-08-12,entrada,Ensalada fresca,12
+2026-08-12,entrada,Ensalada cocida,9
+2026-08-12,entrada,Ensalada blanca,6
+2026-08-13,segundo,Pollada,16
+2026-08-13,segundo,Pollo oriental,4
+2026-08-13,segundo,Tallarín verde con pollo,8
+2026-08-13,segundo,Estofado de pollo,9
+2026-08-13,segundo,Pollo al vino,11
+2026-08-13,entrada,Papa con crema de pimiento,9
+2026-08-13,entrada,Salpicón de pollo,8
+2026-08-13,entrada,Ensalada fresca,8
+2026-08-13,entrada,Ensalada cocida,14
+2026-08-13,entrada,Ensalada blanca,9
+2026-08-14,segundo,Pollo a la olla,11
+2026-08-14,segundo,Escabeche de pollo,9
+2026-08-14,segundo,Pollo salteado,10
+2026-08-14,segundo,Pollada,14
+2026-08-14,segundo,Tallarín rojo,11
+2026-08-14,entrada,Papa con crema de pimiento,11
+2026-08-14,entrada,Salpicón de pollo,16
+2026-08-14,entrada,Ensalada fresca,10
+2026-08-14,entrada,Ensalada cocida,13
+2026-08-14,entrada,Ensalada blanca,5
+2026-08-15,segundo,Pollo al vino,5
+2026-08-15,segundo,Mondonguito,2
+2026-08-15,segundo,Pollo a la olla,11
+2026-08-15,segundo,Pollo salteado,4
+2026-08-15,segundo,Pollada,15
+2026-08-15,entrada,Papa con crema de pimiento,3
+2026-08-15,entrada,Salpicón de pollo,5
+2026-08-15,entrada,Ensalada fresca,6
+2026-08-15,entrada,Ensalada cocida,15
+2026-08-15,entrada,Ensalada blanca,8
+2026-08-17,segundo,Pollo salteado,8
+2026-08-17,segundo,Olluquito,3
+2026-08-17,segundo,Tallarín verde con pollo,6
+2026-08-17,segundo,Cau cau,13
+2026-08-17,segundo,Tallarín rojo,8
+2026-08-17,entrada,Papa a la huancaína,7
+2026-08-17,entrada,Ocopa,10
+2026-08-17,entrada,Huevo a la rusa,7
+2026-08-17,entrada,Ensalada rusa,4
+2026-08-17,entrada,Tequeños,10
+2026-08-18,segundo,Tallarín verde con pollo,2
+2026-08-18,segundo,Pollo a la olla,14
+2026-08-18,segundo,Pachamanca,3
+2026-08-18,segundo,Lomo saltado,8
+2026-08-18,segundo,Estofado de pollo,4
+2026-08-18,entrada,Papa a la huancaína,5
+2026-08-18,entrada,Ocopa,5
+2026-08-18,entrada,Huevo a la rusa,5
+2026-08-18,entrada,Ensalada rusa,8
+2026-08-18,entrada,Tequeños,8
+2026-08-19,segundo,Escabeche de pollo,4
+2026-08-19,segundo,Cau cau,2
+2026-08-19,segundo,Estofado de pollo,10
+2026-08-19,segundo,Pollo a la olla,11
+2026-08-19,segundo,Lomo saltado,11
+2026-08-19,entrada,Papa a la huancaína,7
+2026-08-19,entrada,Ocopa,10
+2026-08-19,entrada,Huevo a la rusa,7
+2026-08-19,entrada,Ensalada rusa,9
+2026-08-19,entrada,Tequeños,5
+2026-08-20,segundo,Estofado de pollo,8
+2026-08-20,segundo,Pollo a la olla,14
+2026-08-20,segundo,Escabeche de pollo,9
+2026-08-20,segundo,Lomo saltado,11
+2026-08-20,segundo,Tallarín rojo,8
+2026-08-20,entrada,Papa a la huancaína,6
+2026-08-20,entrada,Ocopa,13
+2026-08-20,entrada,Huevo a la rusa,8
+2026-08-20,entrada,Ensalada rusa,12
+2026-08-20,entrada,Tequeños,11
+2026-08-21,segundo,Pollo a la olla,11
+2026-08-21,segundo,Cau cau,2
+2026-08-21,segundo,Pollo al vino,6
+2026-08-21,segundo,Escabeche de pollo,4
+2026-08-21,segundo,Arroz con pollo,18
+2026-08-21,entrada,Papa a la huancaína,4
+2026-08-21,entrada,Ocopa,12
+2026-08-21,entrada,Huevo a la rusa,9
+2026-08-21,entrada,Ensalada rusa,9
+2026-08-21,entrada,Tequeños,7
+2026-08-22,segundo,Pollo oriental,6
+2026-08-22,segundo,Arroz con pollo,17
+2026-08-22,segundo,Pollo al vino,7
+2026-08-22,segundo,Mondonguito,5
+2026-08-22,segundo,Lomo saltado,20
+2026-08-22,entrada,Papa a la huancaína,11
+2026-08-22,entrada,Ocopa,12
+2026-08-22,entrada,Huevo a la rusa,6
+2026-08-22,entrada,Ensalada rusa,12
+2026-08-22,entrada,Tequeños,14
+2026-08-24,segundo,Lomo saltado,12
+2026-08-24,segundo,Arroz con pollo,13
+2026-08-24,segundo,Pollo oriental,7
+2026-08-24,segundo,Tallarín verde con pollo,8
+2026-08-24,segundo,Pollo al vino,10
+2026-08-24,entrada,Papa con crema de pimiento,11
+2026-08-24,entrada,Salpicón de pollo,9
+2026-08-24,entrada,Ensalada fresca,6
+2026-08-24,entrada,Ensalada cocida,10
+2026-08-24,entrada,Ensalada blanca,14
+2026-08-25,segundo,Arroz con pollo,5
+2026-08-25,segundo,Pachamanca,5
+2026-08-25,segundo,Pollada,7
+2026-08-25,segundo,Pollo a la olla,11
+2026-08-25,segundo,Pollo salteado,2
+2026-08-25,entrada,Papa con crema de pimiento,7
+2026-08-25,entrada,Salpicón de pollo,1
+2026-08-25,entrada,Ensalada fresca,9
+2026-08-25,entrada,Ensalada cocida,9
+2026-08-25,entrada,Ensalada blanca,4
+2026-08-26,segundo,Pollada,12
+2026-08-26,segundo,Escabeche de pollo,6
+2026-08-26,segundo,Pollo oriental,8
+2026-08-26,segundo,Arroz con pollo,6
+2026-08-26,segundo,Tallarín verde con pollo,7
+2026-08-26,entrada,Papa con crema de pimiento,5
+2026-08-26,entrada,Salpicón de pollo,9
+2026-08-26,entrada,Ensalada fresca,7
+2026-08-26,entrada,Ensalada cocida,8
+2026-08-26,entrada,Ensalada blanca,10
+2026-08-27,segundo,Estofado de pollo,10
+2026-08-27,segundo,Tallarín rojo,5
+2026-08-27,segundo,Escabeche de pollo,8
+2026-08-27,segundo,Pollada,20
+2026-08-27,segundo,Pachamanca,9
+2026-08-27,entrada,Papa con crema de pimiento,13
+2026-08-27,entrada,Salpicón de pollo,6
+2026-08-27,entrada,Ensalada fresca,9
+2026-08-27,entrada,Ensalada cocida,16
+2026-08-27,entrada,Ensalada blanca,8
+2026-08-28,segundo,Pollada,19
+2026-08-28,segundo,Pachamanca,7
+2026-08-28,segundo,Lomo saltado,11
+2026-08-28,segundo,Pollo al vino,4
+2026-08-28,segundo,Pollo a la olla,10
+2026-08-28,entrada,Papa con crema de pimiento,12
+2026-08-28,entrada,Salpicón de pollo,13
+2026-08-28,entrada,Ensalada fresca,9
+2026-08-28,entrada,Ensalada cocida,8
+2026-08-28,entrada,Ensalada blanca,9
+2026-08-29,segundo,Olluquito,8
+2026-08-29,segundo,Pollo a la olla,14
+2026-08-29,segundo,Arroz con pollo,9
+2026-08-29,segundo,Cau cau,2
+2026-08-29,segundo,Pollo salteado,5
+2026-08-29,entrada,Papa con crema de pimiento,6
+2026-08-29,entrada,Salpicón de pollo,6
+2026-08-29,entrada,Ensalada fresca,7
+2026-08-29,entrada,Ensalada cocida,8
+2026-08-29,entrada,Ensalada blanca,11
+2026-08-31,segundo,Estofado de pollo,2
+2026-08-31,segundo,Tallarín rojo,1
+2026-08-31,segundo,Arroz con pollo,14
+2026-08-31,segundo,Pollo al vino,4
+2026-08-31,segundo,Lomo saltado,11
+2026-08-31,entrada,Papa a la huancaína,7
+2026-08-31,entrada,Ocopa,6
+2026-08-31,entrada,Huevo a la rusa,12
+2026-08-31,entrada,Ensalada rusa,2
+2026-08-31,entrada,Tequeños,5
+2026-09-01,segundo,Olluquito,4
+2026-09-01,segundo,Pollo oriental,5
+2026-09-01,segundo,Pollada,4
+2026-09-01,segundo,Arroz con pollo,10
+2026-09-01,segundo,Pollo a la olla,13
+2026-09-01,entrada,Papa a la huancaína,8
+2026-09-01,entrada,Ocopa,7
+2026-09-01,entrada,Huevo a la rusa,5
+2026-09-01,entrada,Ensalada rusa,7
+2026-09-01,entrada,Tequeños,9
+2026-09-02,segundo,Lomo saltado,11
+2026-09-02,segundo,Pollo a la olla,14
+2026-09-02,segundo,Pollo salteado,4
+2026-09-02,segundo,Pollo al vino,6
+2026-09-02,segundo,Pollada,15
+2026-09-02,entrada,Papa a la huancaína,12
+2026-09-02,entrada,Ocopa,9
+2026-09-02,entrada,Huevo a la rusa,14
+2026-09-02,entrada,Ensalada rusa,6
+2026-09-02,entrada,Tequeños,9
+2026-09-03,segundo,Arroz con pollo,8
+2026-09-03,segundo,Tallarín rojo,7
+2026-09-03,segundo,Estofado de pollo,4
+2026-09-03,segundo,Pollada,15
+2026-09-03,segundo,Lomo saltado,8
+2026-09-03,entrada,Papa a la huancaína,9
+2026-09-03,entrada,Ocopa,4
+2026-09-03,entrada,Huevo a la rusa,11
+2026-09-03,entrada,Ensalada rusa,7
+2026-09-03,entrada,Tequeños,11
+2026-09-04,segundo,Lomo saltado,14
+2026-09-04,segundo,Pollo a la olla,7
+2026-09-04,segundo,Mondonguito,4
+2026-09-04,segundo,Arroz con pollo,11
+2026-09-04,segundo,Pollo oriental,6
+2026-09-04,entrada,Papa a la huancaína,5
+2026-09-04,entrada,Ocopa,10
+2026-09-04,entrada,Huevo a la rusa,17
+2026-09-04,entrada,Ensalada rusa,6
+2026-09-04,entrada,Tequeños,4
+2026-09-05,segundo,Tallarín rojo,4
+2026-09-05,segundo,Pollada,18
+2026-09-05,segundo,Pollo a la olla,17
+2026-09-05,segundo,Pollo al vino,5
+2026-09-05,segundo,Pachamanca,11
+2026-09-05,entrada,Papa a la huancaína,10
+2026-09-05,entrada,Ocopa,12
+2026-09-05,entrada,Huevo a la rusa,8
+2026-09-05,entrada,Ensalada rusa,11
+2026-09-05,entrada,Tequeños,14
+2026-09-07,segundo,Arroz con pollo,17
+2026-09-07,segundo,Pachamanca,4
+2026-09-07,segundo,Lomo saltado,6
+2026-09-07,segundo,Pollo salteado,3
+2026-09-07,segundo,Tallarín rojo,1
+2026-09-07,entrada,Papa con crema de pimiento,3
+2026-09-07,entrada,Salpicón de pollo,9
+2026-09-07,entrada,Ensalada fresca,8
+2026-09-07,entrada,Ensalada cocida,6
+2026-09-07,entrada,Ensalada blanca,5
+2026-09-08,segundo,Mondonguito,5
+2026-09-08,segundo,Pollo a la olla,9
+2026-09-08,segundo,Lomo saltado,14
+2026-09-08,segundo,Cau cau,4
+2026-09-08,segundo,Tallarín verde con pollo,8
+2026-09-08,entrada,Papa con crema de pimiento,11
+2026-09-08,entrada,Salpicón de pollo,10
+2026-09-08,entrada,Ensalada fresca,4
+2026-09-08,entrada,Ensalada cocida,7
+2026-09-08,entrada,Ensalada blanca,8
+2026-09-09,segundo,Estofado de pollo,3
+2026-09-09,segundo,Pollo a la olla,12
+2026-09-09,segundo,Pollada,13
+2026-09-09,segundo,Cau cau,4
+2026-09-09,segundo,Tallarín rojo,4
+2026-09-09,entrada,Papa con crema de pimiento,12
+2026-09-09,entrada,Salpicón de pollo,7
+2026-09-09,entrada,Ensalada fresca,4
+2026-09-09,entrada,Ensalada cocida,5
+2026-09-09,entrada,Ensalada blanca,8
+2026-09-10,segundo,Arroz con pollo,10
+2026-09-10,segundo,Escabeche de pollo,4
+2026-09-10,segundo,Pollada,13
+2026-09-10,segundo,Pollo a la olla,12
+2026-09-10,segundo,Estofado de pollo,6
+2026-09-10,entrada,Papa con crema de pimiento,7
+2026-09-10,entrada,Salpicón de pollo,12
+2026-09-10,entrada,Ensalada fresca,13
+2026-09-10,entrada,Ensalada cocida,8
+2026-09-10,entrada,Ensalada blanca,5
+2026-09-11,segundo,Mondonguito,7
+2026-09-11,segundo,Tallarín verde con pollo,9
+2026-09-11,segundo,Arroz con pollo,19
+2026-09-11,segundo,Pollo al vino,11
+2026-09-11,segundo,Pachamanca,9
+2026-09-11,entrada,Papa con crema de pimiento,8
+2026-09-11,entrada,Salpicón de pollo,16
+2026-09-11,entrada,Ensalada fresca,11
+2026-09-11,entrada,Ensalada cocida,15
+2026-09-11,entrada,Ensalada blanca,5
+2026-09-12,segundo,Pollo oriental,6
+2026-09-12,segundo,Arroz con pollo,15
+2026-09-12,segundo,Estofado de pollo,7
+2026-09-12,segundo,Olluquito,1
+2026-09-12,segundo,Lomo saltado,18
+2026-09-12,entrada,Papa con crema de pimiento,10
+2026-09-12,entrada,Salpicón de pollo,10
+2026-09-12,entrada,Ensalada fresca,8
+2026-09-12,entrada,Ensalada cocida,9
+2026-09-12,entrada,Ensalada blanca,10
+2026-09-14,segundo,Pollo a la olla,7
+2026-09-14,segundo,Arroz con pollo,8
+2026-09-14,segundo,Pachamanca,4
+2026-09-14,segundo,Escabeche de pollo,3
+2026-09-14,segundo,Pollada,9
+2026-09-14,entrada,Papa a la huancaína,6
+2026-09-14,entrada,Ocopa,5
+2026-09-14,entrada,Huevo a la rusa,7
+2026-09-14,entrada,Ensalada rusa,3
+2026-09-14,entrada,Tequeños,10
+2026-09-15,segundo,Pollo oriental,7
+2026-09-15,segundo,Estofado de pollo,6
+2026-09-15,segundo,Lomo saltado,9
+2026-09-15,segundo,Pollo a la olla,16
+2026-09-15,segundo,Pollo salteado,9
+2026-09-15,entrada,Papa a la huancaína,9
+2026-09-15,entrada,Ocopa,12
+2026-09-15,entrada,Huevo a la rusa,8
+2026-09-15,entrada,Ensalada rusa,9
+2026-09-15,entrada,Tequeños,9
+2026-09-16,segundo,Arroz con pollo,14
+2026-09-16,segundo,Escabeche de pollo,9
+2026-09-16,segundo,Pollo a la olla,9
+2026-09-16,segundo,Cau cau,10
+2026-09-16,segundo,Pollo al vino,10
+2026-09-16,entrada,Papa a la huancaína,7
+2026-09-16,entrada,Ocopa,14
+2026-09-16,entrada,Huevo a la rusa,10
+2026-09-16,entrada,Ensalada rusa,5
+2026-09-16,entrada,Tequeños,16
+2026-09-17,segundo,Arroz con pollo,13
+2026-09-17,segundo,Mondonguito,5
+2026-09-17,segundo,Escabeche de pollo,4
+2026-09-17,segundo,Pachamanca,3
+2026-09-17,segundo,Lomo saltado,14
+2026-09-17,entrada,Papa a la huancaína,10
+2026-09-17,entrada,Ocopa,8
+2026-09-17,entrada,Huevo a la rusa,5
+2026-09-17,entrada,Ensalada rusa,10
+2026-09-17,entrada,Tequeños,6
+2026-09-18,segundo,Lomo saltado,20
+2026-09-18,segundo,Estofado de pollo,4
+2026-09-18,segundo,Pollo al vino,7
+2026-09-18,segundo,Pollada,12
+2026-09-18,segundo,Escabeche de pollo,8
+2026-09-18,entrada,Papa a la huancaína,9
+2026-09-18,entrada,Ocopa,11
+2026-09-18,entrada,Huevo a la rusa,10
+2026-09-18,entrada,Ensalada rusa,7
+2026-09-18,entrada,Tequeños,14
+2026-09-19,segundo,Lomo saltado,8
+2026-09-19,segundo,Pollo a la olla,15
+2026-09-19,segundo,Pollo oriental,8
+2026-09-19,segundo,Mondonguito,9
+2026-09-19,segundo,Pollada,15
+2026-09-19,entrada,Papa a la huancaína,11
+2026-09-19,entrada,Ocopa,7
+2026-09-19,entrada,Huevo a la rusa,10
+2026-09-19,entrada,Ensalada rusa,15
+2026-09-19,entrada,Tequeños,12
+2026-09-21,segundo,Escabeche de pollo,5
+2026-09-21,segundo,Tallarín verde con pollo,3
+2026-09-21,segundo,Pollada,9
+2026-09-21,segundo,Arroz con pollo,9
+2026-09-21,segundo,Pollo a la olla,11
+2026-09-21,entrada,Papa con crema de pimiento,7
+2026-09-21,entrada,Salpicón de pollo,9
+2026-09-21,entrada,Ensalada fresca,8
+2026-09-21,entrada,Ensalada cocida,6
+2026-09-21,entrada,Ensalada blanca,7
+2026-09-22,segundo,Pollada,9
+2026-09-22,segundo,Arroz con pollo,6
+2026-09-22,segundo,Pachamanca,7
+2026-09-22,segundo,Pollo oriental,6
+2026-09-22,segundo,Pollo a la olla,6
+2026-09-22,entrada,Papa con crema de pimiento,7
+2026-09-22,entrada,Salpicón de pollo,6
+2026-09-22,entrada,Ensalada fresca,5
+2026-09-22,entrada,Ensalada cocida,7
+2026-09-22,entrada,Ensalada blanca,9
+2026-09-23,segundo,Pollo oriental,6
+2026-09-23,segundo,Pollada,10
+2026-09-23,segundo,Pachamanca,5
+2026-09-23,segundo,Cau cau,2
+2026-09-23,segundo,Pollo a la olla,16
+2026-09-23,entrada,Papa con crema de pimiento,9
+2026-09-23,entrada,Salpicón de pollo,9
+2026-09-23,entrada,Ensalada fresca,7
+2026-09-23,entrada,Ensalada cocida,5
+2026-09-23,entrada,Ensalada blanca,9
+2026-09-24,segundo,Pollo oriental,12
+2026-09-24,segundo,Mondonguito,12
+2026-09-24,segundo,Cau cau,3
+2026-09-24,segundo,Pollo al vino,8
+2026-09-24,segundo,Tallarín verde con pollo,3
+2026-09-24,entrada,Papa con crema de pimiento,5
+2026-09-24,entrada,Salpicón de pollo,6
+2026-09-24,entrada,Ensalada fresca,5
+2026-09-24,entrada,Ensalada cocida,12
+2026-09-24,entrada,Ensalada blanca,10
+2026-09-25,segundo,Pollo a la olla,10
+2026-09-25,segundo,Tallarín verde con pollo,9
+2026-09-25,segundo,Lomo saltado,13
+2026-09-25,segundo,Arroz con pollo,8
+2026-09-25,segundo,Pachamanca,10
+2026-09-25,entrada,Papa con crema de pimiento,8
+2026-09-25,entrada,Salpicón de pollo,16
+2026-09-25,entrada,Ensalada fresca,13
+2026-09-25,entrada,Ensalada cocida,9
+2026-09-25,entrada,Ensalada blanca,4
+2026-09-26,segundo,Lomo saltado,11
+2026-09-26,segundo,Estofado de pollo,4
+2026-09-26,segundo,Escabeche de pollo,5
+2026-09-26,segundo,Arroz con pollo,13
+2026-09-26,segundo,Pollo al vino,8
+2026-09-26,entrada,Papa con crema de pimiento,10
+2026-09-26,entrada,Salpicón de pollo,10
+2026-09-26,entrada,Ensalada fresca,10
+2026-09-26,entrada,Ensalada cocida,4
+2026-09-26,entrada,Ensalada blanca,7
+2026-09-28,segundo,Pachamanca,8
+2026-09-28,segundo,Pollada,11
+2026-09-28,segundo,Pollo oriental,7
+2026-09-28,segundo,Pollo a la olla,11
+2026-09-28,segundo,Mondonguito,7
+2026-09-28,entrada,Papa a la huancaína,6
+2026-09-28,entrada,Ocopa,8
+2026-09-28,entrada,Huevo a la rusa,9
+2026-09-28,entrada,Ensalada rusa,12
+2026-09-28,entrada,Tequeños,9
+2026-09-29,segundo,Pollada,11
+2026-09-29,segundo,Pollo salteado,7
+2026-09-29,segundo,Pachamanca,7
+2026-09-29,segundo,Arroz con pollo,6
+2026-09-29,segundo,Lomo saltado,11
+2026-09-29,entrada,Papa a la huancaína,9
+2026-09-29,entrada,Ocopa,9
+2026-09-29,entrada,Huevo a la rusa,8
+2026-09-29,entrada,Ensalada rusa,7
+2026-09-29,entrada,Tequeños,9
+2026-09-30,segundo,Pollada,18
+2026-09-30,segundo,Pachamanca,8
+2026-09-30,segundo,Pollo a la olla,11
+2026-09-30,segundo,Tallarín rojo,9
+2026-09-30,segundo,Olluquito,3
+2026-09-30,entrada,Papa a la huancaína,14
+2026-09-30,entrada,Ocopa,10
+2026-09-30,entrada,Huevo a la rusa,7
+2026-09-30,entrada,Ensalada rusa,8
+2026-09-30,entrada,Tequeños,10
+2026-10-01,segundo,Pollada,12
+2026-10-01,segundo,Pollo a la olla,12
+2026-10-01,segundo,Pollo al vino,5
+2026-10-01,segundo,Pollo salteado,5
+2026-10-01,segundo,Tallarín rojo,10
+2026-10-01,entrada,Papa a la huancaína,4
+2026-10-01,entrada,Ocopa,10
+2026-10-01,entrada,Huevo a la rusa,10
+2026-10-01,entrada,Ensalada rusa,10
+2026-10-01,entrada,Tequeños,10
+2026-10-02,segundo,Pachamanca,14
+2026-10-02,segundo,Pollada,13
+2026-10-02,segundo,Tallarín verde con pollo,5
+2026-10-02,segundo,Cau cau,7
+2026-10-02,segundo,Estofado de pollo,9
+2026-10-02,entrada,Papa a la huancaína,6
+2026-10-02,entrada,Ocopa,10
+2026-10-02,entrada,Huevo a la rusa,11
+2026-10-02,entrada,Ensalada rusa,5
+2026-10-02,entrada,Tequeños,16
+2026-10-03,segundo,Mondonguito,7
+2026-10-03,segundo,Arroz con pollo,17
+2026-10-03,segundo,Tallarín verde con pollo,10
+2026-10-03,segundo,Pollo oriental,4
+2026-10-03,segundo,Lomo saltado,17
+2026-10-03,entrada,Papa a la huancaína,15
+2026-10-03,entrada,Ocopa,9
+2026-10-03,entrada,Huevo a la rusa,6
+2026-10-03,entrada,Ensalada rusa,12
+2026-10-03,entrada,Tequeños,13
+2026-10-05,segundo,Lomo saltado,6
+2026-10-05,segundo,Olluquito,4
+2026-10-05,segundo,Arroz con pollo,11
+2026-10-05,segundo,Pollo al vino,7
+2026-10-05,segundo,Estofado de pollo,11
+2026-10-05,entrada,Papa con crema de pimiento,12
+2026-10-05,entrada,Salpicón de pollo,12
+2026-10-05,entrada,Ensalada fresca,6
+2026-10-05,entrada,Ensalada cocida,4
+2026-10-05,entrada,Ensalada blanca,5
+2026-10-06,segundo,Pollo al vino,6
+2026-10-06,segundo,Lomo saltado,10
+2026-10-06,segundo,Tallarín rojo,6
+2026-10-06,segundo,Pollo a la olla,10
+2026-10-06,segundo,Pollada,6
+2026-10-06,entrada,Papa con crema de pimiento,5
+2026-10-06,entrada,Salpicón de pollo,14
+2026-10-06,entrada,Ensalada fresca,8
+2026-10-06,entrada,Ensalada cocida,5
+2026-10-06,entrada,Ensalada blanca,6
+2026-10-07,segundo,Tallarín verde con pollo,9
+2026-10-07,segundo,Pollo a la olla,13
+2026-10-07,segundo,Pollada,11
+2026-10-07,segundo,Arroz con pollo,14
+2026-10-07,segundo,Tallarín rojo,8
+2026-10-07,entrada,Papa con crema de pimiento,8
+2026-10-07,entrada,Salpicón de pollo,13
+2026-10-07,entrada,Ensalada fresca,14
+2026-10-07,entrada,Ensalada cocida,6
+2026-10-07,entrada,Ensalada blanca,14
+2026-10-08,segundo,Pollo a la olla,12
+2026-10-08,segundo,Arroz con pollo,14
+2026-10-08,segundo,Pollada,15
+2026-10-08,segundo,Pachamanca,4
+2026-10-08,segundo,Escabeche de pollo,4
+2026-10-08,entrada,Papa con crema de pimiento,9
+2026-10-08,entrada,Salpicón de pollo,11
+2026-10-08,entrada,Ensalada fresca,8
+2026-10-08,entrada,Ensalada cocida,9
+2026-10-08,entrada,Ensalada blanca,12
+2026-10-09,segundo,Pollada,14
+2026-10-09,segundo,Arroz con pollo,16
+2026-10-09,segundo,Tallarín verde con pollo,8
+2026-10-09,segundo,Pollo salteado,3
+2026-10-09,segundo,Cau cau,2
+2026-10-09,entrada,Papa con crema de pimiento,8
+2026-10-09,entrada,Salpicón de pollo,11
+2026-10-09,entrada,Ensalada fresca,4
+2026-10-09,entrada,Ensalada cocida,11
+2026-10-09,entrada,Ensalada blanca,9
+2026-10-10,segundo,Pollo al vino,6
+2026-10-10,segundo,Mondonguito,5
+2026-10-10,segundo,Pollo a la olla,17
+2026-10-10,segundo,Pollo salteado,9
+2026-10-10,segundo,Lomo saltado,11
+2026-10-10,entrada,Papa con crema de pimiento,7
+2026-10-10,entrada,Salpicón de pollo,10
+2026-10-10,entrada,Ensalada fresca,8
+2026-10-10,entrada,Ensalada cocida,9
+2026-10-10,entrada,Ensalada blanca,14
+2026-10-12,segundo,Pollada,15
+2026-10-12,segundo,Estofado de pollo,7
+2026-10-12,segundo,Escabeche de pollo,4
+2026-10-12,segundo,Pollo a la olla,9
+2026-10-12,segundo,Cau cau,2
+2026-10-12,entrada,Papa a la huancaína,6
+2026-10-12,entrada,Ocopa,8
+2026-10-12,entrada,Huevo a la rusa,6
+2026-10-12,entrada,Ensalada rusa,7
+2026-10-12,entrada,Tequeños,10
+2026-10-13,segundo,Mondonguito,6
+2026-10-13,segundo,Pollo a la olla,15
+2026-10-13,segundo,Pollada,11
+2026-10-13,segundo,Arroz con pollo,14
+2026-10-13,segundo,Cau cau,7
+2026-10-13,entrada,Papa a la huancaína,11
+2026-10-13,entrada,Ocopa,9
+2026-10-13,entrada,Huevo a la rusa,13
+2026-10-13,entrada,Ensalada rusa,10
+2026-10-13,entrada,Tequeños,10
+2026-10-14,segundo,Pollada,9
+2026-10-14,segundo,Lomo saltado,11
+2026-10-14,segundo,Arroz con pollo,15
+2026-10-14,segundo,Pollo a la olla,10
+2026-10-14,segundo,Tallarín rojo,4
+2026-10-14,entrada,Papa a la huancaína,11
+2026-10-14,entrada,Ocopa,11
+2026-10-14,entrada,Huevo a la rusa,10
+2026-10-14,entrada,Ensalada rusa,13
+2026-10-14,entrada,Tequeños,4
+2026-10-15,segundo,Pollo a la olla,11
+2026-10-15,segundo,Olluquito,4
+2026-10-15,segundo,Tallarín verde con pollo,13
+2026-10-15,segundo,Lomo saltado,20
+2026-10-15,segundo,Cau cau,7
+2026-10-15,entrada,Papa a la huancaína,12
+2026-10-15,entrada,Ocopa,13
+2026-10-15,entrada,Huevo a la rusa,11
+2026-10-15,entrada,Ensalada rusa,8
+2026-10-15,entrada,Tequeños,11
+2026-10-16,segundo,Pollo oriental,5
+2026-10-16,segundo,Cau cau,7
+2026-10-16,segundo,Lomo saltado,14
+2026-10-16,segundo,Arroz con pollo,9
+2026-10-16,segundo,Pollo salteado,7
+2026-10-16,entrada,Papa a la huancaína,2
+2026-10-16,entrada,Ocopa,7
+2026-10-16,entrada,Huevo a la rusa,15
+2026-10-16,entrada,Ensalada rusa,10
+2026-10-16,entrada,Tequeños,8
+2026-10-17,segundo,Cau cau,5
+2026-10-17,segundo,Lomo saltado,13
+2026-10-17,segundo,Pollada,12
+2026-10-17,segundo,Pollo salteado,9
+2026-10-17,segundo,Arroz con pollo,9
+2026-10-17,entrada,Papa a la huancaína,18
+2026-10-17,entrada,Ocopa,7
+2026-10-17,entrada,Huevo a la rusa,8
+2026-10-17,entrada,Ensalada rusa,3
+2026-10-17,entrada,Tequeños,12
+2026-10-19,segundo,Pachamanca,10
+2026-10-19,segundo,Pollo oriental,2
+2026-10-19,segundo,Pollo a la olla,9
+2026-10-19,segundo,Pollada,12
+2026-10-19,segundo,Tallarín rojo,8
+2026-10-19,entrada,Papa con crema de pimiento,9
+2026-10-19,entrada,Salpicón de pollo,11
+2026-10-19,entrada,Ensalada fresca,10
+2026-10-19,entrada,Ensalada cocida,9
+2026-10-19,entrada,Ensalada blanca,2
+2026-10-20,segundo,Tallarín verde con pollo,6
+2026-10-20,segundo,Pollo a la olla,16
+2026-10-20,segundo,Escabeche de pollo,4
+2026-10-20,segundo,Arroz con pollo,10
+2026-10-20,segundo,Pollada,9
+2026-10-20,entrada,Papa con crema de pimiento,3
+2026-10-20,entrada,Salpicón de pollo,9
+2026-10-20,entrada,Ensalada fresca,8
+2026-10-20,entrada,Ensalada cocida,11
+2026-10-20,entrada,Ensalada blanca,14
+2026-10-21,segundo,Pollo a la olla,23
+2026-10-21,segundo,Escabeche de pollo,10
+2026-10-21,segundo,Estofado de pollo,4
+2026-10-21,segundo,Pachamanca,11
+2026-10-21,segundo,Olluquito,7
+2026-10-21,entrada,Papa con crema de pimiento,12
+2026-10-21,entrada,Salpicón de pollo,15
+2026-10-21,entrada,Ensalada fresca,7
+2026-10-21,entrada,Ensalada cocida,14
+2026-10-21,entrada,Ensalada blanca,7
+2026-10-22,segundo,Pollada,13
+2026-10-22,segundo,Pollo a la olla,12
+2026-10-22,segundo,Pollo salteado,3
+2026-10-22,segundo,Arroz con pollo,10
+2026-10-22,segundo,Tallarín rojo,4
+2026-10-22,entrada,Papa con crema de pimiento,10
+2026-10-22,entrada,Salpicón de pollo,8
+2026-10-22,entrada,Ensalada fresca,9
+2026-10-22,entrada,Ensalada cocida,10
+2026-10-22,entrada,Ensalada blanca,5
+2026-10-23,segundo,Pollo al vino,6
+2026-10-23,segundo,Tallarín verde con pollo,9
+2026-10-23,segundo,Estofado de pollo,7
+2026-10-23,segundo,Pollada,17
+2026-10-23,segundo,Arroz con pollo,8
+2026-10-23,entrada,Papa con crema de pimiento,8
+2026-10-23,entrada,Salpicón de pollo,11
+2026-10-23,entrada,Ensalada fresca,7
+2026-10-23,entrada,Ensalada cocida,8
+2026-10-23,entrada,Ensalada blanca,13
+2026-10-24,segundo,Tallarín rojo,11
+2026-10-24,segundo,Mondonguito,8
+2026-10-24,segundo,Escabeche de pollo,8
+2026-10-24,segundo,Tallarín verde con pollo,7
+2026-10-24,segundo,Cau cau,9
+2026-10-24,entrada,Papa con crema de pimiento,14
+2026-10-24,entrada,Salpicón de pollo,6
+2026-10-24,entrada,Ensalada fresca,7
+2026-10-24,entrada,Ensalada cocida,9
+2026-10-24,entrada,Ensalada blanca,7
+2026-10-26,segundo,Tallarín rojo,5
+2026-10-26,segundo,Pollada,13
+2026-10-26,segundo,Mondonguito,2
+2026-10-26,segundo,Pollo oriental,6
+2026-10-26,segundo,Lomo saltado,13
+2026-10-26,entrada,Papa a la huancaína,10
+2026-10-26,entrada,Ocopa,5
+2026-10-26,entrada,Huevo a la rusa,9
+2026-10-26,entrada,Ensalada rusa,9
+2026-10-26,entrada,Tequeños,6
+2026-10-27,segundo,Pachamanca,5
+2026-10-27,segundo,Pollo a la olla,9
+2026-10-27,segundo,Estofado de pollo,6
+2026-10-27,segundo,Arroz con pollo,6
+2026-10-27,segundo,Pollada,7
+2026-10-27,entrada,Papa a la huancaína,4
+2026-10-27,entrada,Ocopa,6
+2026-10-27,entrada,Huevo a la rusa,6
+2026-10-27,entrada,Ensalada rusa,10
+2026-10-27,entrada,Tequeños,7
+2026-10-28,segundo,Pachamanca,8
+2026-10-28,segundo,Escabeche de pollo,6
+2026-10-28,segundo,Arroz con pollo,12
+2026-10-28,segundo,Pollo oriental,6
+2026-10-28,segundo,Pollada,13
+2026-10-28,entrada,Papa a la huancaína,8
+2026-10-28,entrada,Ocopa,12
+2026-10-28,entrada,Huevo a la rusa,4
+2026-10-28,entrada,Ensalada rusa,9
+2026-10-28,entrada,Tequeños,12
+2026-10-29,segundo,Arroz con pollo,11
+2026-10-29,segundo,Pollada,13
+2026-10-29,segundo,Pollo oriental,6
+2026-10-29,segundo,Pollo a la olla,15
+2026-10-29,segundo,Pollo salteado,5
+2026-10-29,entrada,Papa a la huancaína,11
+2026-10-29,entrada,Ocopa,8
+2026-10-29,entrada,Huevo a la rusa,12
+2026-10-29,entrada,Ensalada rusa,9
+2026-10-29,entrada,Tequeños,10
+2026-10-30,segundo,Pollo al vino,10
+2026-10-30,segundo,Cau cau,5
+2026-10-30,segundo,Pachamanca,10
+2026-10-30,segundo,Lomo saltado,20
+2026-10-30,segundo,Tallarín verde con pollo,9
+2026-10-30,entrada,Papa a la huancaína,9
+2026-10-30,entrada,Ocopa,9
+2026-10-30,entrada,Huevo a la rusa,9
+2026-10-30,entrada,Ensalada rusa,10
+2026-10-30,entrada,Tequeños,17
+2026-10-31,segundo,Pollo a la olla,11
+2026-10-31,segundo,Pollada,19
+2026-10-31,segundo,Cau cau,4
+2026-10-31,segundo,Lomo saltado,11
+2026-10-31,segundo,Olluquito,3
+2026-10-31,entrada,Papa a la huancaína,8
+2026-10-31,entrada,Ocopa,8
+2026-10-31,entrada,Huevo a la rusa,8
+2026-10-31,entrada,Ensalada rusa,10
+2026-10-31,entrada,Tequeños,14

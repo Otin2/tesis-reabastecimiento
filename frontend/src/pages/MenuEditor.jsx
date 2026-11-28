@@ -3,7 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { api, fmtSoles, num, motivoDe } from '../lib/api'
 import { Tarjeta, BotonPrimario, Volver } from '../components/ui'
 
-const CATEGORIAS = ['Menú', 'Carta', 'Bebidas']
+const CATEGORIAS = ['Entrada', 'Segundo']
+const PRECIO_MENU = '14'
 
 // Crear o editar un plato con su receta (cuánto lleva de cada insumo).
 export default function MenuEditor() {
@@ -14,8 +15,9 @@ export default function MenuEditor() {
   const [catalogo, setCatalogo] = useState(null)
   const [cargado, setCargado] = useState(nuevo)
   const [nombre, setNombre] = useState('')
-  const [categoria, setCategoria] = useState('Carta')
-  const [precio, setPrecio] = useState('')
+  const [categoria, setCategoria] = useState('Segundo')
+  const [legado, setLegado] = useState('') // categoría antigua (Menú, Carta, Bebidas) de un plato ya creado: se sigue mostrando
+  const [precio, setPrecio] = useState(nuevo ? PRECIO_MENU : '')
   const [activo, setActivo] = useState(true)
   const [receta, setReceta] = useState([]) // [{ insumo_id, cantidad: '120' }]
   const [elegido, setElegido] = useState('')
@@ -31,6 +33,7 @@ export default function MenuEditor() {
           if (!p) return setError('No se encontró el plato.')
           setNombre(p.nombre)
           setCategoria(p.categoria)
+          if (!CATEGORIAS.includes(p.categoria)) setLegado(p.categoria)
           setPrecio(String(p.precio))
           setActivo(p.activo)
           setReceta(p.receta.map((r) => ({ insumo_id: r.insumo_id, cantidad: String(r.cantidad) })))
@@ -49,7 +52,16 @@ export default function MenuEditor() {
   const ganancia = p - costo
   const margen = p > 0 ? (ganancia / p) * 100 : 0
 
-  const valido = nombre.trim() && p > 0 && receta.every((r) => num(r.cantidad) > 0)
+  // Las entradas van incluidas en el menú: su precio puede ser 0.
+  const entrada = categoria === 'Entrada'
+  const valido = nombre.trim() && (entrada ? p >= 0 : p > 0) && receta.every((r) => num(r.cantidad) > 0)
+  const categorias = legado ? [...CATEGORIAS, legado] : CATEGORIAS
+
+  function elegirCategoria(c) {
+    setCategoria(c)
+    // Sugerencia al crear: la entrada va incluida (S/ 0) y el segundo cuesta lo que el menú.
+    if (nuevo) setPrecio(c === 'Entrada' ? '0' : c === 'Segundo' ? PRECIO_MENU : precio)
+  }
 
   function agregar() {
     if (!elegido) return
@@ -93,14 +105,15 @@ export default function MenuEditor() {
             <label htmlFor="p-nombre">Nombre</label>
             <input id="p-nombre" className="input" value={nombre} onChange={(e) => setNombre(e.target.value)} />
           </div>
-          <div className="segmentos" role="radiogroup" aria-label="Categoría">
-            {CATEGORIAS.map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={categoria === c} className={categoria === c ? 'on' : ''} onClick={() => setCategoria(c)}>{c}</button>
+          <div className={`segmentos ${categorias.length === 2 ? 'dos' : ''}`} role="radiogroup" aria-label="Categoría">
+            {categorias.map((c) => (
+              <button key={c} type="button" role="radio" aria-checked={categoria === c} className={categoria === c ? 'on' : ''} onClick={() => elegirCategoria(c)}>{c}</button>
             ))}
           </div>
           <div className="field">
             <label htmlFor="p-precio">Precio de venta (S/)</label>
             <input id="p-precio" className="input" inputMode="decimal" value={precio} onChange={(e) => setPrecio(e.target.value)} />
+            {entrada && <span className="muted small">Las entradas van incluidas en el menú: déjala en 0.</span>}
           </div>
           <label className="ajuste-fila">
             <span>Activo hoy<span className="muted small" style={{ display: 'block' }}>Si lo apagas, no sale al vender</span></span>
@@ -141,8 +154,8 @@ export default function MenuEditor() {
 
       <div className="savebar">
         <div className="total">
-          <span className="muted small">Costo {fmtSoles(costo)} · ganas {fmtSoles(ganancia)}</span>
-          <strong>{margen.toFixed(1)} % de margen</strong>
+          <span className="muted small">{p > 0 ? `Costo ${fmtSoles(costo)} · ganas ${fmtSoles(ganancia)}` : `Costo ${fmtSoles(costo)} por entrada`}</span>
+          <strong>{p > 0 ? `${margen.toFixed(1)} % de margen` : 'Incluida en el menú'}</strong>
         </div>
         <BotonPrimario disabled={!valido || ocupado} onClick={guardar}>{ocupado ? 'Guardando…' : 'Guardar'}</BotonPrimario>
       </div>
