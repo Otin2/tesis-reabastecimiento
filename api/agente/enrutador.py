@@ -96,7 +96,10 @@ def responder(u: Usuario, texto: str) -> dict:
             respuesta = f"{accion['resumen']}. ¿Lo guardo?" if accion else resultado["mensaje"]
         elif funcion in LECTURA:
             resultado = LECTURA[funcion](u, **solo_parametros(LECTURA[funcion], args))
-            respuesta = llm.redactar(texto, funcion, resultado) or I.ERROR
+            if funcion == "buscar_en_memoria" and not resultado.get("fragmentos"):
+                respuesta = I.SIN_NOTAS  # sin fragmentos no hay nada que redactar
+            else:
+                respuesta = llm.redactar(texto, funcion, resultado) or I.ERROR
         else:
             ok, respuesta = False, I.ERROR
     except SinConfigurar:

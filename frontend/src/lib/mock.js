@@ -798,3 +798,189 @@ export const mock = {
     return { respuesta: 'Solo puedo ayudarte con el inventario y las ventas del restaurante.', funcion_usada: 'fuera_de_tema' }
   },
 }
+
+// ---------- Memoria del negocio: notas del dueño + fichas de insumos y platos ----------
+// Simula los tres modos de búsqueda del backend (pgvector):
+//   palabras  = coincidencia literal de palabras (como la búsqueda de texto de PostgreSQL);
+//   vectorial = coincidencia por temas: un pequeño diccionario hace de "embedding";
+//   hibrida   = fusión de las dos listas por posición (Reciprocal Rank Fusion).
+
+const MEM_NOTAS = [
+  [3, 'Lo que dijo el pollero', 'El pollero, don Julio, me dijo que desde el lunes el kilo sube 50 céntimos. Trae el pedido martes y viernes antes de las 7.'],
+  [9, 'Precio por cantidad', 'Don Julio, el que nos trae el pollo, dice que si le pido 15 kilos o más me deja el kilo a S/ 6.80.'],
+  [20, 'Guardar el culantro', 'El culantro dura más si lo envuelves en papel toalla húmedo y lo guardas en un táper dentro de la refri. Así aguanta 4 o 5 días.'],
+  [18, 'Hierbas frescas', 'La hierbabuena y el perejil se marchitan rápido: comprar poquito, solo para dos días.'],
+  [12, 'Día de lluvia', 'Vino poca gente al mediodía, solo 24 menús. Cuando garúa fuerte hay que preparar menos segundos.'],
+  [40, 'Frío de junio', 'Con el frío de junio se vendió más el mondonguito y el cau cau; la pollada salió menos.'],
+  [25, 'Partido de Perú', 'Partido a las 8 pm: en la tarde no vino casi nadie, pero al almuerzo vendimos 48 menús. Tener más tequeños para llevar.'],
+  [6, 'Señora de las verduras', 'La señora de las verduras del mercado ya no fía. Pagarle en efectivo o por Yape.'],
+  [30, 'Aceite en bidón', 'El aceite en bidón de 20 litros sale más a cuenta que en botellas. Comprarlo en Makro una vez al mes.'],
+  [15, 'Carne para el lomo', 'La carne para el lomo hay que pedírsela al carnicero un día antes; si no, llega tarde.'],
+  [8, 'Arroz que sobra', 'Si sobra arroz sirve para chaufa al día siguiente, pero no más de un día en la refri.'],
+  [22, 'Dónde van los huevos', 'Los huevos se guardan fuera de la refri pero lejos de la cocina: el calor los malogra.'],
+  [4, 'Sábados', 'La cocinera pidió salir temprano los sábados; el mozo puede ayudar a emplatar.'],
+]
+
+// Quién trae cada insumo (aparece en su ficha).
+const MEM_PROVEEDOR = {
+  Pollo: 'Lo trae don Julio, el pollero, martes y viernes.',
+  'Carne de res': 'Se le pide al carnicero un día antes.',
+  'Carne molida': 'Se le pide al carnicero.',
+  Mondongo: 'Se le pide al carnicero.',
+  Cebolla: 'Se compra en el mercado.',
+  Tomate: 'Se compra en el mercado.',
+  Papa: 'Se compra en el mercado.',
+  Aceite: 'Conviene en bidón de 20 litros.',
+}
+
+// Temas que el "embedding" reconoce. Cada palabra se compara por su comienzo (sin tildes).
+const MEM_TEMAS = {
+  proveedor: ['pollero', 'proveedor', 'vendedor', 'casero', 'mercado', 'carnicer', 'señora', 'trae', 'pedido', 'pedir', 'pidas', 'pido', 'fia', 'entrega', 'llega'],
+  pollo: ['pollo', 'pollero', 'pollada', 'gallina'],
+  precio: ['precio', 'sube', 'subio', 'cuesta', 'caro', 'barato', 'cuenta', 'cobra', 'kilo', 'soles', 'centimo', 'rebaja', 'deja'],
+  clima: ['lluvi', 'llovi', 'llueve', 'garua', 'frio', 'helad', 'invierno', 'verano', 'clima', 'humedad'],
+  ventas: ['vend', 'venta', 'menus', 'gente', 'clientes', 'lleno', 'salio', 'sale'],
+  futbol: ['partido', 'futbol', 'seleccion', 'mundial', 'clasico', 'peru'],
+  conservar: ['guard', 'conserv', 'dura', 'aguanta', 'refri', 'congel', 'taper', 'fresco', 'malogra', 'marchit', 'envuelv', 'perecible', 'vence'],
+  hierbas: ['culantro', 'perejil', 'hierbabuena', 'huacatay', 'hierba'],
+  carne: ['carne', 'lomo', 'res', 'molida', 'mondong', 'carnicer'],
+  pagos: ['yape', 'plin', 'efectivo', 'fia', 'pagar', 'pago', 'caja'],
+  personal: ['cocinera', 'mozo', 'ayudante', 'turno', 'emplatar'],
+  sobras: ['sobra', 'chaufa', 'recalent'],
+  menu: ['menu', 'plato', 'entrada', 'segundo'],
+}
+
+const MEM_VACIAS = new Set('que me el la los las lo le de del en y o a al con por para un una unos unas es se si mi mis tu su sus como cuando donde cual hay ya no mas muy pero sobre esto eso este esta qu'.split(' '))
+
+const memPalabras = (t) => norm(t).replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter((p) => p.length > 1 && !MEM_VACIAS.has(p))
+// Raíz aproximada (como el diccionario 'spanish' de PostgreSQL): guardo, guardas, guardan -> guard.
+const memRaiz = (p) => (p.length > 4 ? p.replace(/(amos|aron|ando|ando|ar|er|ir|an|en|as|es|os|o|a|e|s)$/, '') : p)
+const memTemas = (t) => {
+  const ps = memPalabras(t)
+  return new Set(Object.entries(MEM_TEMAS).filter(([, raices]) => ps.some((p) => raices.some((r) => (r.length < 4 ? p === r : p.startsWith(r))))).map(([tema]) => tema))
+}
+
+const memListaNombres = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0] ?? '')
+
+function memFichas() {
+  const fichaInsumo = (i) => {
+    const usos = platos.filter((p) => (recetas[p.id] ?? []).some((r) => r.insumo_id === i.id)).map((p) => p.nombre)
+    const precio = i.unidad === 'unid' ? `S/ ${i.costo_unitario.toFixed(2)} la unidad` : `S/ ${(i.costo_unitario * 1000).toFixed(2)} el ${i.unidad === 'g' ? 'kilo' : 'litro'}`
+    const vida = i.vida_util_dias ? ` Es perecible: dura unos ${i.vida_util_dias} días en la refri.` : ''
+    const uso = usos.length ? ` Se usa en ${memListaNombres(usos.slice(0, 5))}${usos.length > 5 ? ` y ${usos.length - 5} platos más` : ''}.` : ' No entra en recetas.'
+    const prov = MEM_PROVEEDOR[i.nombre] ? ` ${MEM_PROVEEDOR[i.nombre]}` : ''
+    // Los temas salen de lo propio del insumo, no de la lista de platos donde se usa.
+    return { tipo: 'insumo', ref_id: i.id, titulo: i.nombre, texto: `${i.nombre}: se compra a ${precio}.${prov}${vida}${uso}`, _base: `${i.nombre} ${prov}${vida}` }
+  }
+  const fichaPlato = (p) => {
+    const lleva = (recetas[p.id] ?? []).map((r) => insumoPorId(r.insumo_id).nombre.toLowerCase())
+    const tipo = p.precio > 0 ? `Segundo del menú de S/ ${PRECIO_MENU}` : `Entrada incluida en el menú de S/ ${PRECIO_MENU}`
+    const fama = (vendidosSemana[p.id] ?? 0) >= 25 ? ' Es de los que más se vende.' : ''
+    return { tipo: 'plato', ref_id: p.id, titulo: p.nombre, texto: `${tipo}. Lleva ${memListaNombres(lleva)}.${fama}` }
+  }
+  return [...insumos.filter((i) => i.en_recetas !== false).map(fichaInsumo), ...platos.map(fichaPlato)]
+}
+
+let memSig = 1
+let memDocs = []
+const memIds = new Map() // 'insumo-3' -> id estable entre reindexaciones
+function memIndexar() {
+  const notasDoc = memDocs.filter((d) => d.tipo === 'nota')
+  const base = notasDoc.length ? notasDoc : MEM_NOTAS.map(([dias, titulo, texto]) => ({ id: memSig++, tipo: 'nota', ref_id: null, titulo, texto, creado_at: hace(dias) }))
+  const fichas = memFichas().map((f) => {
+    const clave = `${f.tipo}-${f.ref_id}`
+    if (!memIds.has(clave)) memIds.set(clave, memSig++)
+    return { ...f, id: memIds.get(clave), creado_at: hace(30) }
+  })
+  memDocs = [...base, ...fichas].map((d) => ({ ...d, id: d.id ?? memSig++, _palabras: new Set(memPalabras(`${d.titulo} ${d.texto}`).map(memRaiz)), _temas: memTemas(d._base ?? `${d.titulo} ${d.texto}`) }))
+}
+memIndexar()
+
+const memPublico = ({ _palabras, _temas, _base, ...d }) => d
+const memMs = (a, b) => Math.round(a + Math.random() * (b - a))
+
+function memPorPalabras(texto, k) {
+  const q = [...new Set(memPalabras(texto).map(memRaiz))]
+  if (!q.length) return []
+  return memDocs
+    .map((d) => ({ d, n: q.filter((p) => d._palabras.has(p)).length }))
+    .filter((x) => x.n > 0)
+    .map((x) => ({ ...x, s: +((x.n / q.length) * 0.1 / (1 + Math.log10(x.d._palabras.size))).toFixed(4) }))
+    .sort((a, b) => b.s - a.s)
+    .slice(0, k)
+    .map(({ d, s }) => ({ ...memPublico(d), puntaje: s }))
+}
+
+function memPorSignificado(texto, k) {
+  const q = memTemas(texto)
+  if (!q.size) return []
+  return memDocs
+    .map((d) => {
+      const comunes = [...q].filter((t) => d._temas.has(t)).length
+      const coseno = comunes / Math.sqrt(q.size * Math.max(1, d._temas.size))
+      return { d, comunes, s: +(0.42 + 0.5 * coseno + ((d.id * 37) % 10) / 1000).toFixed(3) }
+    })
+    .filter((x) => x.comunes > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, k)
+    .map(({ d, s }) => ({ ...memPublico(d), puntaje: s }))
+}
+
+// Reciprocal Rank Fusion: cada lista aporta 1 / (60 + posición).
+function memFusion(listas, k) {
+  const acum = new Map()
+  listas.forEach((l) => l.forEach((r, i) => {
+    const prev = acum.get(r.id) ?? { r, s: 0 }
+    acum.set(r.id, { r: prev.r, s: prev.s + 1 / (60 + i + 1) })
+  }))
+  return [...acum.values()].sort((a, b) => b.s - a.s).slice(0, k).map(({ r, s }) => ({ ...r, puntaje: +s.toFixed(4) }))
+}
+
+function memModo(texto, modo, k) {
+  if (modo === 'palabras') return { resultados: memPorPalabras(texto, k), ms: memMs(3, 9) }
+  if (modo === 'vectorial') return { resultados: memPorSignificado(texto, k), ms: memMs(48, 95) }
+  const ms = memMs(55, 110)
+  return { resultados: memFusion([memPorPalabras(texto, k * 2), memPorSignificado(texto, k * 2)], k), ms }
+}
+
+Object.assign(mock, {
+  async memoriaBuscar(texto, modo = 'hibrida', k = 5) {
+    await pausa(350)
+    return { modo, ...memModo(texto, modo, k) }
+  },
+  async memoriaComparar(texto) {
+    await pausa(450)
+    const palabras = memModo(texto, 'palabras', 5)
+    const vectorial = memModo(texto, 'vectorial', 5)
+    // La híbrida corre las dos búsquedas a la vez y luego las junta: tarda lo que la más lenta, y un poco más.
+    const hibrida = { ...memModo(texto, 'hibrida', 5), ms: Math.max(palabras.ms, vectorial.ms) + memMs(2, 6) }
+    return { texto, palabras, vectorial, hibrida }
+  },
+  async memoriaDocumentos() {
+    await pausa()
+    const por_tipo = { nota: 0, insumo: 0, plato: 0 }
+    memDocs.forEach((d) => { por_tipo[d.tipo] += 1 })
+    const orden = { nota: 0, insumo: 1, plato: 2 }
+    const documentos = [...memDocs]
+      .sort((a, b) => orden[a.tipo] - orden[b.tipo] || (b.creado_at ?? '').localeCompare(a.creado_at ?? ''))
+      .map(({ id, tipo, titulo, texto, creado_at }) => ({ id, tipo, titulo, texto, creado_at }))
+    return { total: memDocs.length, por_tipo, documentos }
+  },
+  async memoriaAnotar(texto) {
+    await pausa(400)
+    const t = String(texto ?? '').trim()
+    if (t.length < 3) throw conMotivoMock('Escribe un poco más para poder guardarlo.')
+    const d = { id: memSig++, tipo: 'nota', ref_id: null, titulo: t.split(/[.:;,\n]/)[0].slice(0, 80), texto: t, creado_at: new Date().toISOString() }
+    memDocs.unshift({ ...d, _palabras: new Set(memPalabras(t).map(memRaiz)), _temas: memTemas(t) })
+    return { ok: true, documento: d }
+  },
+  async memoriaReindexar() {
+    await pausa(900)
+    memIndexar()
+    return { ok: true, total: memDocs.length }
+  },
+})
+
+function conMotivoMock(texto) {
+  return Object.assign(new Error(texto), { motivo: texto })
+}

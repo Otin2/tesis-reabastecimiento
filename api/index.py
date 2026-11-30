@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from api.db import ConfigError, ErrorNegocio
-from api.rutas import chat, ganancias, gastos, insumos, lista, menu, menu_planificado, ventas
+from api.rutas import chat, ganancias, gastos, insumos, lista, memoria, menu, menu_planificado, ventas
 
 load_dotenv()
 
@@ -27,5 +27,5 @@ def health():
     return {"ok": True}
 
 
-for modulo in (ventas, insumos, menu, gastos, ganancias, lista, menu_planificado, chat):
+for modulo in (ventas, insumos, menu, gastos, ganancias, lista, menu_planificado, chat, memoria):
     app.include_router(modulo.router)

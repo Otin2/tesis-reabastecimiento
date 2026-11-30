@@ -225,5 +225,6 @@ def test_declaraciones_validas_para_gemini():
 
     nombres = [types.FunctionDeclaration.model_validate(d).name for d in funciones.DECLARACIONES]
     assert {"consultar_stock", "insumos_por_agotarse", "ventas_por_plato", "margen_por_plato", "pedido_sugerido",
-            "fuera_de_tema", "proponer_ventas_dia", "proponer_compra", "proponer_merma", "proponer_nota"} == set(nombres)
+            "buscar_en_memoria", "fuera_de_tema", "proponer_ventas_dia", "proponer_compra", "proponer_merma",
+            "proponer_nota"} == set(nombres)
     assert HOY.isoformat() == "2026-11-18"

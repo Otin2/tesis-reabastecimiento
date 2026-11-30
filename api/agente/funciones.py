@@ -58,10 +58,25 @@ DECLARACIONES = [
         "description": "Qué o cuánto comprar, pedir o reponer; lista de compras; costo del pedido.",
     },
     {
+        "name": "buscar_en_memoria",
+        "description": (
+            "Buscar en lo que la dueña ANOTÓ del negocio y en las fichas de insumos y platos: proveedores "
+            "(el pollero, la bodega, quién trae qué y cuándo), cómo se guarda o conserva un insumo, quejas o "
+            "pedidos de clientes, eventos, feriados, partidos, cómo afectó el clima al negocio. Para preguntas "
+            "como '¿qué anoté del pollero?' o '¿cómo se guarda el culantro?'. "
+            "NO usar para stock, ventas, costos, márgenes ni cuánto comprar."
+        ),
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {"consulta": {"type": "STRING", "description": "Lo que se busca, en palabras de la dueña."}},
+            "required": ["consulta"],
+        },
+    },
+    {
         "name": "fuera_de_tema",
         "description": (
-            "Cualquier consulta que no sea del inventario, ventas, costos o compras del restaurante "
-            "(recetas de cocina, clima, chistes, política, deportes, traducciones, etc.)."
+            "Cualquier consulta que no sea del inventario, ventas, costos, compras o de lo anotado del restaurante "
+            "(cómo cocinar un plato, el clima o noticias de hoy, chistes, política, deportes, traducciones, etc.)."
         ),
     },
     {
@@ -363,12 +378,31 @@ def proponer_nota(u: Usuario, texto: str = "") -> dict:
     return proponer(u, "nota", {"texto": texto[:500]}, f"Nota: {texto[:500]}")
 
 
+def buscar_en_memoria(u: Usuario, consulta: str = "") -> dict:
+    """Fragmentos de la memoria del negocio (búsqueda híbrida). Son texto anotado, no cifras calculadas."""
+    from api.memoria import buscar as memoria  # import diferido: la memoria importa ayudas de este módulo
+
+    consulta = (consulta or "").strip()[:300]
+    if not consulta:
+        return {"consulta": "", "cantidad": 0, "fragmentos": []}
+    try:
+        filas, modo = memoria.buscar(u, consulta, "hibrida", k=4), "hibrida"
+    except Exception:  # noqa: BLE001  (si falla el embedding, al menos la búsqueda por palabras)
+        filas, modo = memoria.buscar(u, consulta, "palabras", k=4), "palabras"
+    return {
+        "consulta": consulta, "modo": modo, "cantidad": len(filas),
+        "fragmentos": [{"n": n, "tipo": f["tipo"], "titulo": f.get("titulo"), "texto": f["texto"]}
+                       for n, f in enumerate(filas, 1)],
+    }
+
+
 LECTURA = {
     "consultar_stock": consultar_stock,
     "insumos_por_agotarse": insumos_por_agotarse,
     "ventas_por_plato": ventas_por_plato,
     "margen_por_plato": margen_por_plato,
     "pedido_sugerido": pedido_sugerido,
+    "buscar_en_memoria": buscar_en_memoria,
 }
 PROPUESTAS = {
     "proponer_ventas_dia": proponer_ventas_dia,

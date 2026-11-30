@@ -7,6 +7,7 @@ const ENLACES = [
   ['/gastos', Icons.gastos, 'Gastos', 'Servicios, sueldos y alquiler para la ganancia neta'],
   ['/menu', Icons.menu, 'Menú y recetas', 'Crear platos, editar recetas y activar los del día'],
   ['/menu-semana', Icons.calendario, 'Menú de la semana', 'Elegir qué entradas y segundos hay cada día'],
+  ['/memoria', Icons.memoria, 'Memoria del negocio', 'Anotar y encontrar lo que te dijeron o aprendiste'],
   ['/insumos', Icons.insumos, 'Insumos y stock', 'Contar stock, mermas, uso propio e importar'],
   ['/ajustes', Icons.ajustes, 'Ajustes', 'Tema, cuenta y datos'],
 ]

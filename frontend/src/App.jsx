@@ -13,6 +13,7 @@ import Mas from './pages/Mas'
 import Menu from './pages/Menu'
 import MenuEditor from './pages/MenuEditor'
 import MenuSemana from './pages/MenuSemana'
+import Memoria from './pages/Memoria'
 import Insumos from './pages/Insumos'
 import VentasHoy from './pages/VentasHoy'
 import Gastos from './pages/Gastos'
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="/menu" element={<Menu />} />
         <Route path="/menu/:id" element={<MenuEditor />} />
         <Route path="/menu-semana" element={<MenuSemana />} />
+        <Route path="/memoria" element={<Memoria />} />
         <Route path="/insumos" element={<Insumos />} />
         <Route path="/ventas" element={<VentasHoy />} />
         <Route path="/gastos" element={<Gastos />} />

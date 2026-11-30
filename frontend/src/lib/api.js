@@ -74,6 +74,15 @@ export const api = {
   // opciones (solo ventas): { metodo_pago, tipo }. Si fue una venta, la respuesta trae venta_id para poder deshacerla.
   confirmarAccion: (id, opciones = {}) => (DEMO ? mock.confirmarAccion(id, opciones) : post(`/chat/acciones/${id}/confirmar`, opciones)),
   cancelarAccion: (id) => (DEMO ? mock.cancelarAccion(id) : post(`/chat/acciones/${id}/cancelar`, {})),
+
+  // Memoria del negocio (notas y fichas buscables). modo: 'palabras' | 'vectorial' | 'hibrida'.
+  // Cada resultado: { id, tipo: 'nota' | 'insumo' | 'plato', ref_id, titulo, texto, puntaje, creado_at }.
+  memoriaBuscar: (texto, modo = 'hibrida', k = 5) => (DEMO ? mock.memoriaBuscar(texto, modo, k) : post('/memoria/buscar', { texto, modo, k })),
+  // Los tres modos con la misma pregunta: { texto, palabras: {resultados, ms}, vectorial: {...}, hibrida: {...} }.
+  memoriaComparar: (texto) => (DEMO ? mock.memoriaComparar(texto) : post('/memoria/comparar', { texto })),
+  memoriaDocumentos: () => (DEMO ? mock.memoriaDocumentos() : request('/memoria/documentos')),
+  memoriaAnotar: (texto) => (DEMO ? mock.memoriaAnotar(texto) : post('/memoria/notas', { texto })),
+  memoriaReindexar: () => (DEMO ? mock.memoriaReindexar() : post('/memoria/reindexar', {})),
 }
 
 // Todo se guarda en unidad base; aquí solo se muestra en kg / L.

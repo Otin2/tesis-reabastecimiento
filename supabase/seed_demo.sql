@@ -1788,6 +1788,7 @@ begin
   delete from public.gastos where restaurante_id = rest;
   delete from public.gastos_fijos where restaurante_id = rest;
   delete from public.notas_negocio where restaurante_id = rest;
+  delete from public.documentos where restaurante_id = rest;     -- memoria vectorial (0010): se rearma con scripts/cargar_memoria_demo.py
   delete from public.acciones_pendientes where restaurante_id = rest;
   delete from public.log_chat where restaurante_id = rest;
   delete from public.lista_compras_eventos where restaurante_id = rest;
