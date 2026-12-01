@@ -8,7 +8,7 @@ Tres tipos, todos derivados de las tablas de siempre (se pueden regenerar cuando
 Las fichas solo juntan datos de la base en texto; no calculan nada nuevo. Escribe el backend (service role).
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from postgrest.types import ReturnMethod
 
@@ -22,20 +22,43 @@ COMPRA = {"g": "kg", "ml": "litros", "unid": "unidades"}
 LOTE_FILAS = 50  # filas por upsert: cada una lleva 768 números
 
 
+TITULO_MAX = 48  # caracteres del título de una nota (el comienzo del texto)
+
+
 def texto_a_vectorizar(doc: dict) -> str:
-    return f"{doc['titulo']}\n{doc['texto']}" if doc.get("titulo") else doc["texto"]
+    # En una nota el título es solo el comienzo del texto: repetirlo no le agrega significado.
+    if doc["tipo"] == "nota" or not doc.get("titulo"):
+        return doc["texto"]
+    return f"{doc['titulo']}\n{doc['texto']}"
 
 
-def titulo_nota(nota: dict) -> str:
-    fecha = str(nota.get("created_at") or nota.get("vigente_desde") or "")[:10]
+def titulo_nota(texto: str) -> str:
+    """El comienzo de la nota, cortado en una palabra: así la lista se puede leer de un vistazo."""
+    texto = " ".join(texto.split())
+    if len(texto) <= TITULO_MAX:
+        return texto.rstrip(".")
+    corte = texto[:TITULO_MAX].rsplit(" ", 1)[0]
+    return corte.rstrip(",;:.") + "…"
+
+
+def fecha_nota(nota: dict) -> str | None:
+    """Cuándo se anotó (para mostrarla y citarla): la fecha de la nota, no la del indexado."""
+    valor = nota.get("created_at") or nota.get("vigente_desde")
+    if not valor:
+        return None
     try:
-        return "Nota del " + datetime.fromisoformat(fecha).strftime("%d/%m/%Y")
+        return datetime.fromisoformat(str(valor).replace("Z", "+00:00")).isoformat()
     except ValueError:
-        return "Nota"
+        return None
 
 
 def doc_nota(nota: dict) -> dict:
-    return {"tipo": "nota", "ref_id": nota["id"], "titulo": titulo_nota(nota), "texto": nota["texto"].strip()}
+    texto = nota["texto"].strip()
+    doc = {"tipo": "nota", "ref_id": nota["id"], "titulo": titulo_nota(texto), "texto": texto}
+    fecha = fecha_nota(nota)
+    if fecha:
+        doc["creado_at"] = fecha
+    return doc
 
 
 def doc_insumo(i: dict, proveedor: dict | None, platos_que_lo_usan: list[str]) -> dict:
@@ -108,7 +131,10 @@ def con_embeddings(docs: list[dict], tolerante: bool = False) -> list[dict]:
 
 def guardar(u: Usuario, docs: list[dict], devolver: bool = False) -> list[dict]:
     """Upsert por (restaurante, tipo, ref_id). El restaurante sale del token, nunca del documento."""
-    filas = [{**d, "restaurante_id": u.restaurante_id} for d in docs]
+    # PostgREST pide las mismas columnas en todo el lote: las fichas toman la hora del indexado
+    # y las notas conservan la fecha en que se anotaron.
+    ahora = datetime.now(timezone.utc).isoformat()
+    filas = [{"creado_at": ahora, **d, "restaurante_id": u.restaurante_id} for d in docs]
     devueltas = []
     for i in range(0, len(filas), LOTE_FILAS):
         q = db.cliente().table("documentos").upsert(

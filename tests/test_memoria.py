@@ -13,6 +13,7 @@ from api.memoria import embeddings, indexar
 from tests.test_api import R1, R2, api, h  # noqa: F401  (api es fixture)
 from tests.test_chat import U1, BaseFalsa3, Consulta3, GeminiFalso, con_modelo, insertadas
 from tests.test_ganancias import PERFILES, usar
+from api.auth import Usuario
 
 
 class ConsultaMem(Consulta3):
@@ -239,9 +240,11 @@ def test_nota_nueva_se_guarda_e_indexa_con_el_restaurante_del_token(api, base, e
     assert nota["origen"] == "manual" and nota["creado_por"] == U1
     (tabla, filas, conflicto), = base.upserts
     assert tabla == "documentos" and conflicto == "restaurante_id,tipo,ref_id"
-    assert filas == [{"tipo": "nota", "ref_id": nota["id"], "titulo": "Nota del 18/11/2026",
-                      "texto": "El gas dura 5 días", "embedding": [0.1, 0.2, 0.3, 0.4], "restaurante_id": R1}]
-    assert emb.lotes == [["Nota del 18/11/2026\nEl gas dura 5 días"]]
+    (fila,) = filas
+    assert fila.pop("creado_at").startswith("2026-11-18")  # la fecha de la nota, no la del indexado
+    assert fila == {"tipo": "nota", "ref_id": nota["id"], "titulo": "El gas dura 5 días",
+                    "texto": "El gas dura 5 días", "embedding": [0.1, 0.2, 0.3, 0.4], "restaurante_id": R1}
+    assert emb.lotes == [["El gas dura 5 días"]]  # en una nota se vectoriza solo el texto
     assert r["ok"] is True and r["documento"]["tipo"] == "nota" and r["documento"]["ref_id"] == nota["id"]
     assert "embedding" not in r["documento"]
 
@@ -312,7 +315,8 @@ def test_agente_busca_en_memoria_hibrida_k4_y_redacta_con_fragmentos(api, base, 
     funcion, resultado = llm.redacciones[0]
     assert funcion == "buscar_en_memoria" and resultado["cantidad"] == 4
     assert resultado["fragmentos"][0] == {"n": 1, "tipo": "nota", "titulo": "Nota del 17/11/2026",
-                                          "texto": "El pollero no viene los domingos"}
+                                          "texto": "El pollero no viene los domingos",
+                                          "anotado_el": resultado["fragmentos"][0]["anotado_el"]}
     assert all("Secreto" not in f["texto"] for f in resultado["fragmentos"])
 
 
@@ -364,3 +368,20 @@ def test_confirmar_nota_no_falla_si_falla_la_indexacion(api, base, monkeypatch):
     acc = "11111111-0000-0000-0000-000000000001"
     r = api.post(f"/api/chat/acciones/{acc}/confirmar", headers=h("token-u1"))
     assert r.status_code == 200 and r.json() == {"ok": True}
+
+
+def test_titulo_de_nota_es_el_comienzo_del_texto_cortado_en_palabra():
+    assert indexar.titulo_nota("El gas dura 5 días.") == "El gas dura 5 días"
+    largo = "Don Wilmer, el pollero, deja la mercadería a las 7 de la mañana; si llega tarde no alcanza"
+    t = indexar.titulo_nota(largo)
+    assert t.endswith("…") and len(t) <= indexar.TITULO_MAX + 1 and largo.startswith(t[:-1])
+
+
+def test_lote_con_notas_y_fichas_lleva_las_mismas_columnas(base):
+    u = Usuario(user_id=U1, restaurante_id=R1, rol="admin")
+    docs = [indexar.doc_nota({"id": 1, "texto": "nota", "created_at": "2026-11-01T10:00:00+00:00"}),
+            {"tipo": "insumo", "ref_id": 2, "titulo": "Pollo", "texto": "Insumo: Pollo."}]
+    indexar.guardar(u, docs)
+    (_, filas, _), = base.upserts
+    assert len({frozenset(f) for f in filas}) == 1
+    assert filas[0]["creado_at"].startswith("2026-11-01")

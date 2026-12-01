@@ -391,7 +391,8 @@ def buscar_en_memoria(u: Usuario, consulta: str = "") -> dict:
         filas, modo = memoria.buscar(u, consulta, "palabras", k=4), "palabras"
     return {
         "consulta": consulta, "modo": modo, "cantidad": len(filas),
-        "fragmentos": [{"n": n, "tipo": f["tipo"], "titulo": f.get("titulo"), "texto": f["texto"]}
+        "fragmentos": [{"n": n, "tipo": f["tipo"], "titulo": f.get("titulo"), "texto": f["texto"],
+                        **({"anotado_el": str(f["creado_at"])[:10]} if f["tipo"] == "nota" and f.get("creado_at") else {})}
                        for n, f in enumerate(filas, 1)],
     }
 
