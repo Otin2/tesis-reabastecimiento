@@ -19,13 +19,14 @@ export default function Ajustes() {
   }
 
   return (
-    <div className="screen">
+    <div className="screen media">
       {aviso && <div className="toast" role="status">{aviso}</div>}
       <div className="header">
         <h1>Ajustes</h1>
         <Volver to="/" />
       </div>
 
+      <div className="ajustes-grid">
       <section className="ajuste-grupo">
         <h2>Cuenta</h2>
         <Tarjeta>
@@ -89,6 +90,7 @@ export default function Ajustes() {
           <div className="ajuste-fila"><span className="muted">Idioma</span><span>Español</span></div>
         </Tarjeta>
       </section>
+      </div>
     </div>
   )
 }

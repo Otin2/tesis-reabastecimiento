@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './lib/auth'
-import { BottomNav } from './components/ui'
+import { BarraLateral, BottomNav } from './components/ui'
 import Login from './pages/Login'
 import Inicio from './pages/Inicio'
 import RegistrarVenta from './pages/RegistrarVenta'
@@ -24,7 +24,7 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="app">
+      <div className="app app-login">
         <Routes>
           <Route path="*" element={<Login />} />
         </Routes>
@@ -33,7 +33,10 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className="app app-shell">
+      <a href="#contenido" className="saltar">Saltar al contenido</a>
+      <BarraLateral />
+      <main id="contenido" className="principal" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/vender" element={<RegistrarVenta />} />
@@ -52,6 +55,7 @@ export default function App() {
         <Route path="/gastos" element={<Gastos />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </main>
       <BottomNav />
     </div>
   )

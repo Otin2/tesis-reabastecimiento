@@ -73,7 +73,7 @@ export default function RegistrarCompra() {
 
   return (
     <>
-      <div className="screen" style={{ paddingBottom: 190 }}>
+      <div className="screen con-barra angosta">
         <div className="header">
           <div>
             <h1>Registrar compra</h1>
@@ -102,14 +102,14 @@ export default function RegistrarCompra() {
             </Tarjeta>
           )
         })}
-      </div>
 
-      <div className="savebar">
-        <div className="total">
-          <span className="muted small">Total pagado</span>
-          <strong>{fmtSoles(total)}</strong>
+        <div className="savebar">
+          <div className="total">
+            <span className="muted small">Total pagado</span>
+            <strong>{fmtSoles(total)}</strong>
+          </div>
+          <BotonPrimario disabled={!validas || ocupado} onClick={guardar}>{ocupado ? 'Guardando…' : 'Guardar compra'}</BotonPrimario>
         </div>
-        <BotonPrimario disabled={!validas || ocupado} onClick={guardar}>{ocupado ? 'Guardando…' : 'Guardar compra'}</BotonPrimario>
       </div>
       {error && <div className="toast sobre-barra" role="alert">{error}</div>}
     </>

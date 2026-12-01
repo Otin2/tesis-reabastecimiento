@@ -77,7 +77,7 @@ export const api = {
 
   // Memoria del negocio (notas y fichas buscables). modo: 'palabras' | 'vectorial' | 'hibrida'.
   // Cada resultado: { id, tipo: 'nota' | 'insumo' | 'plato', ref_id, titulo, texto, puntaje, creado_at }.
-  memoriaBuscar: (texto, modo = 'hibrida', k = 5) => (DEMO ? mock.memoriaBuscar(texto, modo, k) : post('/memoria/buscar', { texto, modo, k })),
+  memoriaBuscar: (texto, modo = 'vectorial', k = 5) => (DEMO ? mock.memoriaBuscar(texto, modo, k) : post('/memoria/buscar', { texto, modo, k })),
   // Los tres modos con la misma pregunta: { texto, palabras: {resultados, ms}, vectorial: {...}, hibrida: {...} }.
   memoriaComparar: (texto) => (DEMO ? mock.memoriaComparar(texto) : post('/memoria/comparar', { texto })),
   memoriaDocumentos: () => (DEMO ? mock.memoriaDocumentos() : request('/memoria/documentos')),

@@ -80,8 +80,8 @@ export default function Asistente() {
   }
 
   return (
-    <div className="screen fill">
-      <h1>Asistente</h1>
+    <div className="screen fill asistente">
+      <h1 className="asis-cab">Asistente</h1>
       <div className="chat" aria-live="polite">
         {msgs.map((m, i) => (
           <Burbuja key={i} rol={m.rol}>
@@ -111,11 +111,14 @@ export default function Asistente() {
         )}
         <div ref={fin} />
       </div>
-      <div className="suggestions">
-        {SUGERENCIAS.map((s) => (
-          <button key={s} className="pill chip" onClick={() => enviar(s)}>{s}</button>
-        ))}
-      </div>
+      <section className="asis-sug" aria-labelledby="sug-t">
+        <h2 id="sug-t" className="asis-sug-t">Prueba con</h2>
+        <div className="suggestions">
+          {SUGERENCIAS.map((s) => (
+            <button key={s} className="pill chip" onClick={() => enviar(s)}>{s}</button>
+          ))}
+        </div>
+      </section>
       <form className="composer" onSubmit={(e) => { e.preventDefault(); enviar() }}>
         <input className="input" placeholder="Escribe tu pregunta…" aria-label="Pregunta" value={texto} onChange={(e) => setTexto(e.target.value)} />
         <button className="send" type="submit" aria-label="Enviar" disabled={!texto.trim() || escribiendo}>{Icons.enviar}</button>

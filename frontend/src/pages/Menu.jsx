@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { api, fmtSoles, motivoDe } from '../lib/api'
 import { Tarjeta, BotonEnlace, Volver } from '../components/ui'
@@ -56,11 +56,12 @@ export default function Menu() {
         <Volver to="/mas" />
       </div>
 
-      <BotonEnlace to="/menu/nuevo">+ Nuevo plato</BotonEnlace>
+      <BotonEnlace to="/menu/nuevo" className="btn-auto">+ Nuevo plato</BotonEnlace>
 
       {grupos.map(([titulo, lista]) => (
-        <Fragment key={titulo}>
-          <h2>{titulo} ({lista.length})</h2>
+        <section key={titulo} className="menu-grupo" aria-labelledby={`g-${titulo}`}>
+          <h2 id={`g-${titulo}`}>{titulo} ({lista.length})</h2>
+          <div className="platos-grid">
           {lista.map((p) => (
             <Tarjeta key={p.id} className={`plato-fila ${p.activo ? '' : 'inactivo'}`}>
               <Link to={`/menu/${p.id}`} className="plato-info">
@@ -84,7 +85,8 @@ export default function Menu() {
               />
             </Tarjeta>
           ))}
-        </Fragment>
+          </div>
+        </section>
       ))}
       <p className="muted small">Los platos desactivados no aparecen en la pantalla de vender.</p>
     </div>

@@ -944,7 +944,7 @@ function memModo(texto, modo, k) {
 }
 
 Object.assign(mock, {
-  async memoriaBuscar(texto, modo = 'hibrida', k = 5) {
+  async memoriaBuscar(texto, modo = 'vectorial', k = 5) {
     await pausa(350)
     return { modo, ...memModo(texto, modo, k) }
   },

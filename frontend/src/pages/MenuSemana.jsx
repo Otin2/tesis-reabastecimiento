@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { api, motivoDe } from '../lib/api'
-import { Tarjeta, BotonPrimario, Volver } from '../components/ui'
+import { Tarjeta, BotonPrimario, Volver, useMedia } from '../components/ui'
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
+const DIAS_CORTOS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 const GRUPOS = [['Entradas', 'Entrada'], ['Segundos', 'Segundo']]
 
@@ -38,6 +39,7 @@ export default function MenuSemana() {
   const [ocupados, setOcupados] = useState([]) // fechas que se están guardando
   const [copiando, setCopiando] = useState(false)
   const [aviso, setAviso] = useState('')
+  const calendario = useMedia('(min-width: 1024px)') // en pantallas anchas: un calendario de lunes a sábado
 
   useEffect(() => {
     let vigente = true
@@ -119,16 +121,113 @@ export default function MenuSemana() {
     ['Otros', data.platos.filter((p) => !GRUPOS.some(([, cat]) => cat === p.categoria))],
   ].filter(([, lista]) => lista.length > 0)
 
+  const cuentaDe = (fecha, cat) =>
+    (borrador[fecha] ?? []).filter((id) => data.platos.find((p) => p.id === id)?.categoria === cat).length
+  const navSemana = (
+    <Tarjeta className="semana-nav">
+      <button type="button" aria-label="Semana anterior" onClick={() => cambiarSemana(-1)}>‹</button>
+      <span className="semana-txt" aria-live="polite">{etiquetaSemana(data.desde)}</span>
+      <button type="button" aria-label="Semana siguiente" onClick={() => cambiarSemana(1)}>›</button>
+    </Tarjeta>
+  )
+
+  if (calendario) {
+    return (
+      <div className="screen">
+        {aviso && <div className="toast" role="status">{aviso}</div>}
+        {titulo}
+
+        <div className="semana-barra">
+          {navSemana}
+          <BotonPrimario variante="ghost" className="small" disabled={copiando} onClick={copiarAnterior}>
+            {copiando ? 'Copiando…' : 'Copiar de la semana anterior'}
+          </BotonPrimario>
+          <span className="semana-espacio" />
+          <BotonPrimario className="small" disabled={!sinGuardar.length || sinGuardar.some((f) => ocupados.includes(f))} onClick={() => guardar(sinGuardar)}>
+            {sinGuardar.length > 1 ? `Guardar los ${sinGuardar.length} días` : sinGuardar.length ? 'Guardar el día con cambios' : 'Todo guardado'}
+          </BotonPrimario>
+        </div>
+
+        <table className="semana-tabla">
+          <caption className="sr-only">Platos de cada día, de lunes a sábado. Marca una casilla para ofrecer ese plato ese día.</caption>
+          <colgroup>
+            <col className="col-plato" />
+            {data.dias.map((d) => <col key={d.fecha} className={d.fecha === hoy ? 'col-hoy' : ''} />)}
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" className="st-plato">Plato</th>
+              {data.dias.map((d, k) => (
+                <th key={d.fecha} scope="col" className={`st-dia${d.fecha === hoy ? ' es-hoy' : ''}`}>
+                  <span className="sr-only">{DIAS[k]} </span>
+                  <span className="st-dia-n" aria-hidden="true">{DIAS_CORTOS[k]}</span>
+                  <span className="st-dia-num">{partes(d.fecha).dia}</span>
+                  {d.fecha === hoy && <span className="st-hoy">Hoy</span>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {grupos.map(([t, lista]) => (
+            <tbody key={t}>
+              <tr className="st-grupo">
+                <th scope="rowgroup" colSpan={data.dias.length + 1}>{t}</th>
+              </tr>
+              {lista.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row" className="st-plato">{p.nombre}</th>
+                  {data.dias.map((d, k) => {
+                    const on = (borrador[d.fecha] ?? []).includes(p.id)
+                    return (
+                      <td key={d.fecha} className={d.fecha === hoy ? 'es-hoy' : ''}>
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={on}
+                          aria-label={`${p.nombre}, ${DIAS[k]} ${partes(d.fecha).dia}`}
+                          className={`st-celda${on ? ' on' : ''}`}
+                          onClick={() => alternar(d.fecha, p.id)}
+                        >
+                          {on && (
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                          )}
+                        </button>
+                      </td>
+                    )
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+          <tfoot>
+            <tr>
+              <th scope="row" className="st-plato">Elegidos<span className="st-ayuda">entradas + segundos</span></th>
+              {data.dias.map((d) => {
+                const cambios = sinGuardar.includes(d.fecha)
+                const n = (borrador[d.fecha] ?? []).length
+                return (
+                  <td key={d.fecha} className={d.fecha === hoy ? 'es-hoy' : ''}>
+                    <span className="st-cuenta">{cuentaDe(d.fecha, 'Entrada')} + {cuentaDe(d.fecha, 'Segundo')}</span>
+                    <span className={`st-estado${cambios ? ' pendiente' : ''}`}>{cambios ? 'Sin guardar' : n ? 'Guardado' : 'Sin menú'}</span>
+                    <BotonPrimario className="small st-guardar" disabled={!cambios || ocupados.includes(d.fecha)} onClick={() => guardar([d.fecha])}>
+                      {ocupados.includes(d.fecha) ? 'Guardando…' : 'Guardar'}
+                    </BotonPrimario>
+                  </td>
+                )
+              })}
+            </tr>
+          </tfoot>
+        </table>
+        <p className="muted small">Cada día se guarda por separado: marca los platos y toca Guardar debajo de ese día.</p>
+      </div>
+    )
+  }
+
   return (
     <div className="screen">
       {aviso && <div className="toast" role="status">{aviso}</div>}
       {titulo}
 
-      <Tarjeta className="semana-nav">
-        <button type="button" aria-label="Semana anterior" onClick={() => cambiarSemana(-1)}>‹</button>
-        <span className="semana-txt" aria-live="polite">{etiquetaSemana(data.desde)}</span>
-        <button type="button" aria-label="Semana siguiente" onClick={() => cambiarSemana(1)}>›</button>
-      </Tarjeta>
+      {navSemana}
       <BotonPrimario variante="ghost" className="small" disabled={copiando} onClick={copiarAnterior} style={{ alignSelf: 'flex-start' }}>
         {copiando ? 'Copiando…' : 'Copiar de la semana anterior'}
       </BotonPrimario>

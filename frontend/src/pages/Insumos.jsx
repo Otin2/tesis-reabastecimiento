@@ -12,12 +12,20 @@ const MODOS = [
   ['consumo_propio', 'Uso propio'],
 ]
 const orden = { Crítico: 0, Bajo: 1 }
+// [id, texto, qué insumos entran]
+const VISTAS = [
+  ['todos', 'Todos', () => true],
+  ['reponer', 'Por reponer', (i) => Boolean(i.nivel) && i.nivel !== 'OK'],
+  ['recetas', 'En recetas', (i) => i.en_recetas],
+  ['general', 'Uso general', (i) => !i.en_recetas],
+]
 
 export default function Insumos() {
   const { state } = useLocation()
   const [lista, setLista] = useState(null)
   const [error, setError] = useState(false)
   const [buscar, setBuscar] = useState('')
+  const [vista, setVista] = useState('todos')
   const [abierto, setAbierto] = useState(null)
   const [modo, setModo] = useState('ajuste')
   const [valor, setValor] = useState('')
@@ -99,8 +107,9 @@ export default function Insumos() {
   if (!lista) return <div className="screen"><h1>Insumos</h1><p className="muted">Cargando…</p></div>
 
   const q = buscar.trim().toLowerCase()
+  const enVista = VISTAS.find(([id]) => id === vista)[2]
   const visibles = lista
-    .filter((i) => i.nombre.toLowerCase().includes(q))
+    .filter((i) => i.nombre.toLowerCase().includes(q) && enVista(i))
     .sort((a, b) => (orden[a.nivel] ?? 2) - (orden[b.nivel] ?? 2) || Number(!a.en_recetas) - Number(!b.en_recetas) || a.nombre.localeCompare(b.nombre))
 
   return (
@@ -152,7 +161,21 @@ export default function Insumos() {
         </Tarjeta>
       )}
 
-      <input className="input" type="search" placeholder="Buscar insumo…" aria-label="Buscar insumo" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
+      <div className="barra-filtros">
+        <input className="input" type="search" placeholder="Buscar insumo…" aria-label="Buscar insumo" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
+        <div className="filters" role="group" aria-label="Mostrar">
+          {VISTAS.map(([id, texto, f]) => (
+            <button key={id} type="button" className={`pill chip ${vista === id ? 'active' : ''}`} aria-pressed={vista === id} onClick={() => setVista(id)}>
+              {texto} · {lista.filter(f).length}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="tabla-insumos">
+        <div className="ti-cab" aria-hidden="true">
+          <span>Insumo</span><span>Stock</span><span>Cuánto queda</span><span>Estado</span>
+        </div>
 
       {visibles.map((i) => {
         const v = vistaUnidad(i.unidad)
@@ -162,7 +185,7 @@ export default function Insumos() {
             <button className="item-head" aria-expanded={abiertoAhora} onClick={() => (abiertoAhora ? setAbierto(null) : abrir(i))}>
               <div className="item-info">
                 <div className="row-title">{i.nombre}</div>
-                {i.en_recetas && <Medidor stock={i.stock} punto={i.punto_reorden} nivel={i.nivel} />}
+                <div className="item-medidor">{i.en_recetas && <Medidor stock={i.stock} punto={i.punto_reorden} nivel={i.nivel} />}</div>
                 <div className="muted small">
                   {i.en_recetas
                     ? `Quedan ${fmtCantidad(i.stock, i.unidad)}${i.dias_restantes != null ? ` · alcanza ${fmtDias(i.dias_restantes)}` : ''}`
@@ -181,7 +204,7 @@ export default function Insumos() {
                 </div>
 
                 {i.en_recetas ? (
-                  <>
+                  <div className="item-ajuste">
                     <div className="segmentos" role="radiogroup" aria-label="Tipo de ajuste">
                       {MODOS.map(([m, t]) => (
                         <button key={m} role="radio" aria-checked={modo === m} className={modo === m ? 'on' : ''} onClick={() => elegirModo(i, m)}>{t}</button>
@@ -205,7 +228,7 @@ export default function Insumos() {
                     <BotonPrimario disabled={ocupado || !(num(valor) >= 0) || valor === '' || (modo !== 'ajuste' && !(num(valor) > 0))} onClick={() => guardarAjuste(i)}>
                       Guardar
                     </BotonPrimario>
-                  </>
+                  </div>
                 ) : (
                   <p className="muted small">Es de uso general: no descuenta stock. Aparece en la lista de compras cuando lo agregas.</p>
                 )}
@@ -214,7 +237,8 @@ export default function Insumos() {
           </div>
         )
       })}
-      {visibles.length === 0 && <p className="empty">No hay insumos con ese nombre.</p>}
+      </div>
+      {visibles.length === 0 && <p className="empty muted">{q ? 'No hay insumos con ese nombre.' : 'No hay insumos en esta vista.'}</p>}
     </div>
   )
 }

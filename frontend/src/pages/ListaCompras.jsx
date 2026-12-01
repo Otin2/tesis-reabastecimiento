@@ -196,7 +196,7 @@ export default function ListaCompras() {
           {ultima && <button className="toast-btn" onClick={deshacer}>Deshacer</button>}
         </div>
       )}
-      <div className="screen" style={{ paddingBottom: 190 }}>
+      <div className="screen con-barra">
         <div className="header">
           <div>
             <h1>Lista de compras</h1>
@@ -205,101 +205,104 @@ export default function ListaCompras() {
           <Volver to="/" />
         </div>
 
-        {activas.length > 0 && (
-          <section className="card hero hoy">
-            <div>
-              <div className="hoy-linea">
-                <span>Costo estimado{hayExtras ? ' (sin extras)' : ''}</span>
-                <span>{marcadas.length} de {activas.length} comprados</span>
-              </div>
-              <div className="hero-num">{fmtSoles(costoTotal)}</div>
-            </div>
-            <div className="avance" role="img" aria-label={`${marcadas.length} de ${activas.length} productos comprados`}>
-              <i style={{ width: `${(marcadas.length / activas.length) * 100}%` }} />
-            </div>
-          </section>
-        )}
-
-        {modificada && (
-          <button className="link-btn" style={{ alignSelf: 'flex-start', marginLeft: -8 }} onClick={() => guardar({ ...est, ajustes: {} })}>
-            Volver a las cantidades sugeridas
-          </button>
-        )}
-
-        {filas.map((f) => {
-          const ok = est.marcados.includes(f.insumo_id)
-          const cambio = !f.extra && f.cantidad !== f.sugerida
-          return (
-            <div key={f.insumo_id} className={`compra ${ok ? 'hecho' : ''} ${f.cantidad === 0 ? 'cero' : ''}`}>
-              <label className="compra-main">
-                <input type="checkbox" checked={ok} onChange={() => marcar(f.insumo_id)} />
-                <span className="caja" aria-hidden />
-                <span className="compra-txt">
-                  <span className="row-title">{f.nombre}</span>
-                  <span className="muted small">
-                    {f.extra ? (f.general ? 'Uso general' : 'Producto extra') : `Quedan ${fmtCantidad(f.stock, f.unidad)}`}
-                    {f.dias_restantes != null && ` · alcanza ${fmtDias(f.dias_restantes)}`}
-                    {f.costo_estimado != null && ` · ${fmtSoles(f.costo_estimado)}`}
-                  </span>
-                </span>
-                {f.nivel && <Pill nivel={f.nivel} />}
-                {f.extra && (
-                  <button type="button" className="quitar" aria-label={`Quitar ${f.nombre}`} onClick={(e) => { e.preventDefault(); quitarExtra(f.insumo_id) }}>✕</button>
-                )}
-              </label>
-              <div className="compra-edit">
-                <span className="muted small">
-                  {f.cantidad === 0 ? 'No comprar' : cambio ? `Sugerido: ${fmtCantidad(f.sugerida, f.unidad)}` : 'Cantidad'}
-                </span>
-                <div className="stepper compacto">
-                  <button aria-label={`Menos ${f.nombre}`} onClick={() => cambiarCantidad(f, -1)} disabled={f.cantidad === 0}>−</button>
-                  <span>{fmtCantidad(f.cantidad, f.unidad)}</span>
-                  <button className="plus" aria-label={`Más ${f.nombre}`} onClick={() => cambiarCantidad(f, 1)}>+</button>
+        <div className="dos-col">
+          <div className="col-a">
+            {filas.map((f) => {
+              const ok = est.marcados.includes(f.insumo_id)
+              const cambio = !f.extra && f.cantidad !== f.sugerida
+              return (
+                <div key={f.insumo_id} className={`compra ${ok ? 'hecho' : ''} ${f.cantidad === 0 ? 'cero' : ''}`}>
+                  <label className="compra-main">
+                    <input type="checkbox" checked={ok} onChange={() => marcar(f.insumo_id)} />
+                    <span className="caja" aria-hidden />
+                    <span className="compra-txt">
+                      <span className="row-title">{f.nombre}</span>
+                      <span className="muted small">
+                        {f.extra ? (f.general ? 'Uso general' : 'Producto extra') : `Quedan ${fmtCantidad(f.stock, f.unidad)}`}
+                        {f.dias_restantes != null && ` · alcanza ${fmtDias(f.dias_restantes)}`}
+                        {f.costo_estimado != null && ` · ${fmtSoles(f.costo_estimado)}`}
+                      </span>
+                    </span>
+                    {f.nivel && <Pill nivel={f.nivel} />}
+                    {f.extra && (
+                      <button type="button" className="quitar" aria-label={`Quitar ${f.nombre}`} onClick={(e) => { e.preventDefault(); quitarExtra(f.insumo_id) }}>✕</button>
+                    )}
+                  </label>
+                  <div className="compra-edit">
+                    <span className="muted small">
+                      {f.cantidad === 0 ? 'No comprar' : cambio ? `Sugerido: ${fmtCantidad(f.sugerida, f.unidad)}` : 'Cantidad'}
+                    </span>
+                    <div className="stepper compacto">
+                      <button aria-label={`Menos ${f.nombre}`} onClick={() => cambiarCantidad(f, -1)} disabled={f.cantidad === 0}>−</button>
+                      <span>{fmtCantidad(f.cantidad, f.unidad)}</span>
+                      <button className="plus" aria-label={`Más ${f.nombre}`} onClick={() => cambiarCantidad(f, 1)}>+</button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          )
-        })}
+              )
+            })}
 
-        <Tarjeta>
-          <h2 style={{ marginBottom: 10 }}>Agregar otro producto</h2>
-          {!creando ? (
-            <div className="extra-form">
-              <input className="input" type="search" placeholder="Busca entre tus insumos…" aria-label="Buscar insumo" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
-              {q && (
-                <div className="opciones">
-                  {coincidencias.map((i) => (
-                    <button key={i.id} type="button" className="opcion" disabled={enLista(i.id)} onClick={() => agregarDeCatalogo(i)}>
-                      <span>{i.nombre}</span>
-                      <span className="muted small">{enLista(i.id) ? 'Ya está en la lista' : `Se compra de a ${fmtCantidad(i.presentacion_compra, i.unidad)}`}</span>
-                    </button>
-                  ))}
-                  <button type="button" className="opcion crear" onClick={() => setCreando(true)}>
-                    <span>+ Crear «{buscar.trim()}» como insumo nuevo</span>
-                  </button>
+            <Tarjeta>
+              <h2 style={{ marginBottom: 10 }}>Agregar otro producto</h2>
+              {!creando ? (
+                <div className="extra-form">
+                  <input className="input" type="search" placeholder="Busca entre tus insumos…" aria-label="Buscar insumo" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
+                  {q && (
+                    <div className="opciones">
+                      {coincidencias.map((i) => (
+                        <button key={i.id} type="button" className="opcion" disabled={enLista(i.id)} onClick={() => agregarDeCatalogo(i)}>
+                          <span>{i.nombre}</span>
+                          <span className="muted small">{enLista(i.id) ? 'Ya está en la lista' : `Se compra de a ${fmtCantidad(i.presentacion_compra, i.unidad)}`}</span>
+                        </button>
+                      ))}
+                      <button type="button" className="opcion crear" onClick={() => setCreando(true)}>
+                        <span>+ Crear «{buscar.trim()}» como insumo nuevo</span>
+                      </button>
+                    </div>
+                  )}
+                  {!q && <span className="muted small">Si no está, escribe el nombre y podrás crearlo.</span>}
                 </div>
+              ) : (
+                <FormInsumo nombreInicial={buscar.trim()} onCreado={insumoCreado} onCancelar={() => setCreando(false)} />
               )}
-              {!q && <span className="muted small">Si no está, escribe el nombre y podrás crearlo.</span>}
-            </div>
-          ) : (
-            <FormInsumo nombreInicial={buscar.trim()} onCreado={insumoCreado} onCancelar={() => setCreando(false)} />
-          )}
-        </Tarjeta>
+            </Tarjeta>
+          </div>
+          <div className="col-b">
+            {activas.length > 0 && (
+              <section className="card hero hoy primero">
+                <div>
+                  <div className="hoy-linea">
+                    <span>Costo estimado{hayExtras ? ' (sin extras)' : ''}</span>
+                    <span>{marcadas.length} de {activas.length} comprados</span>
+                  </div>
+                  <div className="hero-num">{fmtSoles(costoTotal)}</div>
+                </div>
+                <div className="avance" role="img" aria-label={`${marcadas.length} de ${activas.length} productos comprados`}>
+                  <i style={{ width: `${(marcadas.length / activas.length) * 100}%` }} />
+                </div>
+              </section>
+            )}
 
+            {modificada && (
+              <button className="link-btn primero" style={{ alignSelf: 'flex-start', marginLeft: -8 }} onClick={() => guardar({ ...est, ajustes: {} })}>
+                Volver a las cantidades sugeridas
+              </button>
+            )}
 
-        {marcadas.length > 0 && (
-          <BotonPrimario className="big" onClick={irAComprar}>
-            Ya compré ({marcadas.length}) · registrar compra
-          </BotonPrimario>
-        )}
-      </div>
-
-      {activas.length > 0 && (
-        <div className="savebar">
-          <BotonPrimario variante="ghost" disabled={ocupado} onClick={pdf} style={{ flex: 1 }}>Descargar PDF</BotonPrimario>
-          <BotonPrimario disabled={ocupado} onClick={enviar} style={{ flex: 1 }}>Compartir</BotonPrimario>
+            {marcadas.length > 0 && (
+              <BotonPrimario className="big" onClick={irAComprar}>
+                Ya compré ({marcadas.length}) · registrar compra
+              </BotonPrimario>
+            )}
+            {activas.length > 0 && (
+              <div className="savebar acciones-lista">
+                <BotonPrimario variante="ghost" disabled={ocupado} onClick={pdf} style={{ flex: 1 }}>Descargar PDF</BotonPrimario>
+                <BotonPrimario disabled={ocupado} onClick={enviar} style={{ flex: 1 }}>Compartir</BotonPrimario>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </>
   )
 }

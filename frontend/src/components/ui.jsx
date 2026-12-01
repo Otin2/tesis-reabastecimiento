@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useAuth } from '../lib/auth'
+import { useAjustes } from '../lib/ajustes'
 
 export const Tarjeta = ({ className = '', children, ...p }) => (
   <div className={`card ${className}`} {...p}>{children}</div>
@@ -31,7 +34,23 @@ export const Medidor = ({ stock, punto, nivel }) => {
   )
 }
 
-export const Volver = ({ to }) => <Link to={to} className="link-btn volver">Volver</Link>
+// Los que vuelven a "/" o a "Más" sobran en tablet y escritorio: ahí la barra lateral ya lleva a todas partes.
+export const Volver = ({ to }) => (
+  <Link to={to} className={`link-btn volver${to === '/mas' || to === '/' ? ' volver-raiz' : ''}`}>Volver</Link>
+)
+
+// true mientras la ventana cumpla la media query (p. ej. '(min-width: 1024px)').
+export function useMedia(query) {
+  const [ok, setOk] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+  useEffect(() => {
+    const m = window.matchMedia(query)
+    const cambio = () => setOk(m.matches)
+    cambio()
+    m.addEventListener('change', cambio)
+    return () => m.removeEventListener('change', cambio)
+  }, [query])
+  return ok
+}
 
 export const Burbuja = ({ rol, children }) => <div className={`bubble ${rol}`}>{children}</div>
 
@@ -53,6 +72,7 @@ export const Icons = {
   gastos: icon(<><circle cx="12" cy="12" r="9" /><path d="M14.5 9a2.5 2.5 0 00-2.5-1.5c-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2.5 0 019.5 15" /><path d="M12 6v1.5M12 16.5V18" /></>),
   memoria: icon(<><path d="M5 4h9a2 2 0 012 2v3" /><path d="M5 4v15a1 1 0 001 1h6" /><path d="M8 8h5" /><path d="M8 12h3" /><circle cx="16.5" cy="15.5" r="3.5" /><path d="M19 18l2 2" /></>),
   enviar: icon(<><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4z" /></>),
+  salir: icon(<><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></>),
   logo: icon(<><path d="M21 8l-9-5-9 5v8l9 5 9-5z" /><path d="M3 8l9 5 9-5" /><path d="M12 13v8" /></>),
 }
 
@@ -69,7 +89,7 @@ export function BottomNav() {
     ['/mas', 'Más', Icons.mas],
   ]
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label="Principal">
       {items.map(([to, label, ic]) => (
         <NavLink
           key={to}
@@ -84,5 +104,94 @@ export function BottomNav() {
         </NavLink>
       ))}
     </nav>
+  )
+}
+
+// Navegación de tablet y escritorio: lo de la barra inferior más lo de "Más", en grupos.
+// [ruta, nombre, nombre corto para el riel de tablet, ícono]
+const GRUPOS_NAV = [
+  [null, [
+    ['/', 'Inicio', 'Inicio', Icons.inicio],
+    ['/vender', 'Registrar ventas', 'Vender', Icons.vender],
+    ['/asistente', 'Asistente', 'Asistente', Icons.asistente],
+  ]],
+  ['Ventas y menú', [
+    ['/ventas', 'Ventas de hoy', 'Ventas', Icons.ventas],
+    ['/menu', 'Menú y recetas', 'Menú', Icons.menu],
+    ['/menu-semana', 'Menú de la semana', 'Semana', Icons.calendario],
+  ]],
+  ['Compras y stock', [
+    ['/lista', 'Lista de compras', 'Compras', Icons.lista],
+    ['/insumos', 'Insumos y stock', 'Insumos', Icons.insumos],
+    ['/gastos', 'Gastos', 'Gastos', Icons.gastos],
+  ]],
+  ['Números y notas', [
+    ['/ganancias', 'Ganancias', 'Ganancias', Icons.ganancias],
+    ['/memoria', 'Memoria del negocio', 'Memoria', Icons.memoria],
+  ]],
+]
+
+// Flechas arriba/abajo, Inicio y Fin mueven el foco entre los enlaces de la barra.
+function moverFoco(e) {
+  const teclas = { ArrowDown: 1, ArrowUp: -1, Home: 'primero', End: 'ultimo' }
+  if (!(e.key in teclas)) return
+  const enlaces = [...e.currentTarget.querySelectorAll('a[href]')]
+  const i = enlaces.indexOf(document.activeElement)
+  if (i === -1) return
+  e.preventDefault()
+  const t = teclas[e.key]
+  const j = t === 'primero' ? 0 : t === 'ultimo' ? enlaces.length - 1 : (i + t + enlaces.length) % enlaces.length
+  enlaces[j].focus()
+}
+
+const ItemLateral = ({ to, nombre, corto, ic }) => (
+  <li>
+    <NavLink to={to} end={to === '/'} className="lat-item" title={nombre}>
+      <span className="lat-ic" aria-hidden="true">{ic}</span>
+      <span className="lat-nombre">{nombre}</span>
+      <span className="lat-corto" aria-hidden="true">{corto}</span>
+    </NavLink>
+  </li>
+)
+
+export function BarraLateral() {
+  const { logout } = useAuth()
+  const { ajustes } = useAjustes()
+  const nombre = ajustes.restaurante?.trim() || 'Mi restaurante'
+  return (
+    <aside className="lateral">
+      <Link to="/" className="lat-marca" title={nombre}>
+        <span className="lat-logo" aria-hidden="true">{Icons.logo}</span>
+        <span className="lat-marca-txt">
+          <span className="lat-marca-n">{nombre}</span>
+          <span className="lat-marca-s">Ventas, stock y compras</span>
+        </span>
+        <span className="sr-only">Ir a Inicio</span>
+      </Link>
+
+      <nav className="lat-nav" aria-label="Principal" onKeyDown={moverFoco}>
+        {GRUPOS_NAV.map(([titulo, items], g) => (
+          <div key={g} className="lat-grupo">
+            {titulo && <p className="lat-grupo-t" id={`lat-g${g}`}>{titulo}</p>}
+            <ul aria-labelledby={titulo ? `lat-g${g}` : undefined}>
+              {items.map(([to, n, c, ic]) => <ItemLateral key={to} to={to} nombre={n} corto={c} ic={ic} />)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="lat-pie">
+        <ul>
+          <ItemLateral to="/ajustes" nombre="Ajustes" corto="Ajustes" ic={Icons.ajustes} />
+          <li>
+            <button type="button" className="lat-item" onClick={logout} title="Cerrar sesión">
+              <span className="lat-ic" aria-hidden="true">{Icons.salir}</span>
+              <span className="lat-nombre">Cerrar sesión</span>
+              <span className="lat-corto" aria-hidden="true">Salir</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
   )
 }

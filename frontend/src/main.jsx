@@ -6,6 +6,7 @@ import { AuthProvider } from './lib/auth'
 import { AjustesProvider } from './lib/ajustes'
 import './styles/tokens.css'
 import './styles/app.css'
+import './styles/escritorio.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

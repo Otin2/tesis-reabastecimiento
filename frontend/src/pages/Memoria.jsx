@@ -4,13 +4,14 @@ import { Volver } from '../components/ui'
 import '../styles/memoria.css'
 
 // Memoria del negocio: notas del dueño y fichas de insumos y platos, buscables con palabras, por significado o de forma híbrida.
+// Por defecto se busca por significado: en la evaluación con los datos del caso acertó primero 0.96 de las veces (híbrida 0.61, palabras 0.35).
 
 const EJEMPLOS = ['¿Qué me dijo el pollero?', '¿Cómo guardo el culantro?', '¿Qué pasó cuando llovió?', '¿Qué anoté de Makro?']
 
 const MODOS = [
   { id: 'palabras', nombre: 'Palabras clave', corto: 'Palabras', hace: 'Busca las mismas palabras que escribiste.' },
-  { id: 'vectorial', nombre: 'Por significado', corto: 'Significado', hace: 'Entiende la idea aunque uses otras palabras.' },
-  { id: 'hibrida', nombre: 'Híbrida', corto: 'Híbrida', hace: 'Junta las dos búsquedas y ordena lo mejor de ambas.', recomendada: true },
+  { id: 'vectorial', nombre: 'Por significado', corto: 'Significado', hace: 'Entiende la idea aunque uses otras palabras.', recomendada: true },
+  { id: 'hibrida', nombre: 'Híbrida', corto: 'Híbrida', hace: 'Combina las dos; con estas notas la mezcla con palabras le resta precisión.' },
 ]
 const NOMBRE_MODO = Object.fromEntries(MODOS.map((m) => [m.id, m.nombre]))
 
@@ -118,7 +119,7 @@ function Comparar({ data, raices }) {
         const lista = col.resultados ?? []
         const max = Math.max(0, ...lista.map((r) => r.puntaje ?? 0))
         return (
-          <section key={m.id} className={`mem-col ${m.id}`} aria-labelledby={`col-${m.id}`}>
+          <section key={m.id} className={`mem-col ${m.id}${m.recomendada ? ' reco' : ''}`} aria-labelledby={`col-${m.id}`}>
             <header className="mem-col-cab">
               <div className="mem-col-fila">
                 <h3 id={`col-${m.id}`}>
@@ -328,7 +329,7 @@ function ComoFunciona() {
           <div className="nodo n-vec">
             <h3>pgvector</h3>
             <p>Notas y fichas guardadas como embeddings de Gemini.</p>
-            <p className="nodo-sale">Búsqueda híbrida y RAG</p>
+            <p className="nodo-sale">Búsqueda por significado y RAG</p>
             <p className="nodo-ej">“El pollero dijo que el kilo sube 50 céntimos.” (nota)</p>
           </div>
         </div>
@@ -346,7 +347,7 @@ function ComoFunciona() {
       <dl className="mem-claves">
         <div><dt>Relacional</dt><dd>Exacta. Para números: cuánto hay, cuánto se vendió, cuánto comprar.</dd></div>
         <div><dt>Vectorial</dt><dd>Por parecido. Cada texto es un vector; se buscan los más cercanos al de la pregunta.</dd></div>
-        <div><dt>Híbrida</dt><dd>Junta palabras clave y significado con Reciprocal Rank Fusion: no se pierde ni el nombre exacto ni la idea.</dd></div>
+        <div><dt>Híbrida</dt><dd>Junta palabras clave y significado con Reciprocal Rank Fusion. Con estas notas la parte de palabras le resta precisión, por eso la recomendada es por significado.</dd></div>
       </dl>
     </details>
   )
@@ -356,7 +357,7 @@ function ComoFunciona() {
 export default function Memoria() {
   const [texto, setTexto] = useState('')
   const [consulta, setConsulta] = useState('')
-  const [modo, setModo] = useState('hibrida')
+  const [modo, setModo] = useState('vectorial')
   const [vista, setVista] = useState('buscar')
   const [estado, setEstado] = useState({ fase: 'inicio' })
   const [intento, setIntento] = useState(0)

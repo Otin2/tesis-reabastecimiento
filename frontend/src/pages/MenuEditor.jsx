@@ -94,12 +94,14 @@ export default function MenuEditor() {
 
   return (
     <>
-      <div className="screen" style={{ paddingBottom: 190 }}>
+      <div className="screen con-barra media">
         <div className="header">
           <h1>{nuevo ? 'Nuevo plato' : 'Editar plato'}</h1>
           <Volver to="/menu" />
         </div>
 
+        <div className="editor-grid">
+        <div className="ed-col">
         <Tarjeta style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="field">
             <label htmlFor="p-nombre">Nombre</label>
@@ -120,7 +122,9 @@ export default function MenuEditor() {
             <input type="checkbox" role="switch" className="switch" checked={activo} onChange={(e) => setActivo(e.target.checked)} />
           </label>
         </Tarjeta>
+        </div>
 
+        <div className="ed-col">
         <h2>Receta</h2>
         <p className="muted small" style={{ marginTop: -6 }}>Cuánto lleva UN plato de cada insumo. Con esto se descuenta el stock al vender.</p>
 
@@ -148,16 +152,18 @@ export default function MenuEditor() {
           </div>
           {catalogo.length === 0 && <p className="muted small" style={{ marginTop: 8 }}>Primero crea insumos en Más → Insumos.</p>}
         </Tarjeta>
+        </div>
+        </div>
 
         {error && <p className="error" role="alert">{error}</p>}
-      </div>
 
-      <div className="savebar">
-        <div className="total">
-          <span className="muted small">{p > 0 ? `Costo ${fmtSoles(costo)} · ganas ${fmtSoles(ganancia)}` : `Costo ${fmtSoles(costo)} por entrada`}</span>
-          <strong>{p > 0 ? `${margen.toFixed(1)} % de margen` : 'Incluida en el menú'}</strong>
+        <div className="savebar">
+          <div className="total">
+            <span className="muted small">{p > 0 ? `Costo ${fmtSoles(costo)} · ganas ${fmtSoles(ganancia)}` : `Costo ${fmtSoles(costo)} por entrada`}</span>
+            <strong>{p > 0 ? `${margen.toFixed(1)} % de margen` : 'Incluida en el menú'}</strong>
+          </div>
+          <BotonPrimario disabled={!valido || ocupado} onClick={guardar}>{ocupado ? 'Guardando…' : 'Guardar'}</BotonPrimario>
         </div>
-        <BotonPrimario disabled={!valido || ocupado} onClick={guardar}>{ocupado ? 'Guardando…' : 'Guardar'}</BotonPrimario>
       </div>
     </>
   )

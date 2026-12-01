@@ -14,8 +14,9 @@ const ENLACES = [
 
 export default function Mas() {
   return (
-    <div className="screen">
+    <div className="screen media">
       <h1>Más</h1>
+      <div className="mas-grid">
       {ENLACES.map(([to, ic, titulo, sub]) => (
         <Link key={to} to={to} className="card enlace-fila">
           <span className="enlace-ic">{ic}</span>
@@ -26,6 +27,7 @@ export default function Mas() {
           <span className="muted" aria-hidden>›</span>
         </Link>
       ))}
+      </div>
     </div>
   )
 }

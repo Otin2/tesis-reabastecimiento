@@ -53,6 +53,7 @@ export default function RegistrarVenta() {
   const menus = platos.reduce((s, p) => s + (p.precio > 0 ? cant[p.id] || 0 : 0), 0)
   const entradas = unidades - menus
   const total = platos.reduce((s, p) => s + (cant[p.id] || 0) * p.precio, 0)
+  const elegidos = platos.filter((p) => cant[p.id])
 
   async function guardar() {
     setGuardando(true)
@@ -91,44 +92,69 @@ export default function RegistrarVenta() {
           {ultima && <button className="toast-btn" onClick={deshacer}>Deshacer</button>}
         </div>
       )}
-      <div className="screen" style={{ paddingBottom: 180 }}>
-        <h1>Ventas del día</h1>
-        <p className="muted small">Al cierre, escribe cuántas entradas y cuántos segundos vendiste de cada uno.</p>
-        <input className="input" type="search" placeholder="Buscar plato…" aria-label="Buscar plato" value={busca} onChange={(e) => setBusca(e.target.value)} />
-        <div className="filters">
-          {FILTROS.map(([texto, c]) => (
-            <button key={texto} className={`pill chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{texto}</button>
-          ))}
+      <div className="screen con-barra">
+        <div className="header">
+          <div>
+            <h1>Ventas del día</h1>
+            <p className="muted small">Al cierre, escribe cuántas entradas y cuántos segundos vendiste de cada uno.</p>
+          </div>
         </div>
 
-        <div className="grid">
-          {visibles.map((p) => (
-            <Tarjeta key={p.id} className={`plato ${cant[p.id] ? 'sel' : ''}`}>
-              <div>
-                <div className="plato-name">{p.nombre}</div>
-                <div className="plato-price">{p.precio > 0 ? fmtSoles(p.precio) : 'Incluida en el menú'}</div>
+        <div className="venta-cuerpo">
+          <div className="venta-platos">
+            <div className="barra-filtros">
+              <input className="input" type="search" placeholder="Buscar plato…" aria-label="Buscar plato" value={busca} onChange={(e) => setBusca(e.target.value)} />
+              <div className="filters" role="group" aria-label="Mostrar">
+                {FILTROS.map(([texto, c]) => (
+                  <button key={texto} className={`pill chip ${cat === c ? 'active' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>{texto}</button>
+                ))}
               </div>
-              <div className="stepper">
-                <button aria-label={`Quitar ${p.nombre}`} onClick={() => cambiar(p.id, -1)}>−</button>
-                <input className="cantidad" inputMode="numeric" aria-label={`Cantidad de ${p.nombre}`} value={cant[p.id] || ''} placeholder="0" onChange={(e) => fijar(p.id, e.target.value)} />
-                <button className="plus" aria-label={`Agregar ${p.nombre}`} onClick={() => cambiar(p.id, 1)}>+</button>
-              </div>
-            </Tarjeta>
-          ))}
-        </div>
-        {visibles.length === 0 && platos.length > 0 && <p className="empty">No hay platos con ese nombre.</p>}
-      </div>
+            </div>
 
-      <div className="savebar">
-        <div className="total">
-          <span className="muted small">
-            {menus} {menus === 1 ? 'menú' : 'menús'}{entradas > 0 && ` · ${entradas} ${entradas === 1 ? 'entrada' : 'entradas'}`}
-          </span>
-          <strong>{fmtSoles(total)}</strong>
+            <div className="grid platos-venta">
+              {visibles.map((p) => (
+                <Tarjeta key={p.id} className={`plato ${cant[p.id] ? 'sel' : ''}`}>
+                  <div>
+                    <div className="plato-name">{p.nombre}</div>
+                    <div className="plato-price">{p.precio > 0 ? fmtSoles(p.precio) : 'Incluida en el menú'}</div>
+                  </div>
+                  <div className="stepper">
+                    <button aria-label={`Quitar ${p.nombre}`} onClick={() => cambiar(p.id, -1)}>−</button>
+                    <input className="cantidad" inputMode="numeric" aria-label={`Cantidad de ${p.nombre}`} value={cant[p.id] || ''} placeholder="0" onChange={(e) => fijar(p.id, e.target.value)} />
+                    <button className="plus" aria-label={`Agregar ${p.nombre}`} onClick={() => cambiar(p.id, 1)}>+</button>
+                  </div>
+                </Tarjeta>
+              ))}
+            </div>
+            {visibles.length === 0 && platos.length > 0 && <p className="empty">No hay platos con ese nombre.</p>}
+          </div>
+
+          {/* En el celular es la barra fija de abajo; en escritorio, el resumen fijo a la derecha. */}
+          <div className="savebar venta-resumen">
+            <h2 className="resumen-t">Resumen</h2>
+            {elegidos.length > 0 ? (
+              <ul className="resumen-lineas">
+                {elegidos.map((p) => (
+                  <li key={p.id}>
+                    <span><b>{cant[p.id]}</b> {p.nombre}</span>
+                    <span className="muted">{p.precio > 0 ? fmtSoles(cant[p.id] * p.precio) : 'incluida'}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="resumen-lineas muted small">Todavía no marcas platos. Usa + o escribe la cantidad.</p>
+            )}
+            <div className="total">
+              <span className="muted small">
+                {menus} {menus === 1 ? 'menú' : 'menús'}{entradas > 0 && ` · ${entradas} ${entradas === 1 ? 'entrada' : 'entradas'}`}
+              </span>
+              <strong>{fmtSoles(total)}</strong>
+            </div>
+            <BotonPrimario disabled={!unidades || guardando} onClick={guardar}>
+              {guardando ? 'Guardando…' : 'Guardar ventas del día'}
+            </BotonPrimario>
+          </div>
         </div>
-        <BotonPrimario disabled={!unidades || guardando} onClick={guardar}>
-          {guardando ? 'Guardando…' : 'Guardar ventas del día'}
-        </BotonPrimario>
       </div>
     </>
   )

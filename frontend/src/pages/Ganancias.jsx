@@ -134,11 +134,14 @@ export default function Ganancias() {
   )
 
   return (
-    <div className="screen" style={{ opacity: cargando ? 0.6 : 1, transition: 'opacity .15s' }}>
-      <h1>Ganancias</h1>
-      {chips}
+    <div className="screen ganancias" style={{ opacity: cargando ? 0.6 : 1, transition: 'opacity .15s' }}>
+      <div className="gan-cab">
+        <h1>Ganancias</h1>
+        {chips}
+      </div>
 
-      <Tarjeta className={`neto ${sinRestar.length === 0 && queda >= 0 ? 'hero' : 'parcial'}`}>
+      <div className="gan-grid">
+      <Tarjeta className={`gan-neto neto ${sinRestar.length === 0 && queda >= 0 ? 'hero' : 'parcial'}`}>
         <span className="muted small">{etiquetaNeto}</span>
         <div className={`neto-num ${queda < 0 ? 'neg' : ''}`}>{queda < 0 ? '−' : ''}{fmtSoles(Math.abs(queda))}</div>
         <span className="muted small">{pct.toFixed(1)} % de {fmtSoles(resumen.ventas)} vendidos</span>
@@ -162,6 +165,7 @@ export default function Ganancias() {
         </div>
       </Tarjeta>
 
+      <div className="gan-costos">
       <div className="header" style={{ alignItems: 'center' }}>
         <h2>¿Qué restas?</h2>
         <div style={{ display: 'flex', gap: 8, marginRight: -8 }}>
@@ -198,8 +202,9 @@ export default function Ganancias() {
           </p>
         )}
       </Tarjeta>
+      </div>
 
-      <Tarjeta>
+      <Tarjeta className="gan-barras">
         <h2>{resumen.barras_titulo}</h2>
         <div className="bars" role="img" aria-label="Ganancia bruta por tramo del periodo">
           {resumen.barras.map((d) => (
@@ -211,16 +216,21 @@ export default function Ganancias() {
         </div>
         <p className="muted small" style={{ marginTop: 8 }}>Ganancia bruta: ventas menos insumos.</p>
       </Tarjeta>
+      </div>
 
+      <section className="gan-platos" aria-labelledby="por-plato-t">
+      <div className="gan-platos-cab">
       <div className="header" style={{ alignItems: 'center' }}>
-        <h2>Por plato</h2>
+        <h2 id="por-plato-t">Por plato</h2>
       </div>
       <div className="segmentos compacto" role="radiogroup" aria-label="Ordenar platos">
         {ORDENES.map(([k, t]) => (
           <button key={k} role="radio" aria-checked={orden === k} className={orden === k ? 'on' : ''} onClick={() => setOrden(k)}>{t}</button>
         ))}
       </div>
+      </div>
 
+      <div className="pg-lista">
       {platosOrdenados.map((p) => (
         <button
           key={p.id}
@@ -257,6 +267,8 @@ export default function Ganancias() {
           )}
         </button>
       ))}
+      </div>
+      </section>
     </div>
   )
 }

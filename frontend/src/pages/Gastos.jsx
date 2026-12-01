@@ -135,47 +135,52 @@ export default function Gastos() {
         <Volver to="/mas" />
       </div>
 
-      <section className="card hero hoy">
-        <div>
-          <div className="hoy-linea"><span>Gastos fijos al mes</span></div>
-          <div className="hero-num">{fmtSoles(totalMes)}</div>
-          <p>Se reparten por día en las ganancias</p>
+      <div className="dos-col">
+        <div className="col-a gastos-cats">
+          {CATEGORIAS.map(([k, titulo]) => {
+            const items = gastos.filter((g) => g.categoria === k)
+            if (!items.length) return null
+            return (
+              <Tarjeta key={k} className="costos">
+                <div className="costo-titulo small muted">{titulo}</div>
+                {items.map((g) => (
+                  <FilaGasto key={`${g.id}-${g.monto}`} g={g} onGuardar={guardar} onQuitar={quitar} />
+                ))}
+              </Tarjeta>
+            )
+          })}
+          {gastos.length === 0 && <p className="empty">Todavía no registras gastos.</p>}
         </div>
-      </section>
+        <div className="col-b">
+          <section className="card hero hoy primero">
+            <div>
+              <div className="hoy-linea"><span>Gastos fijos al mes</span></div>
+              <div className="hero-num">{fmtSoles(totalMes)}</div>
+              <p>Se reparten por día en las ganancias</p>
+            </div>
+          </section>
 
-      {CATEGORIAS.map(([k, titulo]) => {
-        const items = gastos.filter((g) => g.categoria === k)
-        if (!items.length) return null
-        return (
-          <Tarjeta key={k} className="costos">
-            <div className="costo-titulo small muted">{titulo}</div>
-            {items.map((g) => (
-              <FilaGasto key={`${g.id}-${g.monto}`} g={g} onGuardar={guardar} onQuitar={quitar} />
-            ))}
+          <Tarjeta>
+            <h2 style={{ marginBottom: 10 }}>Agregar gasto</h2>
+            <form className="extra-form" onSubmit={agregar}>
+              <input className="input" placeholder="Ej. Sueldo ayudante" aria-label="Nombre del gasto" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} />
+              <div className="segmentos cuatro" role="radiogroup" aria-label="Categoría">
+                {CATEGORIAS.map(([k, t]) => (
+                  <button key={k} type="button" role="radio" aria-checked={form.categoria === k} className={form.categoria === k ? 'on' : ''} onClick={() => setForm({ ...form, categoria: k })}>{t}</button>
+                ))}
+              </div>
+              <div className="segmentos dos" role="radiogroup" aria-label="Frecuencia">
+                <button type="button" role="radio" aria-checked={form.fijo} className={form.fijo ? 'on' : ''} onClick={() => setForm({ ...form, fijo: true })}>Cada mes</button>
+                <button type="button" role="radio" aria-checked={!form.fijo} className={!form.fijo ? 'on' : ''} onClick={() => setForm({ ...form, fijo: false })}>Solo esta vez</button>
+              </div>
+              <div className="extra-fila">
+                <input className="input" inputMode="decimal" placeholder="Monto en S/" aria-label="Monto" value={form.monto} onChange={(e) => setForm({ ...form, monto: e.target.value })} style={{ flex: 1, width: 'auto' }} />
+                <BotonPrimario type="submit" className="small" disabled={!form.nombre.trim() || !(num(form.monto) > 0) || ocupado}>Agregar</BotonPrimario>
+              </div>
+            </form>
           </Tarjeta>
-        )
-      })}
-      {gastos.length === 0 && <p className="empty">Todavía no registras gastos.</p>}
-
-      <Tarjeta>
-        <h2 style={{ marginBottom: 10 }}>Agregar gasto</h2>
-        <form className="extra-form" onSubmit={agregar}>
-          <input className="input" placeholder="Ej. Sueldo ayudante" aria-label="Nombre del gasto" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} />
-          <div className="segmentos cuatro" role="radiogroup" aria-label="Categoría">
-            {CATEGORIAS.map(([k, t]) => (
-              <button key={k} type="button" role="radio" aria-checked={form.categoria === k} className={form.categoria === k ? 'on' : ''} onClick={() => setForm({ ...form, categoria: k })}>{t}</button>
-            ))}
-          </div>
-          <div className="segmentos dos" role="radiogroup" aria-label="Frecuencia">
-            <button type="button" role="radio" aria-checked={form.fijo} className={form.fijo ? 'on' : ''} onClick={() => setForm({ ...form, fijo: true })}>Cada mes</button>
-            <button type="button" role="radio" aria-checked={!form.fijo} className={!form.fijo ? 'on' : ''} onClick={() => setForm({ ...form, fijo: false })}>Solo esta vez</button>
-          </div>
-          <div className="extra-fila">
-            <input className="input" inputMode="decimal" placeholder="Monto en S/" aria-label="Monto" value={form.monto} onChange={(e) => setForm({ ...form, monto: e.target.value })} style={{ flex: 1, width: 'auto' }} />
-            <BotonPrimario type="submit" className="small" disabled={!form.nombre.trim() || !(num(form.monto) > 0) || ocupado}>Agregar</BotonPrimario>
-          </div>
-        </form>
-      </Tarjeta>
+        </div>
+      </div>
     </div>
   )
 }

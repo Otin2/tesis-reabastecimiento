@@ -61,6 +61,7 @@ export default function VentasHoy() {
 
       {ventas.length === 0 && <p className="empty">Todavía no se registraron las ventas de hoy.</p>}
 
+      <div className="ventas-grid">
       {ventas.map((v) => (
         <Tarjeta key={v.id} className={`venta ${v.estado === 'anulada' ? 'anulada' : ''}`}>
           <div className="pg-head">
@@ -86,6 +87,7 @@ export default function VentasHoy() {
           )}
         </Tarjeta>
       ))}
+      </div>
     </div>
   )
 }
