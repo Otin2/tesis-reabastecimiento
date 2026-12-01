@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from api.auth import Usuario, usuario_actual
-from api.db import leer, rpc
+from api.db import en_paralelo, leer, rpc
 
 router = APIRouter(prefix="/api")
 
@@ -18,16 +18,14 @@ COLUMNAS_INSUMO = (
 
 @router.get("/resumen")
 def resumen(u: Usuario = Depends(usuario_actual)):
-    hoy = leer(u, "resumen_hoy", "platos,total").limit(1).execute().data
-    insumos = leer(u, "insumos_resumen", COLUMNAS_INSUMO).eq("activo", True).execute().data
+    hoy, insumos, por_vencer = en_paralelo(
+        lambda: leer(u, "resumen_hoy", "platos,total").limit(1).execute().data,
+        lambda: leer(u, "insumos_resumen", COLUMNAS_INSUMO).eq("activo", True).execute().data,
+        lambda: leer(u, "insumos_por_vencer", "insumo_id,nombre,unidad,stock,dias_restantes,estado")
+        .order("dias_restantes").execute().data,
+    )
     # insumos_por_agotarse no trae dias_restantes; insumos_resumen sí (nivel solo existe si está bajo).
     por_agotarse = sorted((i for i in insumos if i["nivel"]), key=lambda i: i["nivel"] != "Crítico")
-    por_vencer = (
-        leer(u, "insumos_por_vencer", "insumo_id,nombre,unidad,stock,dias_restantes,estado")
-        .order("dias_restantes")
-        .execute()
-        .data
-    )
     fila = hoy[0] if hoy else {"platos": 0, "total": 0}
     return {"platos": fila["platos"], "total": fila["total"], "por_agotarse": por_agotarse, "por_vencer": por_vencer}
 

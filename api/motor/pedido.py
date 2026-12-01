@@ -11,7 +11,7 @@ import numpy as np
 
 from api import db
 from api.auth import Usuario
-from api.db import leer, leer_todo
+from api.db import en_paralelo, leer, leer_todo
 from api.motor import pronostico
 from api.motor.pronostico import dias_operativos, fecha
 
@@ -75,7 +75,15 @@ def calcular_pedido(u: Usuario) -> dict | None:
     if not segundos:
         return None
 
-    ventas_filas = leer_todo(lambda: leer(u, "ventas_por_plato_dia", "plato_id,dia,cantidad").order("dia").order("plato_id"))
+    # Todo lo demás se pide a la vez (antes eran ~9 consultas seguidas, ~5 s).
+    ventas_filas, insumos, filas_param, filas_plan, filas_recetas, filas_consumo = en_paralelo(
+        lambda: leer_todo(lambda: leer(u, "ventas_por_plato_dia", "plato_id,dia,cantidad").order("dia").order("plato_id")),
+        lambda: leer(u, "insumos_resumen", "id,nombre,unidad,stock,presentacion_compra,costo_unitario,en_recetas,activo,nivel,dias_restantes").execute().data,
+        lambda: leer(u, "insumos", "id,cada_dias,z").execute().data,
+        lambda: leer_todo(lambda: leer(u, "menu_planificado", "fecha,plato_id").order("fecha").order("plato_id")),
+        lambda: db.cliente().table("recetas").select("plato_id,insumo_id,cantidad").in_("plato_id", list(cat)).execute().data,
+        lambda: leer_todo(lambda: leer(u, "consumo_diario_insumo", "insumo_id,dia,consumo").order("dia").order("insumo_id")),
+    )
     dias_con_ventas = {fecha(f["dia"]) for f in ventas_filas}
     if len(dias_con_ventas) < MIN_DIAS_CON_VENTAS:
         return None
@@ -83,9 +91,8 @@ def calcular_pedido(u: Usuario) -> dict | None:
     if not dias:
         return None
 
-    insumos = leer(u, "insumos_resumen", "id,nombre,unidad,stock,presentacion_compra,costo_unitario,en_recetas,activo,nivel,dias_restantes").execute().data
     insumos = [i for i in insumos if i["activo"] and i["en_recetas"]]
-    parametros = {i["id"]: i for i in leer(u, "insumos", "id,cada_dias,z").execute().data}
+    parametros = {i["id"]: i for i in filas_param}
 
     # Horizonte: las ventas se registran al cierre; si hoy ya tiene, se empieza mañana.
     hoy = db.hoy_lima()
@@ -94,7 +101,7 @@ def calcular_pedido(u: Usuario) -> dict | None:
     horizonte = dias_operativos(inicio, maximo)
 
     plan: dict = {}
-    for f in leer_todo(lambda: leer(u, "menu_planificado", "fecha,plato_id").order("fecha").order("plato_id")):
+    for f in filas_plan:
         if f["plato_id"] in cat:
             plan.setdefault(fecha(f["fecha"]), set()).add(f["plato_id"])
     if not any(plan.get(d) for d in horizonte):
@@ -108,8 +115,7 @@ def calcular_pedido(u: Usuario) -> dict | None:
 
     recetas: dict = {}
     if platos:
-        filas = db.cliente().table("recetas").select("plato_id,insumo_id,cantidad").in_("plato_id", list(cat)).execute().data
-        for r in filas:
+        for r in filas_recetas:
             recetas.setdefault(r["plato_id"], {})[r["insumo_id"]] = float(r["cantidad"])
 
     reparto_cache: dict = {}
@@ -122,7 +128,7 @@ def calcular_pedido(u: Usuario) -> dict | None:
     futuros, ajustados = pronostico.proyectar(dias, valores, horizonte)
     reales = {
         (f["insumo_id"], fecha(f["dia"])): float(f["consumo"] or 0)
-        for f in leer_todo(lambda: leer(u, "consumo_diario_insumo", "insumo_id,dia,consumo").order("dia").order("insumo_id"))
+        for f in filas_consumo
     }
     ventana = list(zip(dias, ajustados))[-VENTANA_RESIDUOS:]
 

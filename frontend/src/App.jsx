@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { precargar } from './lib/api'
 import { useAuth } from './lib/auth'
 import { BarraLateral, BottomNav } from './components/ui'
 import Login from './pages/Login'
@@ -20,6 +22,10 @@ import Gastos from './pages/Gastos'
 
 export default function App() {
   const { user, cargando } = useAuth()
+  // Al entrar, se traen en segundo plano los datos de las pantallas principales.
+  useEffect(() => {
+    if (user) precargar()
+  }, [user])
   if (cargando) return null
 
   if (!user) {

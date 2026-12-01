@@ -8,7 +8,7 @@ export const motivoDe = (err, generico) => err?.motivo ?? generico
 
 // Caché corta de lecturas: al volver a una página ya visitada se muestra al instante en vez de
 // esperar de nuevo al servidor. Cualquier cambio (POST/PUT/DELETE) la vacía para no mostrar datos viejos.
-const CACHE_MS = 30_000
+const CACHE_MS = 60_000
 const cache = new Map() // path -> { t, promesa }
 // POST que solo leen o registran métricas: no cambian lo que muestran las páginas.
 const POST_SIN_CAMBIOS = [/^\/chat$/, /^\/memoria\/(buscar|comparar)$/, /^\/lista-compras\/eventos$/]
@@ -22,11 +22,29 @@ supabase?.auth.onAuthStateChange((evento) => {
   if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') cache.clear()
 })
 
+// Lo que piden las pantallas principales: se trae en segundo plano al entrar a la app y después de
+// cada cambio, así al moverse entre páginas los datos ya están y la página aparece al instante.
+const PRECARGA = ['/resumen', '/platos', '/ventas/hoy', '/insumos', '/lista-compras', '/gastos', '/menu', '/ganancias?periodo=semana']
+let precargaPendiente = null
+
+export function precargar() {
+  if (DEMO) return
+  clearTimeout(precargaPendiente)
+  // Un respiro: primero carga la página que se está viendo, después el resto.
+  precargaPendiente = setTimeout(() => {
+    for (const path of PRECARGA) request(path).catch(() => {})
+  }, 800)
+}
+
 function request(path, options = {}) {
   const metodo = (options.method || 'GET').toUpperCase()
   if (metodo !== 'GET') {
-    if (!POST_SIN_CAMBIOS.some((r) => r.test(path))) cache.clear()
-    return pedir(path, options)
+    const cambia = !POST_SIN_CAMBIOS.some((r) => r.test(path))
+    if (cambia) cache.clear()
+    const promesa = pedir(path, options)
+    // Después del cambio se vuelven a traer las pantallas principales ya actualizadas.
+    if (cambia) promesa.then(precargar, () => {})
+    return promesa
   }
   const guardado = cache.get(path)
   if (guardado && Date.now() - guardado.t < CACHE_MS) return guardado.promesa.then(copia)

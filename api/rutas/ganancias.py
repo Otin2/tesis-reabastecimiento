@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends
 
 from api import db
 from api.auth import Usuario, usuario_actual
-from api.db import leer, rpc
+from api.db import en_paralelo, leer, rpc
 
 router = APIRouter(prefix="/api")
 
@@ -53,11 +53,11 @@ def num(x) -> float:
     return float(x or 0)
 
 
-def costos(u: Usuario, ini: date, fin: date, costo_insumos: float):
+def costos(costo_insumos: float, filas_perdidas: list, filas_gastos: list):
     """Renglones de lo que se resta: insumos vendidos, mermas y uso propio, y cada gasto del rango."""
-    mermas = sum(num(f["costo"]) for f in filas(u, "perdidas_por_dia", "costo", ini, fin))
+    mermas = sum(num(f["costo"]) for f in filas_perdidas)
     gastos: dict = {}
-    for f in filas(u, "gastos_por_dia", "gasto_id,categoria,descripcion,monto", ini, fin):
+    for f in filas_gastos:
         grupo = GRUPO_GASTO.get(f["categoria"], "Otros")
         g = gastos.setdefault(f["gasto_id"], {"id": f"g{f['gasto_id']}", "grupo": grupo, "nombre": f["descripcion"] or grupo, "monto": 0.0})
         g["monto"] += num(f["monto"])
@@ -70,10 +70,14 @@ def costos(u: Usuario, ini: date, fin: date, costo_insumos: float):
 
 
 def totales(u: Usuario, ini: date, fin: date):
-    dias = filas(u, "ganancia_por_dia", "dia,ventas,costo,ganancia", ini, fin)
+    dias, perdidas, gastos = en_paralelo(
+        lambda: filas(u, "ganancia_por_dia", "dia,ventas,costo,ganancia", ini, fin),
+        lambda: filas(u, "perdidas_por_dia", "costo", ini, fin),
+        lambda: filas(u, "gastos_por_dia", "gasto_id,categoria,descripcion,monto", ini, fin),
+    )
     ventas = sum(num(d["ventas"]) for d in dias)
     costo = sum(num(d["costo"]) for d in dias)
-    lista = costos(u, ini, fin, costo)
+    lista = costos(costo, perdidas, gastos)
     return {"dias": dias, "ventas": ventas, "costo": costo, "costos": lista, "neta": ventas - sum(c["monto"] for c in lista)}
 
 
@@ -91,9 +95,13 @@ def barras(periodo: str, ini: date, dias: list):
 
 
 def platos(u: Usuario, ini: date, fin: date):
-    margen = leer(u, "margen_por_plato", "plato_id,nombre,precio,activo,costo,ganancia,margen_pct").execute().data
+    margen, filas_vendidas, filas_insumos = en_paralelo(
+        lambda: leer(u, "margen_por_plato", "plato_id,nombre,precio,activo,costo,ganancia,margen_pct").execute().data,
+        lambda: filas(u, "ventas_por_plato_dia", "plato_id,cantidad,ventas", ini, fin),
+        lambda: leer(u, "insumos", "id,nombre,unidad,costo_unitario").execute().data,
+    )
     vendidos: dict = {}
-    for f in filas(u, "ventas_por_plato_dia", "plato_id,cantidad,ventas", ini, fin):
+    for f in filas_vendidas:
         v = vendidos.setdefault(f["plato_id"], [0.0, 0.0])
         v[0] += num(f["cantidad"])
         v[1] += num(f["ventas"])
@@ -101,7 +109,7 @@ def platos(u: Usuario, ini: date, fin: date):
 
     recetas: dict = {}
     if margen:
-        insumos = {i["id"]: i for i in leer(u, "insumos", "id,nombre,unidad,costo_unitario").execute().data}
+        insumos = {i["id"]: i for i in filas_insumos}
         # recetas no tiene restaurante_id: se leen solo las de los platos de este restaurante.
         lineas = (
             db.cliente()
@@ -158,11 +166,12 @@ def ganancias(
     rpc("generar_gastos_mes", {"p_restaurante": u.restaurante_id, "p_mes": hoy.isoformat()})
     (ini, fin), (ini_ant, fin_ant) = rangos(periodo, hoy)
     p = PERIODOS[periodo]
-    act = totales(u, ini, fin)
-    ant = totales(u, ini_ant, fin_ant)
+    act, ant, lista_platos = en_paralelo(
+        lambda: totales(u, ini, fin), lambda: totales(u, ini_ant, fin_ant), lambda: platos(u, ini, fin)
+    )
     ganancia = act["ventas"] - act["costo"]
     return {
-        "platos": platos(u, ini, fin),
+        "platos": lista_platos,
         "resumen": {
             "etiqueta": p["etiqueta"],
             "previo": p["previo"],

@@ -17,17 +17,14 @@ def ver_menu_planificado(desde: date | None = None, u: Usuario = Depends(usuario
     dia = desde or db.hoy_lima()
     lunes = dia - timedelta(days=dia.weekday())
     fechas = [lunes + timedelta(days=i) for i in range(6)]
-    filas = (
-        leer(u, "menu_planificado", "fecha,plato_id")
-        .gte("fecha", fechas[0].isoformat())
-        .lte("fecha", fechas[-1].isoformat())
-        .execute()
-        .data
+    filas, platos = db.en_paralelo(
+        lambda: leer(u, "menu_planificado", "fecha,plato_id")
+        .gte("fecha", fechas[0].isoformat()).lte("fecha", fechas[-1].isoformat()).execute().data,
+        lambda: leer(u, "platos", "id,nombre,categoria").eq("activo", True).execute().data,
     )
     por_dia: dict[str, list] = {f.isoformat(): [] for f in fechas}
     for f in filas:
         por_dia.setdefault(str(f["fecha"])[:10], []).append(f["plato_id"])
-    platos = leer(u, "platos", "id,nombre,categoria").eq("activo", True).execute().data
     platos.sort(key=lambda p: (p["categoria"], p["nombre"]))
     return {
         "desde": lunes.isoformat(),

@@ -5,6 +5,7 @@ Por eso toda lectura pasa por `leer()`, que siempre filtra por el restaurante de
 """
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 from postgrest.exceptions import APIError
@@ -61,17 +62,35 @@ def hoy_lima():
     return datetime.now(ZoneInfo("America/Lima")).date()
 
 
-def leer_todo(consulta_fn, bloque: int = 1000) -> list:
+# Cada consulta a Supabase tarda ~0.3-0.9 s (ida y vuelta a la nube). Una pantalla que hacía 3 a 10
+# consultas una tras otra tardaba varios segundos; las que no dependen entre sí van en paralelo.
+# Dos grupos de hilos: uno para tareas y otro solo para páginas de leer_todo, así una tarea que
+# pagina nunca se queda esperando un hilo ocupado por otra tarea.
+_tareas = ThreadPoolExecutor(max_workers=16, thread_name_prefix="consulta")
+_paginas = ThreadPoolExecutor(max_workers=16, thread_name_prefix="pagina")
+
+
+def en_paralelo(*funciones):
+    """Ejecuta las funciones (sin argumentos) a la vez y devuelve sus resultados en el mismo orden."""
+    futuros = [_tareas.submit(f) for f in funciones]
+    return [f.result() for f in futuros]
+
+
+def leer_todo(consulta_fn, bloque: int = 1000, en_vuelo: int = 3) -> list:
     """Trae todas las filas de una consulta, en bloques (Supabase devuelve como máximo 1000 por respuesta).
 
     `consulta_fn()` arma la consulta desde cero en cada llamada, p. ej.
     `lambda: leer(u, "vista", "a,b").order("dia")`. Conviene ordenar para que los bloques no se mezclen.
+    Pide `en_vuelo` bloques a la vez (los que sobran vuelven vacíos) en lugar de esperar uno por uno.
     """
     filas: list = []
     desde = 0
     while True:
-        datos = consulta_fn().range(desde, desde + bloque - 1).execute().data
-        filas += datos
-        if len(datos) < bloque:
-            return filas
-        desde += bloque
+        inicios = [desde + i * bloque for i in range(en_vuelo)]
+        futuros = [_paginas.submit(lambda d=d: consulta_fn().range(d, d + bloque - 1).execute().data) for d in inicios]
+        for f in futuros:
+            datos = f.result()
+            filas += datos
+            if len(datos) < bloque:
+                return filas
+        desde += en_vuelo * bloque
