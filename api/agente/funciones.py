@@ -379,14 +379,16 @@ def proponer_nota(u: Usuario, texto: str = "") -> dict:
 
 
 def buscar_en_memoria(u: Usuario, consulta: str = "") -> dict:
-    """Fragmentos de la memoria del negocio (búsqueda híbrida). Son texto anotado, no cifras calculadas."""
+    """Fragmentos de la memoria del negocio (búsqueda vectorial). Son texto anotado, no cifras calculadas.
+    Vectorial y no híbrida: en la evaluación (docs/evidencia/resumen_memoria.txt) la mezcla con la búsqueda
+    por palabras le restaba precisión (Hit@1 0.96 vectorial frente a 0.61 híbrida)."""
     from api.memoria import buscar as memoria  # import diferido: la memoria importa ayudas de este módulo
 
     consulta = (consulta or "").strip()[:300]
     if not consulta:
         return {"consulta": "", "cantidad": 0, "fragmentos": []}
     try:
-        filas, modo = memoria.buscar(u, consulta, "hibrida", k=4), "hibrida"
+        filas, modo = memoria.buscar(u, consulta, "vectorial", k=4), "vectorial"
     except Exception:  # noqa: BLE001  (si falla el embedding, al menos la búsqueda por palabras)
         filas, modo = memoria.buscar(u, consulta, "palabras", k=4), "palabras"
     return {

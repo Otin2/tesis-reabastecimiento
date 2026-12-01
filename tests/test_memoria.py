@@ -2,7 +2,7 @@
 
 Verifican: validación de las rutas, que todo use el restaurante del token, que cada modo llame a
 buscar_documentos con su modo, que /comparar calcule un solo embedding, el armado de las fichas,
-la función del agente (búsqueda híbrida, sin resultados, caída del embedding) y el indexado al confirmar una nota.
+la función del agente (búsqueda vectorial, sin resultados, caída del embedding) y el indexado al confirmar una nota.
 """
 
 import pytest
@@ -306,12 +306,12 @@ def test_normalizar_deja_norma_1():
 
 # ---------- Agente ----------
 
-def test_agente_busca_en_memoria_hibrida_k4_y_redacta_con_fragmentos(api, base, emb, monkeypatch):
+def test_agente_busca_en_memoria_vectorial_k4_y_redacta_con_fragmentos(api, base, emb, monkeypatch):
     llm = con_modelo(monkeypatch, GeminiFalso("buscar_en_memoria", {"consulta": "pollero", "restaurante_id": R2}))
     r = api.post("/api/chat", json={"texto": "¿Qué anoté del pollero?"}, headers=h("token-u1")).json()
     assert r == {"respuesta": "respuesta redactada", "funcion_usada": "buscar_en_memoria"}
     (params,) = busquedas(base)
-    assert params["p_modo"] == "hibrida" and params["p_k"] == 4 and params["p_restaurante"] == R1
+    assert params["p_modo"] == "vectorial" and params["p_k"] == 4 and params["p_restaurante"] == R1
     funcion, resultado = llm.redacciones[0]
     assert funcion == "buscar_en_memoria" and resultado["cantidad"] == 4
     assert resultado["fragmentos"][0] == {"n": 1, "tipo": "nota", "titulo": "Nota del 17/11/2026",

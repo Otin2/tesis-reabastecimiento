@@ -18,7 +18,7 @@ Modo = Literal["palabras", "vectorial", "hibrida"]
 
 class Busqueda(BaseModel):
     texto: str = Field(min_length=1, max_length=300)
-    modo: Modo = "hibrida"
+    modo: Modo = "vectorial"  # la que mejor resultó en la evaluación
     k: int = Field(default=5, ge=1, le=10)
 
 
