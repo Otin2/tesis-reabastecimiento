@@ -1,0 +1,11 @@
+Evaluación de la memoria del negocio (búsqueda por palabras vs vectorial vs híbrida)
+Fecha: 2026-11-30 19:01
+Restaurante: Restaurante Demo · documentos indexados: 71 · consultas: 23
+Embeddings: gemini-embedding-001, 768 dimensiones, normalizados (L2); índice HNSW coseno (pgvector)
+Híbrida: Reciprocal Rank Fusion (k = 60) de los 20 primeros de cada lista.
+Se mira el top 10 de cada modo. MRR = promedio de 1/puesto (0 si no aparece).
+
+Modo        Hit@1  Hit@3    MRR
+palabras     0.09   0.09  0.087
+vectorial    0.96   1.00  0.978
+hibrida      0.96   1.00  0.978

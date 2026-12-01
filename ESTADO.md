@@ -37,7 +37,8 @@
 | **Todo se guarda en unidad base** (`g`, `ml`, `unid`). Costos en S/ por unidad base. kg y L solo se ven en pantalla. | Evita errores de conversión. |
 | **Solo el backend escribe** en la base de datos (service role). El usuario autenticado solo **lee** su restaurante (RLS). `restaurante_id` sale siempre del token validado, nunca del body ni del LLM. | Multiempresa segura. |
 | **Sin entrada por voz.** El agente recibe solo texto. | El plan lo descartó y el autor lo confirmó. |
-| **Sin WhatsApp bot, sin apps nativas, sin RAG, sin fine-tuning.** (Compartir un PDF por WhatsApp desde el celular sí está permitido.) | Fuera de alcance. |
+| **Sin WhatsApp bot, sin apps nativas, sin fine-tuning.** (Compartir un PDF por WhatsApp desde el celular sí está permitido.) | Fuera de alcance. |
+| **RAG solo en la rama `tec-emergentes/bd-vectorial`** (curso Tecnologías Emergentes): memoria del negocio con pgvector (migración 0010, tabla `documentos`, búsqueda palabras / vectorial / híbrida, `/memoria`). Solo aporta contexto escrito; las cifras siguen viniendo de SQL y del motor. Evaluación en `docs/evidencia/resumen_memoria.txt`. | No es parte del alcance de la tesis. |
 | **El stock no se edita a mano:** sale de un libro de movimientos (`movimientos_inventario`) mantenido por triggers. | Auditoría y base limpia para el pronóstico. |
 | **Los commits van a nombre del autor, sin `Co-Authored-By` ni mención de Claude.** | Pedido explícito del autor. |
 | **Frontend en JavaScript (no TypeScript)**, textos de la interfaz en español. | Decisión tomada al empezar. |

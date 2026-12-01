@@ -1,0 +1,70 @@
+n,consulta,esperado,modo,puesto,acierto_1,top1,ms_base
+1,¿A qué hora trae el pollo el proveedor?,"{""nota"": ""pollero_hora""}",palabras,,0,,509
+1,¿A qué hora trae el pollo el proveedor?,"{""nota"": ""pollero_hora""}",vectorial,1,1,"Don Wilmer, el pollero, deja la mercadería a las 7 de la mañana; si llega después de las 8",305
+1,¿A qué hora trae el pollo el proveedor?,"{""nota"": ""pollero_hora""}",hibrida,1,1,"Don Wilmer, el pollero, deja la mercadería a las 7 de la mañana; si llega después de las 8",380
+2,¿cuánto me está cobrando ahora el kilo de pollo?,"{""nota"": ""pollero_precio""}",palabras,,0,,297
+2,¿cuánto me está cobrando ahora el kilo de pollo?,"{""nota"": ""pollero_precio""}",vectorial,1,1,"Don Wilmer subió el kilo de ave a S/ 11.50 desde esta semana, dice que es por la gripe avi",571
+2,¿cuánto me está cobrando ahora el kilo de pollo?,"{""nota"": ""pollero_precio""}",hibrida,1,1,"Don Wilmer subió el kilo de ave a S/ 11.50 desde esta semana, dice que es por la gripe avi",350
+3,¿cómo conservo las hierbas para que no se malogren?,"{""nota"": ""culantro""}",palabras,,0,,242
+3,¿cómo conservo las hierbas para que no se malogren?,"{""nota"": ""culantro""}",vectorial,1,1,El culantro aguanta más si lo paro en un vaso con agua dentro de la refri y lo tapo con un,281
+3,¿cómo conservo las hierbas para que no se malogren?,"{""nota"": ""culantro""}",hibrida,1,1,El culantro aguanta más si lo paro en un vaso con agua dentro de la refri y lo tapo con un,291
+4,limón caro en invierno,"{""nota"": ""limon""}",palabras,,0,,543
+4,limón caro en invierno,"{""nota"": ""limon""}",vectorial,1,1,Cuando entra el friaje el limón se encarece y viene con poquito jugo; conviene comprarle e,362
+4,limón caro en invierno,"{""nota"": ""limon""}",hibrida,1,1,Cuando entra el friaje el limón se encarece y viene con poquito jugo; conviene comprarle e,281
+5,¿qué pasa con las ventas cuando hay fútbol?,"{""nota"": ""partido""}",palabras,,0,,396
+5,¿qué pasa con las ventas cuando hay fútbol?,"{""nota"": ""partido""}",vectorial,1,1,Los días que juega la selección el comedor se vacía antes de las 2: la gente pide para lle,300
+5,¿qué pasa con las ventas cuando hay fútbol?,"{""nota"": ""partido""}",hibrida,1,1,Los días que juega la selección el comedor se vacía antes de las 2: la gente pide para lle,297
+6,bebida que se acaba con el calor,"{""nota"": ""chicha_verano""}",palabras,,0,,367
+6,bebida que se acaba con el calor,"{""nota"": ""chicha_verano""}",vectorial,1,1,En febrero la chicha morada se terminó antes del mediodía; los días de sol fuerte hay que ,332
+6,bebida que se acaba con el calor,"{""nota"": ""chicha_verano""}",hibrida,1,1,En febrero la chicha morada se terminó antes del mediodía; los días de sol fuerte hay que ,377
+7,¿qué platos piden más los días fríos?,"{""nota"": ""garua""}",palabras,,0,,855
+7,¿qué platos piden más los días fríos?,"{""nota"": ""garua""}",vectorial,1,1,Cuando garúa y hace frío en junio y julio la gente pide más caldo de gallina y casi nadie ,307
+7,¿qué platos piden más los días fríos?,"{""nota"": ""garua""}",hibrida,1,1,Cuando garúa y hace frío en junio y julio la gente pide más caldo de gallina y casi nadie ,277
+8,reclamo por comida salada,"{""nota"": ""queja_sal""}",palabras,,0,,290
+8,reclamo por comida salada,"{""nota"": ""queja_sal""}",vectorial,1,1,Dos comensales se quejaron de que el lomo estaba pasado de sal el martes; hablar con la co,321
+8,reclamo por comida salada,"{""nota"": ""queja_sal""}",hibrida,1,1,Dos comensales se quejaron de que el lomo estaba pasado de sal el martes; hablar con la co,316
+9,cliente molesto porque tardó su comida,"{""nota"": ""queja_demora""}",palabras,,0,,273
+9,cliente molesto porque tardó su comida,"{""nota"": ""queja_demora""}",vectorial,1,1,Una señora reclamó que su táper demoró 40 minutos; a la hora punta hay que poner a alguien,329
+9,cliente molesto porque tardó su comida,"{""nota"": ""queja_demora""}",hibrida,1,1,Una señora reclamó que su táper demoró 40 minutos; a la hora punta hay que poner a alguien,309
+10,¿abrimos en fiestas patrias?,"{""nota"": ""fiestas_patrias""}",palabras,,0,,17247
+10,¿abrimos en fiestas patrias?,"{""nota"": ""fiestas_patrias""}",vectorial,1,1,El 28 y 29 de julio cerramos; el año pasado se nos malogró pescado porque nadie le avisó a,989
+10,¿abrimos en fiestas patrias?,"{""nota"": ""fiestas_patrias""}",hibrida,1,1,El 28 y 29 de julio cerramos; el año pasado se nos malogró pescado porque nadie le avisó a,355
+11,¿a quién le debo el arroz?,"{""nota"": ""bodega_fiado""}",palabras,,0,,270
+11,¿a quién le debo el arroz?,"{""nota"": ""bodega_fiado""}",vectorial,2,0,"Insumo: Arroz. Se compra en kg. Proveedor: Bodega Don Lucho, entrega martes y viernes, tel",322
+11,¿a quién le debo el arroz?,"{""nota"": ""bodega_fiado""}",hibrida,2,0,"Insumo: Arroz. Se compra en kg. Proveedor: Bodega Don Lucho, entrega martes y viernes, tel",363
+12,¿cada cuánto se termina el gas?,"{""nota"": ""gas""}",palabras,,0,,253
+12,¿cada cuánto se termina el gas?,"{""nota"": ""gas""}",vectorial,1,1,El balón dura más o menos 5 días; el señor de la esquina lo trae en media hora si lo llama,328
+12,¿cada cuánto se termina el gas?,"{""nota"": ""gas""}",hibrida,1,1,El balón dura más o menos 5 días; el señor de la esquina lo trae en media hora si lo llama,336
+13,dónde guardar los tubérculos,"{""nota"": ""papa_guardar""}",palabras,,0,,312
+13,dónde guardar los tubérculos,"{""nota"": ""papa_guardar""}",vectorial,1,1,Las papas no van a la refri porque se ponen dulces; mejor en la jaba de madera del depósit,1075
+13,dónde guardar los tubérculos,"{""nota"": ""papa_guardar""}",hibrida,1,1,Las papas no van a la refri porque se ponen dulces; mejor en la jaba de madera del depósit,346
+14,¿cómo sé si el pescado está fresco?,"{""nota"": ""pescado_fresco""}",palabras,,0,,254
+14,¿cómo sé si el pescado está fresco?,"{""nota"": ""pescado_fresco""}",vectorial,1,1,El pescado hay que traerlo bien temprano del terminal de Villa María; si tiene los ojos op,340
+14,¿cómo sé si el pescado está fresco?,"{""nota"": ""pescado_fresco""}",hibrida,1,1,El pescado hay que traerlo bien temprano del terminal de Villa María; si tiene los ojos op,312
+15,¿qué familia reservó para una celebración?,"{""nota"": ""cumpleanos_quispe""}",palabras,,0,,507
+15,¿qué familia reservó para una celebración?,"{""nota"": ""cumpleanos_quispe""}",vectorial,1,1,La familia Quispe separó el local para 25 personas el sábado 14 por el santo de la abuela;,558
+15,¿qué familia reservó para una celebración?,"{""nota"": ""cumpleanos_quispe""}",hibrida,1,1,La familia Quispe separó el local para 25 personas el sábado 14 por el santo de la abuela;,326
+16,pedido grande de una empresa para sus trabajadores,"{""nota"": ""constructora""}",palabras,,0,,312
+16,pedido grande de una empresa para sus trabajadores,"{""nota"": ""constructora""}",vectorial,1,1,"La constructora de al lado quiere 30 menús diarios para sus obreros, pagan cada quincena y",302
+16,pedido grande de una empresa para sus trabajadores,"{""nota"": ""constructora""}",hibrida,1,1,"La constructora de al lado quiere 30 menús diarios para sus obreros, pagan cada quincena y",334
+17,apagón programado,"{""nota"": ""corte_luz""}",palabras,,0,,287
+17,apagón programado,"{""nota"": ""corte_luz""}",vectorial,1,1,Enel avisó que el jueves no habrá luz de 9 a 1; sacar lo congelado temprano o conseguir hi,362
+17,apagón programado,"{""nota"": ""corte_luz""}",hibrida,1,1,Enel avisó que el jueves no habrá luz de 9 a 1; sacar lo congelado temprano o conseguir hi,338
+18,huevos rotos,"{""nota"": ""huevos""}",palabras,1,1,La última jaba de huevos vino con 6 rotos; revisar delante del repartidor antes de firmar ,297
+18,huevos rotos,"{""nota"": ""huevos""}",vectorial,1,1,La última jaba de huevos vino con 6 rotos; revisar delante del repartidor antes de firmar ,419
+18,huevos rotos,"{""nota"": ""huevos""}",hibrida,1,1,La última jaba de huevos vino con 6 rotos; revisar delante del repartidor antes de firmar ,498
+19,¿cómo hago durar más el ají?,"{""nota"": ""aji_congelar""}",palabras,,0,,560
+19,¿cómo hago durar más el ají?,"{""nota"": ""aji_congelar""}",vectorial,1,1,El ají amarillo fresco se puede licuar y congelar en bolsitas por porción; así dura un mes,320
+19,¿cómo hago durar más el ají?,"{""nota"": ""aji_congelar""}",hibrida,1,1,El ají amarillo fresco se puede licuar y congelar en bolsitas por porción; así dura un mes,335
+20,¿qué les ofrezco a los clientes que no comen carne?,"{""nota"": ""sin_carne""}",palabras,,0,,303
+20,¿qué les ofrezco a los clientes que no comen carne?,"{""nota"": ""sin_carne""}",vectorial,1,1,Varios chicos de la universidad preguntan si hay algo vegetariano; probar los viernes un t,328
+20,¿qué les ofrezco a los clientes que no comen carne?,"{""nota"": ""sin_carne""}",hibrida,1,1,Varios chicos de la universidad preguntan si hay algo vegetariano; probar los viernes un t,299
+21,técnico para arreglar el congelador,"{""nota"": ""congeladora""}",palabras,,0,,268
+21,técnico para arreglar el congelador,"{""nota"": ""congeladora""}",vectorial,1,1,"La congeladora hace un ruido raro y no enfría bien abajo; llamar al maestro Ramírez, cobra",306
+21,técnico para arreglar el congelador,"{""nota"": ""congeladora""}",hibrida,1,1,"La congeladora hace un ruido raro y no enfría bien abajo; llamar al maestro Ramírez, cobra",386
+22,¿qué lleva el lomo saltado?,"{""plato"": ""Lomo saltado""}",palabras,1,1,"Plato: Lomo saltado. Categoría: Segundo. Precio: S/ 14.00. Lleva: Aceite (30 ml), Arroz (2",294
+22,¿qué lleva el lomo saltado?,"{""plato"": ""Lomo saltado""}",vectorial,1,1,"Plato: Lomo saltado. Categoría: Segundo. Precio: S/ 14.00. Lleva: Aceite (30 ml), Arroz (2",315
+22,¿qué lleva el lomo saltado?,"{""plato"": ""Lomo saltado""}",hibrida,1,1,"Plato: Lomo saltado. Categoría: Segundo. Precio: S/ 14.00. Lleva: Aceite (30 ml), Arroz (2",328
+23,¿en qué platos uso tomate?,"{""insumo"": ""Tomate""}",palabras,,0,,279
+23,¿en qué platos uso tomate?,"{""insumo"": ""Tomate""}",vectorial,1,1,"Insumo: Tomate. Se compra en kg. Proveedor: Mercado Mayorista, entrega todos los días, tel",349
+23,¿en qué platos uso tomate?,"{""insumo"": ""Tomate""}",hibrida,1,1,"Insumo: Tomate. Se compra en kg. Proveedor: Mercado Mayorista, entrega todos los días, tel",318
