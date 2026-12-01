@@ -3,7 +3,11 @@
 `restaurante_id` sale SIEMPRE de aquí (tabla perfiles), nunca del body ni del LLM.
 """
 
+import hashlib
+import threading
+import time
 from dataclasses import dataclass
+from functools import lru_cache
 
 import httpx
 from fastapi import Header, HTTPException
@@ -18,6 +22,43 @@ class Usuario:
     rol: str
 
 
+@lru_cache
+def http() -> httpx.Client:
+    # Un cliente reutilizado mantiene la conexión abierta: sin él cada pedido repetía el saludo TLS.
+    return httpx.Client(timeout=10)
+
+
+# Cada pedido validaba el token en Supabase Auth y buscaba el perfil: dos idas y vueltas (~1 s) ANTES
+# de la consulta real, así que cada cambio de página tardaba. Se recuerda el resultado poco tiempo.
+# Se guarda el hash del token (no el token) y nunca más allá de que venza.
+CACHE_SEGUNDOS = 60
+_cache: dict[str, tuple[float, "Usuario"]] = {}
+_candado = threading.Lock()
+
+
+def _clave(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def _vence(token: str) -> float | None:
+    """exp del JWT (sin verificar la firma: solo sirve para no recordar un token más allá de su vencimiento;
+    la validez la decide siempre Supabase Auth en validar_token)."""
+    import base64
+    import json
+
+    try:
+        carga = token.split(".")[1]
+        datos = json.loads(base64.urlsafe_b64decode(carga + "=" * (-len(carga) % 4)))
+        return float(datos["exp"])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def limpiar_cache():
+    with _candado:
+        _cache.clear()
+
+
 def validar_token(token: str) -> str | None:
     """Devuelve el id del usuario si Supabase Auth acepta el token; si no, None.
 
@@ -25,7 +66,7 @@ def validar_token(token: str) -> str | None:
     tocar la sesión del cliente compartido de la service role.
     """
     try:
-        r = httpx.get(
+        r = http().get(
             f"{db.env('SUPABASE_URL')}/auth/v1/user",
             headers={"apikey": db.env("SUPABASE_SERVICE_ROLE_KEY"), "Authorization": f"Bearer {token}"},
             timeout=10,
@@ -48,10 +89,22 @@ def usuario_actual(authorization: str | None = Header(default=None)) -> Usuario:
     """Dependencia de FastAPI para todas las rutas salvo /api/health."""
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "Falta el token de sesión")
-    user_id = validar_token(authorization[7:].strip())
+    token = authorization[7:].strip()
+    clave, ahora = _clave(token), time.time()
+    with _candado:
+        guardado = _cache.get(clave)
+    if guardado and guardado[0] > ahora:
+        return guardado[1]
+    user_id = validar_token(token)
     if not user_id:
         raise HTTPException(401, "Sesión inválida o vencida")
     perfil = buscar_perfil(user_id)
     if not perfil:
         raise HTTPException(403, "Tu cuenta no tiene un restaurante asignado")
-    return Usuario(user_id=user_id, restaurante_id=perfil["restaurante_id"], rol=perfil["rol"])
+    u = Usuario(user_id=user_id, restaurante_id=perfil["restaurante_id"], rol=perfil["rol"])
+    hasta = min(ahora + CACHE_SEGUNDOS, _vence(token) or ahora + CACHE_SEGUNDOS)
+    with _candado:
+        if len(_cache) > 1000:  # tope simple: nunca crece sin control
+            _cache.clear()
+        _cache[clave] = (hasta, u)
+    return u

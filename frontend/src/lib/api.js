@@ -6,7 +6,40 @@ export const conMotivo = (texto) => Object.assign(new Error(texto), { motivo: te
 // Texto para mostrar: la causa que dio el backend o, si no la hay (sin conexión, error 500), el genérico.
 export const motivoDe = (err, generico) => err?.motivo ?? generico
 
-async function request(path, options = {}) {
+// Caché corta de lecturas: al volver a una página ya visitada se muestra al instante en vez de
+// esperar de nuevo al servidor. Cualquier cambio (POST/PUT/DELETE) la vacía para no mostrar datos viejos.
+const CACHE_MS = 30_000
+const cache = new Map() // path -> { t, promesa }
+// POST que solo leen o registran métricas: no cambian lo que muestran las páginas.
+const POST_SIN_CAMBIOS = [/^\/chat$/, /^\/memoria\/(buscar|comparar)$/, /^\/lista-compras\/eventos$/]
+
+export function limpiarCache() {
+  cache.clear()
+}
+
+// Al entrar o salir cambia de quién son los datos: no se reutiliza nada de la sesión anterior.
+supabase?.auth.onAuthStateChange((evento) => {
+  if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') cache.clear()
+})
+
+function request(path, options = {}) {
+  const metodo = (options.method || 'GET').toUpperCase()
+  if (metodo !== 'GET') {
+    if (!POST_SIN_CAMBIOS.some((r) => r.test(path))) cache.clear()
+    return pedir(path, options)
+  }
+  const guardado = cache.get(path)
+  if (guardado && Date.now() - guardado.t < CACHE_MS) return guardado.promesa.then(copia)
+  const promesa = pedir(path, options)
+  cache.set(path, { t: Date.now(), promesa })
+  promesa.catch(() => cache.delete(path)) // un error no se recuerda
+  return promesa.then(copia)
+}
+
+// Cada página recibe su propia copia: si la modifica, no ensucia lo guardado.
+const copia = (d) => (d == null ? d : structuredClone(d))
+
+async function pedir(path, options = {}) {
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
   const res = await fetch(`/api${path}`, {
