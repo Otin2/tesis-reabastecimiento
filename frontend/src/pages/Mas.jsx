@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Icons } from '../components/ui'
 
 const ENLACES = [
@@ -12,7 +13,19 @@ const ENLACES = [
   ['/ajustes', Icons.ajustes, 'Ajustes', 'Tema, cuenta y datos'],
 ]
 
+// En tablet y escritorio todo está en la barra lateral: esta página solo existe en el celular
+const ANCHO = '(min-width: 768px)'
+
 export default function Mas() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    const mq = window.matchMedia(ANCHO)
+    const revisar = () => { if (mq.matches) navigate('/', { replace: true }) }
+    revisar()
+    mq.addEventListener('change', revisar)
+    return () => mq.removeEventListener('change', revisar)
+  }, [navigate])
+
   return (
     <div className="screen media">
       <h1>Más</h1>

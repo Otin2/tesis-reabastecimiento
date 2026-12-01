@@ -188,6 +188,9 @@
 
 @media (min-width: 640px) {
   .mem-modos { grid-template-columns: repeat(3, 1fr); }
+  /* En la grilla de tres el sello baja a su propia línea para no partir el nombre del modo */
+  .mem-modo-n { flex-wrap: wrap; row-gap: 2px; }
+  .mem-reco { flex-basis: 100%; padding-left: 18px; }
   .ramas { grid-template-columns: 1fr 1fr; }
   .mem-claves { grid-template-columns: repeat(3, 1fr); }
 }
